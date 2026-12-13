@@ -1,0 +1,877 @@
+{
+  "site": "https://israelmdc.github.io/",
+  "email": "israelmcarmo@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/israel-magalhaes/",
+  "github": "https://github.com/IsraelMdc",
+  "categorias": [
+    {
+      "id": "bi",
+      "nome": "BI e Analytics"
+    },
+    {
+      "id": "dados",
+      "nome": "Engenharia de dados"
+    },
+    {
+      "id": "web",
+      "nome": "Sistemas web"
+    },
+    {
+      "id": "iot",
+      "nome": "IoT e Web"
+    },
+    {
+      "id": "pesquisa",
+      "nome": "Pesquisa"
+    },
+    {
+      "id": "ia",
+      "nome": "IA aplicada"
+    }
+  ],
+  "resumo": "Estudante de Sistemas de Informação no IFES e profissional em desenvolvimento de soluções de engenharia de dados e software para problemas operacionais reais. Atuo da ingestão e modelagem à disponibilização, governança e análise da informação, com experiência em pipelines Python e PostgreSQL que processaram mais de 28 mil processos e 179 mil documentos, otimização de aplicações com redução de aproximadamente 96% no tempo de carregamento e construção de soluções de Business Intelligence. Complemento essa atuação com automação de processos, capacitação em Power BI e IA aplicada a dados.",
+  "experiencia": [
+    {
+      "cargo": "Instrutor de Power BI e DAX",
+      "onde": "CEDTEC",
+      "periodo": "nov. 2026",
+      "itens": [
+        "Ministrei treinamento corporativo de 40 horas, em cinco dias, para profissionais de manutenção da Samarco; cada participante desenvolveu seu próprio painel de manutenção.",
+        "Abordei Power Query, modelagem dimensional (esquema estrela), relacionamentos e DAX, incluindo CALCULATE, contexto de filtro, SUMX, inteligência de tempo e RANKX, aplicados a MTBF, MTTR, backlog e Pareto de falhas."
+      ]
+    },
+    {
+      "cargo": "Desenvolvedor de Dados e Sistemas",
+      "onde": "Câmara Municipal da Serra",
+      "periodo": "mar. 2026 a out. 2026",
+      "itens": [
+        "Desenvolvi pipeline ETL/ELT para extração, tratamento e carga diária de dados do portal legislativo, mantendo base PostgreSQL com 28.436 processos e 179.117 documentos PDF.",
+        "Reduzi o carregamento do painel de aproximadamente 3,5 s para 140 ms (cerca de 96%) ao transferir filtros e paginação para SQL e implementar cache Redis.",
+        "Modelei a estrutura relacional de processos, tramitações e documentos, com chaves, índices e base consolidada para análise; desenvolvi também um sistema de cadastro em produção.",
+        "Implementei validações de qualidade, upsert idempotente, detecção de alterações e rastreabilidade da origem dos registros; solução validada por 112 testes em CI (GitHub Actions).",
+        "Implementei controles de acesso por papel (RBAC), Row-Level Security no cadastro, restrição de exportações e trilha de auditoria, considerando requisitos de proteção de dados.",
+        "Integrei automações com n8n para indexação documental e consulta com IA local (RAG, embeddings e banco vetorial), além de transcrição e resumo de vídeos com LLM."
+      ]
+    },
+    {
+      "cargo": "Instrutor de Informática",
+      "onde": "Microlins",
+      "periodo": "fev. 2022 a ago. 2022",
+      "itens": [
+        "Ministrei aulas de informática, pacote Office e Excel básico e avançado para alunos de diferentes faixas etárias."
+      ]
+    }
+  ],
+  "pesquisa": [
+    {
+      "cargo": "Bolsista de Pesquisa Aplicada",
+      "onde": "IFES, Instituto Federal do Espírito Santo",
+      "periodo": "set. 2024 a out. 2025",
+      "itens": [
+        "Projeto BPM Pós-Gestão, de automação inteligente para programas de pós-graduação; atuei na arquitetura computacional para automação inteligente de processos de negócio.",
+        "Trabalhei com infraestrutura Linux (RHEL), plataforma Camunda BPM e PostgreSQL, incluindo implantação de banco de dados e estrutura para acompanhamento de processos."
+      ]
+    },
+    {
+      "cargo": "Bolsista de Iniciação Científica",
+      "onde": "IFES, Instituto Federal do Espírito Santo",
+      "periodo": "set. 2023 a set. 2024",
+      "itens": [
+        "Projeto AW-Board: desenvolvimento de solução de Air Writing baseada em visão computacional, utilizando Python, OpenCV e MediaPipe.",
+        "Pesquisa com datasets de 18 participantes; o trabalho recebeu Menção Honrosa na FECINC 2024 e teve artigo aceito no ERI-ES 2024 (coautor)."
+      ]
+    },
+    {
+      "cargo": "Pesquisador voluntário",
+      "onde": "NERA, Laboratório de Projeto e Extensão",
+      "periodo": "set. 2022 a set. 2023",
+      "itens": [
+        "Coleta de dados e desenvolvimento de algoritmo de inteligência artificial para reconhecimento de gestos em tempo real, utilizando Python e OpenCV."
+      ]
+    }
+  ],
+  "competencias": [
+    {
+      "grupo": "Engenharia de dados",
+      "itens": "SQL (PostgreSQL), ETL/ELT, modelagem relacional e dimensional, cargas incrementais, otimização de consultas, Data Quality e Data Lineage."
+    },
+    {
+      "grupo": "BI e Analytics",
+      "itens": "Power BI, DAX, Power Query, esquema estrela, Excel avançado e Google Sheets/API."
+    },
+    {
+      "grupo": "Desenvolvimento e infraestrutura",
+      "itens": "Python, Pandas, APIs, Flask, FastAPI, Playwright, Git/GitHub, Docker, Redis, n8n e GitHub Actions."
+    },
+    {
+      "grupo": "IA aplicada",
+      "itens": "RAG, embeddings, bancos vetoriais, LLMs via API e locais, engenharia de prompts, visão computacional e Machine Learning."
+    },
+    {
+      "grupo": "Governança e qualidade",
+      "itens": "LGPD, RBAC, Row-Level Security, auditoria e testes automatizados."
+    }
+  ],
+  "formacao": {
+    "curso": "Bacharelado em Sistemas de Informação",
+    "onde": "Instituto Federal do Espírito Santo (IFES), Campus Serra",
+    "periodo": "ago. 2022 a ago. 2027"
+  },
+  "idioma": "Inglês intermediário: boa leitura de documentação técnica e comunicação funcional.",
+  "projetos": [
+    {
+      "slug": "gabinete-digital",
+      "nome": "Gabinete Digital",
+      "curto": "Gabinete Digital",
+      "subtitulo": "Monitoramento dos processos legislativos da Câmara da Serra",
+      "categorias": [
+        "dados",
+        "web"
+      ],
+      "papel": "Desenvolvedor único, set. a out. 2026",
+      "cartao": "Pipeline diário que coleta, guarda e torna consultáveis 28 mil processos legislativos e 179 mil PDFs.",
+      "resumo": "Pipeline que coleta todo dia os processos, as tramitações e os documentos do portal da Câmara Municipal da Serra, guarda tudo em PostgreSQL e avisa a assessoria jurídica do que mudou.",
+      "demo": "https://israelmdc.github.io/reportsOfficeChamber/",
+      "demo_rotulo": "Demo gratuita",
+      "links": [
+        {
+          "rotulo": "Página técnica",
+          "url": "https://israelmdc.github.io/reportsOfficeChamber/tecnica.html"
+        }
+      ],
+      "nota": "O código é privado e o sistema roda localmente. A demo é a apresentação pública do projeto, com telas reais.",
+      "numeros": [
+        {
+          "valor": "28.436",
+          "rotulo": "processos na base"
+        },
+        {
+          "valor": "179.117",
+          "rotulo": "documentos PDF"
+        },
+        {
+          "valor": "140 ms",
+          "rotulo": "para carregar o painel (antes, 3,5 s)"
+        },
+        {
+          "valor": "112",
+          "rotulo": "testes em CI"
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "O problema",
+          "tipo": "p",
+          "itens": [
+            "O portal da Câmara não avisa quando um processo anda. Para acompanhar a tramitação, a assessoria jurídica precisava consultar o site manualmente, processo por processo."
+          ]
+        },
+        {
+          "titulo": "O que fiz",
+          "tipo": "ul",
+          "itens": [
+            "Coleta automatizada com Playwright, em paralelo e incremental: só entra o que mudou desde a última execução.",
+            "Carga em PostgreSQL com upsert idempotente, detecção de alterações e rastreabilidade da origem de cada registro.",
+            "Modelagem relacional de processos, tramitações e documentos, com chaves, índices e uma base consolidada para análise.",
+            "Painel web em Flask com filtros por autor, ano e situação, linha do tempo da tramitação e leitor de documentos.",
+            "Filtros e paginação transferidos para o SQL e cache em Redis: o painel passou de cerca de 3,5 s para 140 ms.",
+            "Agendamento diário, boletim por e-mail para o jurídico e dossiês em PDF.",
+            "Controle de acesso por papel (RBAC), trilha de auditoria, 112 testes automatizados e CI no GitHub Actions."
+          ]
+        }
+      ],
+      "tecnologias": [
+        "Python",
+        "PostgreSQL",
+        "Playwright",
+        "Flask",
+        "Redis",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "telas": [
+        {
+          "arquivo": "gabinete-painel.png",
+          "legenda": "Painel de processos, com filtros por vereador, categoria, situação e ano."
+        },
+        {
+          "arquivo": "gabinete-processo.png",
+          "legenda": "Ficha de um processo: setor atual, rota percorrida e documentos baixados."
+        }
+      ],
+      "resultado": "Painel de 3,5 s para 140 ms"
+    },
+    {
+      "slug": "cadastro-de-pessoas",
+      "nome": "Cadastro de Pessoas",
+      "curto": "Cadastro de Pessoas",
+      "subtitulo": "CRM de um gabinete parlamentar",
+      "categorias": [
+        "web"
+      ],
+      "papel": "Desenvolvedor único, mar. a out. 2026",
+      "cartao": "Sistema em produção para cadastrar contatos e acompanhar demandas, com RBAC, Row-Level Security e auditoria.",
+      "resumo": "Sistema web para um gabinete cadastrar contatos e acompanhar as demandas que recebe, com controle de acesso por papel, trilha de auditoria e mapa por bairro. Projetei e construí sozinho, do banco ao deploy, e ele entrou em produção.",
+      "demo": null,
+      "demo_rotulo": null,
+      "links": [],
+      "nota": "Sem demo pública: o sistema guarda dados pessoais protegidos pela LGPD e o código é privado. As telas abaixo usam dados de teste.",
+      "numeros": [
+        {
+          "valor": "cerca de 460",
+          "rotulo": "testes automatizados"
+        },
+        {
+          "valor": "29",
+          "rotulo": "versões com changelog"
+        },
+        {
+          "valor": "55",
+          "rotulo": "endpoints"
+        },
+        {
+          "valor": "21",
+          "rotulo": "permissões em 3 papéis"
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "O problema",
+          "tipo": "ul",
+          "itens": [
+            "Quem vê o quê importa: cada papel enxerga só o que pode, e isso precisa ser garantido pelo sistema.",
+            "Dado pessoal é sensível: toda ação precisa ser rastreável e uma exportação não pode vazar campos internos.",
+            "O uso é de campo: quem usa está no celular, digita CEP e precisa de mapa e de listas prontas."
+          ]
+        },
+        {
+          "titulo": "O que fiz",
+          "tipo": "ul",
+          "itens": [
+            "Cadastro com vários telefones por pessoa, endereço pelo CEP e autocomplete de 5.571 cidades e 10.751 bairros do IBGE.",
+            "Busca no servidor com 6 filtros combináveis e paginação, executada em funções SQL.",
+            "Exportação CSV limitada a colunas permitidas, com cada exportação registrada.",
+            "Mapa por bairro com os mesmos filtros da listagem.",
+            "Kanban de triagem de demandas com arrastar e soltar e indicadores de produtividade.",
+            "RBAC na aplicação e Row-Level Security no PostgreSQL: duas barreiras, para um erro na API não expor dados.",
+            "Auditoria com o estado antes e depois de cada alteração e registro das sessões de acesso.",
+            "Imagem Docker multi-stage, deploy no Fly.io e migrações de produção com rollback."
+          ]
+        }
+      ],
+      "tecnologias": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "JavaScript",
+        "Docker",
+        "Fly.io",
+        "pytest"
+      ],
+      "telas": [
+        {
+          "arquivo": "cadastro-triagem-kanban.png",
+          "legenda": "Triagem de demandas em kanban."
+        },
+        {
+          "arquivo": "cadastro-mapa-choropleth.png",
+          "legenda": "Mapa por bairro."
+        },
+        {
+          "arquivo": "cadastro-admin-auditoria.png",
+          "legenda": "Trilha de auditoria com filtros."
+        },
+        {
+          "arquivo": "cadastro-admin-permissoes.png",
+          "legenda": "Permissões por papel."
+        }
+      ],
+      "resultado": "Cerca de 460 testes e 29 versões"
+    },
+    {
+      "slug": "recuperadora-3d",
+      "nome": "Recuperadora U00-09RC em 3D",
+      "curto": "Recuperadora 3D",
+      "subtitulo": "Ordens de manutenção sobre o modelo 3D da máquina",
+      "categorias": [
+        "bi",
+        "web"
+      ],
+      "papel": "Projeto de demonstração (MVP), nov. 2026",
+      "cartao": "Modelo 3D interativo de uma máquina recuperadora, com as ordens de manutenção de cada peça e mapa de criticidade.",
+      "resumo": "Modelo 3D interativo de uma recuperadora em que cada peça mostra as suas ordens de manutenção (OMs). Um mapa de calor pinta a máquina pela criticidade das OMs abertas, e o mesmo visualizador roda dentro do Power BI como visual personalizado.",
+      "demo": "https://israelmdc.github.io/MVP_Recuperadora/",
+      "demo_rotulo": "Demo gratuita",
+      "links": [],
+      "nota": "A demo usa 377 ordens de manutenção fictícias, geradas para demonstração; nenhuma OM real é publicada.",
+      "numeros": [
+        {
+          "valor": "236",
+          "rotulo": "peças no modelo"
+        },
+        {
+          "valor": "377",
+          "rotulo": "OMs fictícias na demo"
+        },
+        {
+          "valor": "2",
+          "rotulo": "máquinas, RC001 e RC002"
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "O que fiz",
+          "tipo": "ul",
+          "itens": [
+            "Modelo da máquina feito no Blender e exportado em glTF, com histórico de versões.",
+            "Visualizador em Three.js: seleção de peça, árvore de componentes, corte, vista explodida, raio-X e cubo de navegação.",
+            "OMs ligadas a cada peça, com filtros por situação e por período e ranking das dez peças com mais OMs.",
+            "Mapa de criticidade que combina prioridade, risco da nota e código ABC; cada peça assume a cor da sua pior OM aberta.",
+            "Importação de dados por arquivo, link ou texto colado, e etiqueta com QR Code por peça.",
+            "Projeto Power BI (PBIP) com um visual personalizado que leva o visualizador para dentro do relatório.",
+            "Scripts em Python para extrair o catálogo de peças e gerar os dados de teste."
+          ]
+        }
+      ],
+      "tecnologias": [
+        "Three.js",
+        "Blender",
+        "Power BI",
+        "TypeScript",
+        "Python",
+        "JavaScript"
+      ],
+      "telas": []
+    },
+    {
+      "slug": "extracao-cvm",
+      "nome": "Extração de demonstrativos da CVM",
+      "curto": "Extração CVM",
+      "subtitulo": "Dados contábeis de 30 companhias para uma pesquisa acadêmica",
+      "categorias": [
+        "dados"
+      ],
+      "papel": "Out. 2026",
+      "cartao": "Script que monta um painel de 30 companhias abertas em 5 anos a partir dos dados públicos da CVM e preenche a planilha da pesquisa.",
+      "resumo": "Script que baixa os demonstrativos financeiros publicados pela CVM, extrai cinco variáveis contábeis de 30 companhias abertas entre 2019 e 2023 e preenche a planilha de uma pesquisa acadêmica.",
+      "demo": null,
+      "demo_rotulo": null,
+      "links": [
+        {
+          "rotulo": "Ver o código no GitHub",
+          "url": "https://github.com/IsraelMdc/ScraperInvestSide"
+        }
+      ],
+      "nota": "Sem demo: é um script de linha de comando. O repositório traz um notebook que explica cada etapa.",
+      "numeros": [
+        {
+          "valor": "30",
+          "rotulo": "companhias abertas"
+        },
+        {
+          "valor": "5 anos",
+          "rotulo": "de 2019 a 2023"
+        },
+        {
+          "valor": "150",
+          "rotulo": "observações anuais"
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "O problema",
+          "tipo": "p",
+          "itens": [
+            "Os dados eram consultados manualmente em um site que passou a exigir login. A CVM, fonte primária dos demonstrativos, publica os mesmos dados em arquivos abertos."
+          ]
+        },
+        {
+          "titulo": "O que fiz",
+          "tipo": "ul",
+          "itens": [
+            "Mapeamento dos tickers da B3 para os códigos de registro da CVM, com os casos de empresas que mudaram de registro.",
+            "Download dos arquivos anuais com cache local, para não baixar de novo o que já existe.",
+            "Extração das contas pelo plano padronizado, com prioridade para o demonstrativo consolidado e recurso ao individual.",
+            "Preenchimento da planilha com openpyxl, preservando a formatação e criando um backup antes de alterar.",
+            "Uma aba com os dados em formato longo, pronta para análise estatística.",
+            "Notebook didático que explica o processo passo a passo."
+          ]
+        }
+      ],
+      "tecnologias": [
+        "Python",
+        "openpyxl",
+        "Jupyter",
+        "Excel"
+      ],
+      "telas": []
+    },
+    {
+      "slug": "curso-power-bi-dax",
+      "nome": "Curso Power BI e DAX para Manutenção",
+      "curto": "Curso Power BI",
+      "subtitulo": "Treinamento corporativo, CEDTEC, turma Samarco",
+      "categorias": [
+        "bi"
+      ],
+      "papel": "Instrutor, 9 a 13 de novembro de 2026",
+      "cartao": "Treinamento de 40 horas em que cada profissional de manutenção construiu o próprio painel.",
+      "resumo": "Treinamento corporativo de 40 horas, em cinco dias, para profissionais de manutenção da Samarco. Cada participante desenvolveu o próprio painel de manutenção, que crescia a cada dia.",
+      "demo": "https://israelmdc.github.io/Curso_PowerBI_Dax/",
+      "demo_rotulo": "Demo gratuita",
+      "links": [],
+      "nota": "A demo é a página do curso, com cronograma, bases de dados fictícias, roteiros e slides de cada dia.",
+      "numeros": [
+        {
+          "valor": "40 h",
+          "rotulo": "de treinamento"
+        },
+        {
+          "valor": "5 dias",
+          "rotulo": "do dado bruto ao indicador"
+        },
+        {
+          "valor": "1 painel",
+          "rotulo": "construído por participante"
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "O percurso",
+          "tipo": "ol",
+          "itens": [
+            "Do sistema para o Power BI: trazer os dados exportados.",
+            "Dado limpo, modelo certo: Power Query e modelagem dimensional em esquema estrela.",
+            "O painel que responde perguntas: relacionamentos e visuais.",
+            "Falando DAX: CALCULATE, contexto de filtro, SUMX, inteligência de tempo e RANKX.",
+            "Indicadores da manutenção: MTBF, MTTR, backlog e Pareto de falhas."
+          ]
+        },
+        {
+          "titulo": "Como foi conduzido",
+          "tipo": "ul",
+          "itens": [
+            "Duas turmas se revezaram entre o laboratório e a sala; conduzi a Turma B.",
+            "Cada aluno trabalhou no próprio arquivo, só com dados fictícios do curso.",
+            "Prova inicial e prova final, para comparar o ponto de partida com o aprendizado."
+          ]
+        }
+      ],
+      "tecnologias": [
+        "Power BI",
+        "DAX",
+        "Power Query",
+        "Excel"
+      ],
+      "telas": []
+    },
+    {
+      "slug": "curso-excel-power-query",
+      "nome": "Curso Excel Avançado e Power Query",
+      "curto": "Curso Excel",
+      "subtitulo": "Site do curso, CEDTEC, turma Samarco",
+      "categorias": [
+        "bi"
+      ],
+      "papel": "Professor e autor do material, dez. 2026",
+      "cartao": "Site de um curso de 40 horas: roteiros passo a passo, 36 aulas com quiz e planilhas de prática com dados de manutenção.",
+      "resumo": "Site que acompanha um curso presencial de 40 horas: em cinco dias, a turma sai da planilha de anotação e chega a uma pasta de trabalho de manutenção que se atualiza sozinha.",
+      "demo": "https://israelmdc.github.io/Curso_Excel/",
+      "demo_rotulo": "Demo gratuita",
+      "links": [],
+      "nota": "A demo é o próprio site do curso. A área do professor exige login.",
+      "numeros": [
+        {
+          "valor": "40 h",
+          "rotulo": "de curso em 5 dias"
+        },
+        {
+          "valor": "36",
+          "rotulo": "aulas com quiz"
+        },
+        {
+          "valor": "76",
+          "rotulo": "passos nos roteiros práticos"
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "O material",
+          "tipo": "ul",
+          "itens": [
+            "Para cada dia, um Roteiro Prático, que conduz a turma no Excel, e um Guia de Explicação, que mostra o porquê de cada passo.",
+            "Uma aula para cada seção da apostila, com quiz no fim, e colas para imprimir.",
+            "Planilhas de prática com dados de manutenção, geradas por um script em Python.",
+            "Busca por aula, função ou passo, e progresso salvo no navegador, sem cadastro."
+          ]
+        },
+        {
+          "titulo": "Como o site é feito",
+          "tipo": "ul",
+          "itens": [
+            "Conteúdo em Markdown e um gerador em Node.js que monta o site estático.",
+            "Verificação que falha se houver aula sem quiz, figura sem uso ou link quebrado.",
+            "Script que confere, no Excel instalado, os resultados escritos nos roteiros."
+          ]
+        }
+      ],
+      "tecnologias": [
+        "Excel",
+        "Power Query",
+        "Node.js",
+        "Python",
+        "JavaScript"
+      ],
+      "telas": []
+    },
+    {
+      "slug": "rag-automacoes-ia",
+      "nome": "Assistente RAG e automações com IA",
+      "curto": "Assistente RAG",
+      "subtitulo": "Consulta a documentos legislativos com IA local",
+      "categorias": [
+        "ia"
+      ],
+      "papel": "Desenvolvedor, set. 2026",
+      "cartao": "Assistente que responde sobre documentos legislativos, evoluído em quatro versões até rodar 100% local.",
+      "resumo": "Assistente que responde perguntas sobre os documentos legislativos, evoluído em quatro versões até rodar inteiro em máquina local, e uma automação que transcreve e resume vídeos.",
+      "demo": null,
+      "demo_rotulo": null,
+      "links": [],
+      "nota": "Sem demo pública: os fluxos rodavam em ambiente interno.",
+      "numeros": [],
+      "secoes": [
+        {
+          "titulo": "A evolução do assistente",
+          "tipo": "ol",
+          "itens": [
+            "Pinecone com embeddings e chat do Gemini, alimentado por gatilhos do Google Drive, um para cada tipo de proposição.",
+            "Varredura em lote, deduplicação e pausas para respeitar o limite da API.",
+            "Troca do Pinecone por um Qdrant local.",
+            "Tudo local: Qdrant, embeddings bge-m3 no LM Studio e um agente com memória e ferramenta de busca vetorial."
+          ]
+        },
+        {
+          "titulo": "Transcrição de vídeos",
+          "tipo": "ul",
+          "itens": [
+            "Leitura dos vídeos em pastas do Google Drive e transcrição com Faster-Whisper na GPU.",
+            "Título e resumo gerados por um LLM local.",
+            "Registro numa planilha de controle, que evita processar o mesmo vídeo duas vezes."
+          ]
+        }
+      ],
+      "tecnologias": [
+        "n8n",
+        "Qdrant",
+        "Pinecone",
+        "LM Studio",
+        "Gemini",
+        "Whisper"
+      ],
+      "telas": []
+    },
+    {
+      "slug": "secretaria-virtual",
+      "nome": "Secretária Virtual",
+      "curto": "Secretária Virtual",
+      "subtitulo": "Agenda pelo WhatsApp",
+      "categorias": [
+        "ia"
+      ],
+      "papel": "Projeto pessoal, abr. a set. 2026",
+      "cartao": "Bot de WhatsApp que responde \"o que temos na sexta?\" consultando Google Calendar e Outlook.",
+      "resumo": "Bot de WhatsApp que responde em português perguntas como \"o que temos na sexta?\", consultando Google Calendar e Outlook em paralelo e devolvendo uma agenda única.",
+      "demo": "https://israelmdc.github.io/Secretaria-Virtual-Inteligente/",
+      "demo_rotulo": "Ver documentação",
+      "links": [],
+      "nota": "O link leva à documentação pública do projeto; o bot em si não tem demo aberta.",
+      "numeros": [],
+      "secoes": [
+        {
+          "titulo": "Decisões",
+          "tipo": "ul",
+          "itens": [
+            "As datas (\"amanhã\", \"sexta que vem\", \"daqui a 3 dias\") são interpretadas em código, sem LLM: não gasta cota e não inventa datas.",
+            "O LLM só redige a resposta final.",
+            "Filtros descartam mensagens do próprio bot, de grupos e vazias; cada descarte registra o motivo, o que facilita a depuração.",
+            "Os eventos dos dois calendários saem em uma única visão cronológica."
+          ]
+        }
+      ],
+      "tecnologias": [
+        "n8n",
+        "Gemini",
+        "Google Calendar",
+        "Microsoft Graph",
+        "WAHA"
+      ],
+      "telas": []
+    },
+    {
+      "slug": "dark-channel",
+      "nome": "Dark Channel",
+      "curto": "Dark Channel",
+      "subtitulo": "Produção de vídeos curtos em 3D orquestrada por IA",
+      "categorias": [
+        "ia"
+      ],
+      "papel": "Projeto pessoal, em desenvolvimento desde dez. 2026",
+      "cartao": "Pipeline local que produz vídeos curtos em 3D: agentes de IA por etapa, voz sintetizada e render na GPU, tudo em Docker.",
+      "resumo": "Pipeline para produzir vídeos curtos em 3D para um canal sem apresentador. Uma equipe de agentes de IA cuida de cada etapa, eu dirijo e aprovo, e quase tudo roda em máquina local.",
+      "demo": null,
+      "demo_rotulo": null,
+      "links": [],
+      "nota": "Sem demo pública: o código é privado e o projeto está em desenvolvimento, ainda sem vídeos publicados.",
+      "numeros": [
+        {
+          "valor": "2 min 42 s",
+          "rotulo": "para renderizar uma prévia na GPU (antes, 24 min 36 s)"
+        },
+        {
+          "valor": "4",
+          "rotulo": "rodadas de teste cego de voz"
+        },
+        {
+          "valor": "16",
+          "rotulo": "decisões de arquitetura registradas"
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "O que fiz",
+          "tipo": "ul",
+          "itens": [
+            "Comando de linha em Python que conduz as etapas: diagnóstico do ambiente, mídia, narração, composição e painel do canal.",
+            "Ambiente inteiro em Docker, com um container para o pipeline e outro, com GPU, para a voz.",
+            "Escolha do sintetizador de voz por teste cego entre três modelos, em quatro rodadas, medindo tempo e uso de memória.",
+            "Render das animações na GPU dentro do container: uma prévia de 121 s caiu de 24 min 36 s para 2 min 42 s.",
+            "Áudio normalizado em -14 LUFS na composição final.",
+            "Busca de mídia só com licenças aceitas, em Wikimedia Commons e Openverse, com registro da origem.",
+            "Calendário de conteúdo, painel do canal e notas sincronizadas com o Obsidian."
+          ]
+        }
+      ],
+      "tecnologias": [
+        "Python",
+        "Docker",
+        "LM Studio",
+        "Three.js",
+        "Blender",
+        "Node.js"
+      ],
+      "telas": [],
+      "resultado": "Render de 24 min para 2 min 42 s"
+    },
+    {
+      "slug": "tcc-bot-saude-emocional",
+      "nome": "Chatbot de WhatsApp para pesquisa em saúde emocional",
+      "curto": "Bot de saúde emocional",
+      "subtitulo": "Trabalho de conclusão de curso, IFES",
+      "categorias": [
+        "ia",
+        "pesquisa"
+      ],
+      "papel": "Autor único, 2026. Orientador: Prof. Dr. Thiago Meireles Paixão",
+      "cartao": "TCC: bot que aplica o questionário PHQ-9 numa conversa de WhatsApp, com consentimento LGPD.",
+      "resumo": "Um bot que aplica o questionário PHQ-9 e coleta um vídeo curto numa única conversa de WhatsApp, sem instalar aplicativo e com consentimento LGPD.",
+      "demo": null,
+      "demo_rotulo": null,
+      "links": [],
+      "nota": "Sem demo pública. O sistema está construído e testado em ambiente local; a coleta com participantes ainda não começou.",
+      "numeros": [
+        {
+          "valor": "6",
+          "rotulo": "serviços em Docker Compose"
+        },
+        {
+          "valor": "59",
+          "rotulo": "nós no workflow"
+        },
+        {
+          "valor": "32",
+          "rotulo": "testes de integração"
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "O problema",
+          "tipo": "p",
+          "itens": [
+            "Coletar dados de pesquisa em saúde mental é caro, e exigir a instalação de um aplicativo reduz a adesão dos participantes."
+          ]
+        },
+        {
+          "titulo": "O que fiz",
+          "tipo": "ul",
+          "itens": [
+            "Workflow do n8n gerado por código em Node.js e publicado pela API, o que permite versionar e revisar por diff.",
+            "Máquina de estados da conversa: consentimento, nove perguntas, vídeo, resumo e confirmação, com \"voltar\", \"cancelar\" e retomada.",
+            "Correção de uma condição de corrida na deduplicação de mensagens com INCR atômico no Redis.",
+            "Privacidade desde o desenho: telefone separado dos dados, nada gravado antes do aceite e painel com acesso somente de leitura.",
+            "Painel do pesquisador em Django, com gráficos e exportação CSV."
+          ]
+        }
+      ],
+      "tecnologias": [
+        "n8n",
+        "Node.js",
+        "Redis",
+        "PostgreSQL",
+        "Django",
+        "Docker"
+      ],
+      "telas": []
+    },
+    {
+      "slug": "aw-board",
+      "nome": "AW-Board",
+      "curto": "AW-Board",
+      "subtitulo": "Lousa virtual controlada por gestos",
+      "categorias": [
+        "pesquisa",
+        "ia"
+      ],
+      "papel": "Bolsista de Iniciação Científica (PIBIC/FAPES), IFES, set. 2023 a set. 2024",
+      "cartao": "Escrever e passar slides com gestos no ar, usando só uma câmera comum, sem sensores especiais.",
+      "resumo": "Escrever e passar slides com gestos no ar, usando só uma câmera comum, sem sensores especiais.",
+      "demo": null,
+      "demo_rotulo": null,
+      "links": [
+        {
+          "rotulo": "Ler a matéria n'A Gazeta",
+          "url": "https://www.agazeta.com.br/es/cotidiano/alunos-do-es-desenvolvem-tecnologia-que-permite-escrever-no-ar-0925"
+        }
+      ],
+      "nota": "Sem demo pública.",
+      "numeros": [
+        {
+          "valor": "18",
+          "rotulo": "participantes nos datasets"
+        },
+        {
+          "valor": "Menção Honrosa",
+          "rotulo": "FECINC 2024"
+        },
+        {
+          "valor": "Artigo aceito",
+          "rotulo": "ERI-ES 2024, como coautor"
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "O que fiz",
+          "tipo": "ul",
+          "itens": [
+            "Detecção de mãos com MediaPipe como base do reconhecimento de gestos.",
+            "Dois datasets, de gestos estáticos e dinâmicos, gravados com 18 participantes em condições padronizadas.",
+            "Tratamento da perda de rastreamento, que eliminou os traços desconexos.",
+            "Comparação com o OpenPose, descartado depois de teste por rastrear pior.",
+            "Lousa em OpenCV: desenhar, escrever, apagar, salvar e passar slides com gestos.",
+            "Interface em Unity (C#), integrada aos módulos em Python por uma API em Flask."
+          ]
+        }
+      ],
+      "tecnologias": [
+        "Python",
+        "OpenCV",
+        "MediaPipe",
+        "Unity (C#)",
+        "Flask"
+      ],
+      "telas": [],
+      "resultado": "Menção Honrosa na FECINC 2024"
+    },
+    {
+      "slug": "homologacao-ramal",
+      "nome": "Caderno de testes de homologação de ramal",
+      "curto": "Homologação de ramal",
+      "subtitulo": "Checklist interativo para telefonia",
+      "categorias": [
+        "web"
+      ],
+      "papel": "Nov. 2026",
+      "cartao": "Checklist interativo que organiza 38 testes de telefonia em um fluxo guiado, com progresso e exportação em CSV.",
+      "resumo": "Transforma uma folha de testes de homologação de ramais telefônicos em um fluxo guiado: os testes são agrupados em baterias, para validar vários requisitos na mesma ligação.",
+      "demo": "https://israelmdc.github.io/Homologacao_ramal/",
+      "demo_rotulo": "Demo gratuita",
+      "links": [],
+      "nota": "A demo abre o caderno completo; as marcações ficam só no seu navegador.",
+      "numeros": [
+        {
+          "valor": "38",
+          "rotulo": "itens no caderno"
+        },
+        {
+          "valor": "23",
+          "rotulo": "testes ativos"
+        },
+        {
+          "valor": "5",
+          "rotulo": "baterias de chamadas"
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "O que fiz",
+          "tipo": "ul",
+          "itens": [
+            "Fluxo passo a passo, com marcação de aprovado ou reprovado em cada item.",
+            "Fluxograma da sequência de chamadas, desenhado com Mermaid.",
+            "Contadores de progresso, aprovados, reprovados e pendentes.",
+            "Estado salvo no navegador, exportação em CSV e versão para impressão."
+          ]
+        }
+      ],
+      "tecnologias": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Mermaid"
+      ],
+      "telas": []
+    },
+    {
+      "slug": "galeria-3d-esp32",
+      "nome": "Galeria 3D servida por um ESP32",
+      "curto": "Galeria 3D no ESP32",
+      "subtitulo": "WebGL entregue por um microcontrolador",
+      "categorias": [
+        "iot"
+      ],
+      "papel": "Projeto pessoal, ago. a out. 2026",
+      "cartao": "Galeria 3D em WebGL cujos arquivos saem direto da memória flash de um ESP32.",
+      "resumo": "Uma galeria 3D em WebGL cujos arquivos são entregues direto da memória flash de um microcontrolador ESP32.",
+      "demo": "https://israelmdc.github.io/esp32-webgl-3d-gallery/",
+      "demo_rotulo": "Demo gratuita",
+      "links": [
+        {
+          "rotulo": "Ver o código no GitHub",
+          "url": "https://github.com/IsraelMdc/esp32-webgl-3d-gallery"
+        }
+      ],
+      "nota": "A demo roda no GitHub Pages; no projeto original, a mesma página é servida pela placa.",
+      "numeros": [],
+      "secoes": [
+        {
+          "titulo": "O que fiz",
+          "tipo": "ul",
+          "itens": [
+            "Cena em Three.js com materiais PBR, modelos GLTF, InstancedMesh e colisão.",
+            "Controles para computador e celular e áudio procedural com a Web Audio API.",
+            "Firmware em C++ que entrega os arquivos compactados direto da flash, com a partição LittleFS ampliada para 2,62 MB.",
+            "O botão físico da placa dispara efeitos na página."
+          ]
+        }
+      ],
+      "tecnologias": [
+        "C++",
+        "ESP32",
+        "PlatformIO",
+        "Three.js",
+        "JavaScript"
+      ],
+      "telas": []
+    }
+  ]
+}
