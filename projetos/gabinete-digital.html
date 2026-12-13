@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabinete Digital | Israel Magalhães</title>
 <meta name="description" content="Pipeline diário que coleta, guarda e torna consultáveis 28 mil processos legislativos e 179 mil PDFs.">
+<meta name="theme-color" content="#0F1830">
 <meta property="og:title" content="Gabinete Digital | Israel Magalhães">
 <meta property="og:description" content="Pipeline diário que coleta, guarda e torna consultáveis 28 mil processos legislativos e 179 mil PDFs.">
 <meta property="og:type" content="website">
@@ -15,22 +16,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 </head>
-<body>
-<header class="topbar">
-  <a href="../index.html">Israel Magalhães do Carmo</a>
-  <a href="../index.html#projetos">Todos os projetos</a>
+<body class="page">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28"><span>Israel Magalhães</span><span class="sr">, voltar ao início</span></a>
+    <nav class="bar-nav" aria-label="Seções"><a href="../index.html#sobre">Sobre</a><a href="../index.html#experiencia">Experiência</a><a href="../index.html#projetos" aria-current="true">Projetos</a><a href="../index.html#contato">Contato</a></nav>
+    <a class="btn bar-cv" href="../assets/Curriculo_Israel_Magalhaes.pdf" download>Baixar currículo</a>
+  </div>
 </header>
-<main class="project">
-<article class="project-inner">
+<main class="panels" id="conteudo" tabindex="-1">
+<article class="panel wide project">
   <p class="cat">Engenharia de dados, Sistemas web</p>
   <h1>Gabinete Digital</h1>
-  <p class="sub">Monitoramento dos processos legislativos da Câmara da Serra</p>
-  <p class="meta">Desenvolvedor único, set. a out. 2026</p>
+  <p class="meta">Monitoramento dos processos legislativos da Câmara da Serra. Desenvolvedor único, set. a out. 2026</p>
   <p class="lead">Pipeline que coleta todo dia os processos, as tramitações e os documentos do portal da Câmara Municipal da Serra, guarda tudo em PostgreSQL e avisa a assessoria jurídica do que mudou.</p>
-  <div class="actions">
-<a class="btn primary" href="https://israelmdc.github.io/reportsOfficeChamber/" target="_blank" rel="noopener">Demo gratuita</a>
-<a class="btn" href="https://israelmdc.github.io/reportsOfficeChamber/tecnica.html" target="_blank" rel="noopener">Página técnica</a>
-</div>
+  <div class="actions"><a class="btn primary" href="https://israelmdc.github.io/reportsOfficeChamber/" target="_blank" rel="noopener">Demo gratuita<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (abre em nova aba)</span></a><a class="btn" href="https://israelmdc.github.io/reportsOfficeChamber/tecnica.html" target="_blank" rel="noopener">Página técnica<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (abre em nova aba)</span></a></div>
 <p class="note">O código é privado e o sistema roda localmente. A demo é a apresentação pública do projeto, com telas reais.</p>
   <dl class="stats">
 <div><dt>processos na base</dt><dd>28.436</dd></div>
@@ -56,19 +57,17 @@
 </section>
 <section>
 <h2>Tecnologias</h2>
-<ul class="tech"><li>Python</li><li>PostgreSQL</li><li>Playwright</li><li>Flask</li><li>Redis</li><li>Docker</li><li>GitHub Actions</li></ul>
+<ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Playwright</li><li>Flask</li><li>Redis</li><li>Docker</li><li>GitHub Actions</li></ul>
 </section>
 <section>
 <h2>Telas</h2>
 <div class="shots">
-<figure><a href="../assets/projetos/gabinete-painel.png"><img src="../assets/projetos/gabinete-painel.png" alt="Painel de processos, com filtros por vereador, categoria, situação e ano." loading="lazy"></a><figcaption>Painel de processos, com filtros por vereador, categoria, situação e ano.</figcaption></figure>
-<figure><a href="../assets/projetos/gabinete-processo.png"><img src="../assets/projetos/gabinete-processo.png" alt="Ficha de um processo: setor atual, rota percorrida e documentos baixados." loading="lazy"></a><figcaption>Ficha de um processo: setor atual, rota percorrida e documentos baixados.</figcaption></figure>
+<figure><a href="../assets/projetos/gabinete-painel.png"><img src="../assets/projetos/gabinete-painel.jpg" alt="Painel de processos, com filtros por vereador, categoria, situação e ano." width="1440" height="900" loading="lazy"></a><figcaption>Painel de processos, com filtros por vereador, categoria, situação e ano.</figcaption></figure>
+<figure><a href="../assets/projetos/gabinete-processo.png"><img src="../assets/projetos/gabinete-processo.jpg" alt="Ficha de um processo: setor atual, rota percorrida e documentos baixados." width="1440" height="900" loading="lazy"></a><figcaption>Ficha de um processo: setor atual, rota percorrida e documentos baixados.</figcaption></figure>
 </div>
 </section>
-
   <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
 </article>
 </main>
-<footer class="site-foot"><a href="mailto:israelmcarmo@gmail.com">israelmcarmo@gmail.com</a></footer>
 </body>
 </html>
