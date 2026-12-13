@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro de Pessoas | Israel Magalhães</title>
+<meta name="description" content="Sistema em produção para cadastrar contatos e acompanhar demandas, com RBAC, Row-Level Security e auditoria.">
+<meta property="og:title" content="Cadastro de Pessoas | Israel Magalhães">
+<meta property="og:description" content="Sistema em produção para cadastrar contatos e acompanhar demandas, com RBAC, Row-Level Security e auditoria.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://israelmdc.github.io/projetos/cadastro-de-pessoas.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="../index.html">Israel Magalhães do Carmo</a>
+  <a href="../index.html#projetos">Todos os projetos</a>
+</header>
+<main class="project">
+<article class="project-inner">
+  <p class="cat">Sistemas web</p>
+  <h1>Cadastro de Pessoas</h1>
+  <p class="sub">CRM de um gabinete parlamentar</p>
+  <p class="meta">Desenvolvedor único, mar. a out. 2026</p>
+  <p class="lead">Sistema web para um gabinete cadastrar contatos e acompanhar as demandas que recebe, com controle de acesso por papel, trilha de auditoria e mapa por bairro. Projetei e construí sozinho, do banco ao deploy, e ele entrou em produção.</p>
+  <p class="note">Sem demo pública: o sistema guarda dados pessoais protegidos pela LGPD e o código é privado. As telas abaixo usam dados de teste.</p>
+  <dl class="stats">
+<div><dt>testes automatizados</dt><dd>cerca de 460</dd></div>
+<div><dt>versões com changelog</dt><dd>29</dd></div>
+<div><dt>endpoints</dt><dd>55</dd></div>
+<div><dt>permissões em 3 papéis</dt><dd>21</dd></div>
+</dl>
+<section>
+<h2>O problema</h2>
+<ul>
+  <li>Quem vê o quê importa: cada papel enxerga só o que pode, e isso precisa ser garantido pelo sistema.</li>
+  <li>Dado pessoal é sensível: toda ação precisa ser rastreável e uma exportação não pode vazar campos internos.</li>
+  <li>O uso é de campo: quem usa está no celular, digita CEP e precisa de mapa e de listas prontas.</li>
+</ul>
+</section>
+<section>
+<h2>O que fiz</h2>
+<ul>
+  <li>Cadastro com vários telefones por pessoa, endereço pelo CEP e autocomplete de 5.571 cidades e 10.751 bairros do IBGE.</li>
+  <li>Busca no servidor com 6 filtros combináveis e paginação, executada em funções SQL.</li>
+  <li>Exportação CSV limitada a colunas permitidas, com cada exportação registrada.</li>
+  <li>Mapa por bairro com os mesmos filtros da listagem.</li>
+  <li>Kanban de triagem de demandas com arrastar e soltar e indicadores de produtividade.</li>
+  <li>RBAC na aplicação e Row-Level Security no PostgreSQL: duas barreiras, para um erro na API não expor dados.</li>
+  <li>Auditoria com o estado antes e depois de cada alteração e registro das sessões de acesso.</li>
+  <li>Imagem Docker multi-stage, deploy no Fly.io e migrações de produção com rollback.</li>
+</ul>
+</section>
+<section>
+<h2>Tecnologias</h2>
+<ul class="tech"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>JavaScript</li><li>Docker</li><li>Fly.io</li><li>pytest</li></ul>
+</section>
+<section>
+<h2>Telas</h2>
+<div class="shots">
+<figure><a href="../assets/projetos/cadastro-triagem-kanban.png"><img src="../assets/projetos/cadastro-triagem-kanban.png" alt="Triagem de demandas em kanban." loading="lazy"></a><figcaption>Triagem de demandas em kanban.</figcaption></figure>
+<figure><a href="../assets/projetos/cadastro-mapa-choropleth.png"><img src="../assets/projetos/cadastro-mapa-choropleth.png" alt="Mapa por bairro." loading="lazy"></a><figcaption>Mapa por bairro.</figcaption></figure>
+<figure><a href="../assets/projetos/cadastro-admin-auditoria.png"><img src="../assets/projetos/cadastro-admin-auditoria.png" alt="Trilha de auditoria com filtros." loading="lazy"></a><figcaption>Trilha de auditoria com filtros.</figcaption></figure>
+<figure><a href="../assets/projetos/cadastro-admin-permissoes.png"><img src="../assets/projetos/cadastro-admin-permissoes.png" alt="Permissões por papel." loading="lazy"></a><figcaption>Permissões por papel.</figcaption></figure>
+</div>
+</section>
+
+  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+</article>
+</main>
+<footer class="site-foot"><a href="mailto:israelmcarmo@gmail.com">israelmcarmo@gmail.com</a></footer>
+</body>
+</html>

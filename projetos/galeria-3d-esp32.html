@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeria 3D servida por um ESP32 | Israel Magalhães</title>
+<meta name="description" content="Galeria 3D em WebGL cujos arquivos saem direto da memória flash de um ESP32.">
+<meta property="og:title" content="Galeria 3D servida por um ESP32 | Israel Magalhães">
+<meta property="og:description" content="Galeria 3D em WebGL cujos arquivos saem direto da memória flash de um ESP32.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://israelmdc.github.io/projetos/galeria-3d-esp32.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="../index.html">Israel Magalhães do Carmo</a>
+  <a href="../index.html#projetos">Todos os projetos</a>
+</header>
+<main class="project">
+<article class="project-inner">
+  <p class="cat">IoT e Web</p>
+  <h1>Galeria 3D servida por um ESP32</h1>
+  <p class="sub">WebGL entregue por um microcontrolador</p>
+  <p class="meta">Projeto pessoal, ago. a out. 2026</p>
+  <p class="lead">Uma galeria 3D em WebGL cujos arquivos são entregues direto da memória flash de um microcontrolador ESP32.</p>
+  <div class="actions">
+<a class="btn primary" href="https://israelmdc.github.io/esp32-webgl-3d-gallery/" target="_blank" rel="noopener">Demo gratuita</a>
+<a class="btn" href="https://github.com/IsraelMdc/esp32-webgl-3d-gallery" target="_blank" rel="noopener">Ver o código no GitHub</a>
+</div>
+<p class="note">A demo roda no GitHub Pages; no projeto original, a mesma página é servida pela placa.</p>
+  <section>
+<h2>O que fiz</h2>
+<ul>
+  <li>Cena em Three.js com materiais PBR, modelos GLTF, InstancedMesh e colisão.</li>
+  <li>Controles para computador e celular e áudio procedural com a Web Audio API.</li>
+  <li>Firmware em C++ que entrega os arquivos compactados direto da flash, com a partição LittleFS ampliada para 2,62 MB.</li>
+  <li>O botão físico da placa dispara efeitos na página.</li>
+</ul>
+</section>
+<section>
+<h2>Tecnologias</h2>
+<ul class="tech"><li>C++</li><li>ESP32</li><li>PlatformIO</li><li>Three.js</li><li>JavaScript</li></ul>
+</section>
+
+  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+</article>
+</main>
+<footer class="site-foot"><a href="mailto:israelmcarmo@gmail.com">israelmcarmo@gmail.com</a></footer>
+</body>
+</html>

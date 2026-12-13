@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistente RAG e automações com IA | Israel Magalhães</title>
+<meta name="description" content="Assistente que responde sobre documentos legislativos, evoluído em quatro versões até rodar 100% local.">
+<meta property="og:title" content="Assistente RAG e automações com IA | Israel Magalhães">
+<meta property="og:description" content="Assistente que responde sobre documentos legislativos, evoluído em quatro versões até rodar 100% local.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://israelmdc.github.io/projetos/rag-automacoes-ia.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="../index.html">Israel Magalhães do Carmo</a>
+  <a href="../index.html#projetos">Todos os projetos</a>
+</header>
+<main class="project">
+<article class="project-inner">
+  <p class="cat">IA aplicada</p>
+  <h1>Assistente RAG e automações com IA</h1>
+  <p class="sub">Consulta a documentos legislativos com IA local</p>
+  <p class="meta">Desenvolvedor, set. 2026</p>
+  <p class="lead">Assistente que responde perguntas sobre os documentos legislativos, evoluído em quatro versões até rodar inteiro em máquina local, e uma automação que transcreve e resume vídeos.</p>
+  <p class="note">Sem demo pública: os fluxos rodavam em ambiente interno.</p>
+  <section>
+<h2>A evolução do assistente</h2>
+<ol>
+  <li>Pinecone com embeddings e chat do Gemini, alimentado por gatilhos do Google Drive, um para cada tipo de proposição.</li>
+  <li>Varredura em lote, deduplicação e pausas para respeitar o limite da API.</li>
+  <li>Troca do Pinecone por um Qdrant local.</li>
+  <li>Tudo local: Qdrant, embeddings bge-m3 no LM Studio e um agente com memória e ferramenta de busca vetorial.</li>
+</ol>
+</section>
+<section>
+<h2>Transcrição de vídeos</h2>
+<ul>
+  <li>Leitura dos vídeos em pastas do Google Drive e transcrição com Faster-Whisper na GPU.</li>
+  <li>Título e resumo gerados por um LLM local.</li>
+  <li>Registro numa planilha de controle, que evita processar o mesmo vídeo duas vezes.</li>
+</ul>
+</section>
+<section>
+<h2>Tecnologias</h2>
+<ul class="tech"><li>n8n</li><li>Qdrant</li><li>Pinecone</li><li>LM Studio</li><li>Gemini</li><li>Whisper</li></ul>
+</section>
+
+  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+</article>
+</main>
+<footer class="site-foot"><a href="mailto:israelmcarmo@gmail.com">israelmcarmo@gmail.com</a></footer>
+</body>
+</html>
