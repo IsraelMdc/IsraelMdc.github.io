@@ -215,7 +215,7 @@ html:not(.js) .filters { display: none; }
 .card:hover { background: var(--raised-hover); border-color: var(--control); color: var(--text); transform: translateY(-2px); }
 .card:active { transform: none; }
 .thumb { display: block; margin: -1.25rem -1.25rem 1.25rem; border-bottom: 1px solid var(--line); }
-.thumb img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: top; }
+.thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: left top; }
 .cat { margin: 0 0 var(--s1); color: var(--support); font-size: var(--fs-small); }
 .card .desc { margin: var(--s2) 0 var(--s4); color: var(--muted); font-size: var(--fs-small); line-height: 1.5; }
 .card .result { margin: 0 0 var(--s4); padding-left: var(--s3); border-left: 2px solid var(--support); font-weight: 600; font-size: var(--fs-small); }

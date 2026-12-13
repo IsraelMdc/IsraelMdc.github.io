@@ -341,7 +341,12 @@
         "Python",
         "JavaScript"
       ],
-      "telas": []
+      "telas": [
+        {
+          "arquivo": "recuperadora-3d.jpg",
+          "legenda": "Visualizador 3D, com a árvore de componentes ao lado."
+        }
+      ]
     },
     {
       "slug": "extracao-cvm",
@@ -404,7 +409,12 @@
         "Jupyter",
         "Excel"
       ],
-      "telas": []
+      "telas": [
+        {
+          "arquivo": "extracao-cvm.jpg",
+          "legenda": "Notebook que explica a extração passo a passo."
+        }
+      ]
     },
     {
       "slug": "curso-power-bi-dax",
@@ -463,7 +473,12 @@
         "Power Query",
         "Excel"
       ],
-      "telas": []
+      "telas": [
+        {
+          "arquivo": "curso-power-bi.jpg",
+          "legenda": "Página do curso, com o cronograma de cada dia."
+        }
+      ]
     },
     {
       "slug": "curso-excel-power-query",
@@ -522,7 +537,12 @@
         "Python",
         "JavaScript"
       ],
-      "telas": []
+      "telas": [
+        {
+          "arquivo": "curso-excel.jpg",
+          "legenda": "Início do site do curso, com os cinco dias."
+        }
+      ]
     },
     {
       "slug": "rag-automacoes-ia",
@@ -569,7 +589,12 @@
         "Gemini",
         "Whisper"
       ],
-      "telas": []
+      "telas": [
+        {
+          "arquivo": "assistente-rag.jpg",
+          "legenda": "Diagrama da quarta versão, toda em máquina local."
+        }
+      ]
     },
     {
       "slug": "secretaria-virtual",
@@ -606,7 +631,12 @@
         "Microsoft Graph",
         "WAHA"
       ],
-      "telas": []
+      "telas": [
+        {
+          "arquivo": "secretaria-virtual.jpg",
+          "legenda": "Página de apresentação, com um exemplo de conversa."
+        }
+      ]
     },
     {
       "slug": "dark-channel",
@@ -660,7 +690,12 @@
         "Blender",
         "Node.js"
       ],
-      "telas": [],
+      "telas": [
+        {
+          "arquivo": "dark-channel.jpg",
+          "legenda": "Arte do canal, com os personagens em 3D."
+        }
+      ],
       "resultado": "Render de 24 min para 2 min 42 s"
     },
     {
@@ -721,7 +756,12 @@
         "Django",
         "Docker"
       ],
-      "telas": []
+      "telas": [
+        {
+          "arquivo": "tcc-painel.jpg",
+          "legenda": "Painel do pesquisador, com dados de teste."
+        }
+      ]
     },
     {
       "slug": "aw-board",
@@ -779,7 +819,12 @@
         "Unity (C#)",
         "Flask"
       ],
-      "telas": [],
+      "telas": [
+        {
+          "arquivo": "aw-board.jpg",
+          "legenda": "Texto escrito no ar, com gestos, na lousa do AW-Board."
+        }
+      ],
       "resultado": "Menção Honrosa na FECINC 2024"
     },
     {
@@ -829,7 +874,12 @@
         "CSS",
         "Mermaid"
       ],
-      "telas": []
+      "telas": [
+        {
+          "arquivo": "homologacao-ramal.jpg",
+          "legenda": "Caderno de testes, com progresso e fluxo guiado."
+        }
+      ]
     },
     {
       "slug": "galeria-3d-esp32",
@@ -871,7 +921,12 @@
         "Three.js",
         "JavaScript"
       ],
-      "telas": []
+      "telas": [
+        {
+          "arquivo": "galeria-3d.jpg",
+          "legenda": "Tela de entrada da galeria."
+        }
+      ]
     }
   ]
 }

@@ -132,7 +132,7 @@ def cargos(itens):
 
 def cartao(p):
     destaque = p['slug'] in ('gabinete-digital', 'cadastro-de-pessoas')
-    foto = f'<span class="thumb">{imagem("", p["telas"][0]["arquivo"], "", "-mini")}</span>\n      ' if destaque else ''
+    foto = f'<span class="thumb">{imagem("", p["telas"][0]["arquivo"], "", "-mini")}</span>\n      '
     resultado = f'<p class="result">{esc(p["resultado"])}</p>\n      ' if p.get('resultado') else ''
     tem_demo = p['demo'] and p['demo_rotulo'] == 'Demo gratuita'
     demo = '<span>Com demo</span>' if tem_demo else ''
@@ -227,7 +227,7 @@ def pagina_projeto(p):
         secoes += f'<section>\n<h2>{esc(s["titulo"])}</h2>\n{corpo}</section>\n'
     telas = ''
     if p['telas']:
-        telas = '<section>\n<h2>Telas</h2>\n<div class="shots">\n' + ''.join(
+        telas = '<section>\n<h2>Imagens</h2>\n<div class="shots">\n' + ''.join(
             f'<figure><a href="../assets/projetos/{t["arquivo"]}">{imagem("../", t["arquivo"], t["legenda"])}</a>'
             f'<figcaption>{esc(t["legenda"])}</figcaption></figure>\n' for t in p['telas']) + '</div>\n</section>\n'
     gravar(f'projetos/{p["slug"]}.html',

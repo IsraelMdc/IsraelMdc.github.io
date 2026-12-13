@@ -20,4 +20,4 @@ Não edite `index.html`, `curriculo.html` nem `projetos/*.html` à mão: o gerad
 | `script.js` | Painéis, filtros e o grafo, que é montado a partir dos cartões de projeto |
 | `curriculo.html` | Versão para impressão, de onde sai o PDF em `assets/` (imprimir em A4 pelo navegador) |
 
-Telas de projeto ficam em `assets/projetos/`. Se existir um `.jpg` com o mesmo nome do `.png`, a página mostra o `.jpg` e o clique abre o original. Os dois projetos em destaque usam também uma miniatura `-mini.jpg`.
+Telas de projeto ficam em `assets/projetos/`. Se existir um `.jpg` com o mesmo nome do `.png`, a página mostra o `.jpg` e o clique abre o original. Todo projeto precisa de pelo menos uma imagem em `telas`: a primeira vira a miniatura do cartão, lida de `<nome>-mini.jpg` (640 px de largura).
