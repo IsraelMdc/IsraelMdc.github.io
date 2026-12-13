@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=3596d33e">
 </head>
 <body class="page">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -27,32 +27,93 @@
 </header>
 <main class="panels" id="conteudo" tabindex="-1">
 <article class="panel wide project">
-  <p class="cat">IoT e Web</p>
+<header class="intro">
+  <p class="cat"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
   <h1>Galeria 3D servida por um ESP32</h1>
-  <p class="meta">WebGL entregue por um microcontrolador. Projeto pessoal, ago. a out. 2026</p>
+  <p class="sub">WebGL entregue por um microcontrolador</p>
   <p class="lead">Uma galeria 3D em WebGL cujos arquivos são entregues direto da memória flash de um microcontrolador ESP32.</p>
   <div class="actions"><a class="btn primary" href="https://israelmdc.github.io/esp32-webgl-3d-gallery/" target="_blank" rel="noopener">Demo gratuita<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (abre em nova aba)</span></a><a class="btn" href="https://github.com/IsraelMdc/esp32-webgl-3d-gallery" target="_blank" rel="noopener">Ver o código no GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (abre em nova aba)</span></a></div>
-<p class="note">A demo roda no GitHub Pages; no projeto original, a mesma página é servida pela placa.</p>
-  <section>
-<h2>O que fiz</h2>
+</header>
+<div class="cover"><figure><a href="../assets/projetos/galeria-3d.jpg"><img src="../assets/projetos/galeria-3d.jpg" alt="Tela de entrada da galeria." width="1440" height="806"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Tela de entrada da galeria.</figcaption></figure>
+</div>
+<div class="columns">
+<div class="main-col">
+<section>
+<h2>Solução</h2>
 <ul>
-  <li>Cena em Three.js com materiais PBR, modelos GLTF, InstancedMesh e colisão.</li>
-  <li>Controles para computador e celular e áudio procedural com a Web Audio API.</li>
-  <li>Firmware em C++ que entrega os arquivos compactados direto da flash, com a partição LittleFS ampliada para 2,62 MB.</li>
+  <li>Cena em Three.js com materiais PBR, modelos GLTF e colisão.</li>
+  <li>Controles para computador e celular.</li>
+  <li>Firmware em C++ com a partição LittleFS ampliada para 2,62 MB.</li>
   <li>O botão físico da placa dispara efeitos na página.</li>
 </ul>
 </section>
-<section>
-<h2>Tecnologias</h2>
-<ul class="tags"><li>C++</li><li>ESP32</li><li>PlatformIO</li><li>Three.js</li><li>JavaScript</li></ul>
-</section>
-<section>
-<h2>Imagens</h2>
-<div class="shots">
-<figure><a href="../assets/projetos/galeria-3d.jpg"><img src="../assets/projetos/galeria-3d.jpg" alt="Tela de entrada da galeria." width="1440" height="806" loading="lazy"></a><figcaption>Tela de entrada da galeria.</figcaption></figure>
 </div>
+<aside class="sheet" aria-label="Ficha do projeto">
+<dl>
+<div><dt>Participação</dt><dd>Projeto pessoal, ago. a out. 2026</dd></div>
+<div><dt>Categoria</dt><dd><a href="../index.html#projetos/iot">IoT e Web</a></dd></div>
+<div><dt>Tecnologias</dt><dd><ul class="tags"><li><a href="../index.html#projetos/tec-cpp">C++</a></li><li><a href="../index.html#projetos/tec-esp32">ESP32</a></li><li><a href="../index.html#projetos/tec-platformio">PlatformIO</a></li><li><a href="../index.html#projetos/tec-three-js">Three.js</a></li><li><a href="../index.html#projetos/tec-javascript">JavaScript</a></li></ul></dd></div>
+<div><dt>Demonstração</dt><dd>A demo roda no GitHub Pages; no projeto original, a mesma página é servida pela placa.</dd></div>
+</dl>
+<p><a href="../index.html#no/galeria-3d-esp32">Ver no mapa de projetos</a></p>
+</aside>
+</div>
+<section>
+<h2>Arquitetura</h2>
+<ol class="flow">
+<li><b>Memória flash</b><span>LittleFS, 2,62 MB</span></li>
+<li><b>ESP32</b><span>servidor HTTP em C++</span></li>
+<li><b>Navegador</b><span>Three.js</span></li>
+<li><b>Botão da placa</b><span>efeitos na cena</span></li>
+</ol>
 </section>
-  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+<section>
+<h2>Decisões técnicas</h2>
+<dl class="decisions">
+<div><dt>Arquivos já compactados na flash</dt><dd>O navegador descompacta, e a placa poupa seus 320 KB de memória.</dd></div>
+<div><dt>Geometria instanciada</dt><dd>Centenas de elementos repetidos são desenhados em uma chamada só.</dd></div>
+<div><dt>Áudio gerado por código</dt><dd>Dispensa arquivos de música.</dd></div>
+</dl>
+</section>
+<section>
+<h2>Projetos relacionados</h2>
+<ul class="cards">
+<li class="more" >
+  <a class="card compact" href="recuperadora-3d.html">
+    <span class="thumb"><img src="../assets/projetos/recuperadora-3d-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">BI e Analytics, Sistemas web</p>
+      <h3>Recuperadora U00-09RC em 3D</h3>
+      <p class="desc">Modelo 3D interativo de uma máquina recuperadora, com as ordens de manutenção de cada peça e mapa de criticidade.</p>
+      <p class="foot"><span class="status"><span class="st st-mvp">MVP</span><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="cadastro-de-pessoas.html">
+    <span class="thumb"><img src="../assets/projetos/cadastro-triagem-kanban-mini.jpg" alt="" width="880" height="440" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Sistemas web</p>
+      <h3>Cadastro de Pessoas</h3>
+      <p class="desc">Sistema em produção para cadastrar contatos e acompanhar demandas, com RBAC, Row-Level Security e auditoria.</p>
+      <p class="foot"><span class="status"><span class="st st-producao">Em produção</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="curso-excel-power-query.html">
+    <span class="thumb"><img src="../assets/projetos/curso-excel-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">BI e Analytics</p>
+      <h3>Curso Excel Avançado e Power Query</h3>
+      <p class="desc">Site de um curso de 40 horas: roteiros passo a passo, 36 aulas com quiz e planilhas de prática com dados de manutenção.</p>
+      <p class="foot"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+</ul>
+</section>
+<p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
 </article>
 </main>
 </body>

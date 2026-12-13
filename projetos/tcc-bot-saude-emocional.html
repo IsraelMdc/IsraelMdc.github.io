@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=3596d33e">
 </head>
 <body class="page">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -27,41 +27,101 @@
 </header>
 <main class="panels" id="conteudo" tabindex="-1">
 <article class="panel wide project">
-  <p class="cat">IA aplicada, Pesquisa</p>
+<header class="intro">
+  <p class="cat"><span class="status"><span class="st st-pesquisa">Pesquisa</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
   <h1>Chatbot de WhatsApp para pesquisa em saúde emocional</h1>
-  <p class="meta">Trabalho de conclusão de curso, IFES. Autor único, 2026. Orientador: Prof. Dr. Thiago Meireles Paixão</p>
+  <p class="sub">Trabalho de conclusão de curso, IFES</p>
   <p class="lead">Um bot que aplica o questionário PHQ-9 e coleta um vídeo curto numa única conversa de WhatsApp, sem instalar aplicativo e com consentimento LGPD.</p>
-  <p class="note">Sem demo pública. O sistema está construído e testado em ambiente local; a coleta com participantes ainda não começou.</p>
-  <dl class="stats">
-<div><dt>serviços em Docker Compose</dt><dd>6</dd></div>
-<div><dt>nós no workflow</dt><dd>59</dd></div>
-<div><dt>testes de integração</dt><dd>32</dd></div>
-</dl>
+  </header>
+<div class="cover"><figure><a href="../assets/projetos/tcc-painel.jpg"><img src="../assets/projetos/tcc-painel.jpg" alt="Painel do pesquisador, com dados de teste." width="1312" height="841"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Painel do pesquisador, com dados de teste.</figcaption></figure>
+</div>
+<div class="columns">
+<div class="main-col">
 <section>
-<h2>O problema</h2>
+<h2>Problema</h2>
 <p>Coletar dados de pesquisa em saúde mental é caro, e exigir a instalação de um aplicativo reduz a adesão dos participantes.</p>
 </section>
 <section>
-<h2>O que fiz</h2>
+<h2>Solução</h2>
 <ul>
-  <li>Workflow do n8n gerado por código em Node.js e publicado pela API, o que permite versionar e revisar por diff.</li>
-  <li>Máquina de estados da conversa: consentimento, nove perguntas, vídeo, resumo e confirmação, com &quot;voltar&quot;, &quot;cancelar&quot; e retomada.</li>
-  <li>Correção de uma condição de corrida na deduplicação de mensagens com INCR atômico no Redis.</li>
-  <li>Privacidade desde o desenho: telefone separado dos dados, nada gravado antes do aceite e painel com acesso somente de leitura.</li>
-  <li>Painel do pesquisador em Django, com gráficos e exportação CSV.</li>
+  <li>Conversa em etapas: consentimento, nove perguntas, vídeo, resumo e confirmação, com &quot;voltar&quot;, &quot;cancelar&quot; e retomada.</li>
+  <li>Nada é gravado antes do aceite, e sessões incompletas expiram em 7 dias.</li>
+  <li>Painel do pesquisador com gráficos, funil de abandono e exportação CSV.</li>
 </ul>
 </section>
-<section>
-<h2>Tecnologias</h2>
-<ul class="tags"><li>n8n</li><li>Node.js</li><li>Redis</li><li>PostgreSQL</li><li>Django</li><li>Docker</li></ul>
-</section>
-<section>
-<h2>Imagens</h2>
-<div class="shots">
-<figure><a href="../assets/projetos/tcc-painel.jpg"><img src="../assets/projetos/tcc-painel.jpg" alt="Painel do pesquisador, com dados de teste." width="1312" height="841" loading="lazy"></a><figcaption>Painel do pesquisador, com dados de teste.</figcaption></figure>
 </div>
+<aside class="sheet" aria-label="Ficha do projeto">
+<dl>
+<div><dt>Participação</dt><dd>Autor único, 2026. Orientador: Prof. Dr. Thiago Meireles Paixão</dd></div>
+<div><dt>Categoria</dt><dd><a href="../index.html#projetos/ia">IA aplicada</a>, <a href="../index.html#projetos/pesquisa">Pesquisa</a></dd></div>
+<div><dt>Tecnologias</dt><dd><ul class="tags"><li><a href="../index.html#projetos/tec-n8n">n8n</a></li><li><a href="../index.html#projetos/tec-node-js">Node.js</a></li><li><a href="../index.html#projetos/tec-redis">Redis</a></li><li><a href="../index.html#projetos/tec-postgresql">PostgreSQL</a></li><li><a href="../index.html#projetos/tec-django">Django</a></li><li><a href="../index.html#projetos/tec-docker">Docker</a></li></ul></dd></div>
+<div><dt>Demonstração</dt><dd>Sem demo pública. O sistema está construído e testado em ambiente local; a coleta com participantes ainda não começou.</dd></div>
+</dl>
+<p><a href="../index.html#no/tcc-bot-saude-emocional">Ver no mapa de projetos</a></p>
+</aside>
+</div>
+<section>
+<h2>Arquitetura</h2>
+<ol class="flow">
+<li><b>WhatsApp</b><span>conversa com o participante</span></li>
+<li><b>n8n</b><span>máquina de estados</span></li>
+<li><b>Redis</b><span>sessão e deduplicação</span></li>
+<li><b>PostgreSQL</b><span>respostas pseudonimizadas</span></li>
+<li><b>Painel</b><span>Django, somente leitura</span></li>
+</ol>
 </section>
-  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+<section>
+<h2>Decisões técnicas</h2>
+<dl class="decisions">
+<div><dt>Workflow gerado por código</dt><dd>Os 59 nós saem de um script em Node.js, o que permite versionar e revisar por diff.</dd></div>
+<div><dt>INCR atômico para deduplicar</dt><dd>O mesmo evento chegava duas vezes com cerca de 2 ms de diferença; ler e depois gravar deixava passar os dois.</dd></div>
+<div><dt>Telefone em tabela separada, sem chave estrangeira</dt><dd>Pode ser apagado ao fim da coleta sem afetar as respostas.</dd></div>
+<div><dt>Painel com acesso somente de leitura</dt><dd>Não enxerga a tabela de telefones, o que foi comprovado por teste negativo.</dd></div>
+</dl>
+</section>
+<section>
+<h2>Em números</h2>
+<dl class="stats"><div><dt>serviços em Docker Compose</dt><dd>6</dd></div><div><dt>nós no workflow</dt><dd>59</dd></div><div><dt>testes de integração</dt><dd>32</dd></div></dl>
+</section>
+<section>
+<h2>Projetos relacionados</h2>
+<ul class="cards">
+<li class="more" >
+  <a class="card compact" href="aw-board.html">
+    <span class="thumb"><img src="../assets/projetos/aw-board-mini.jpg" alt="" width="640" height="342" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Pesquisa, IA aplicada</p>
+      <h3>AW-Board</h3>
+      <p class="desc">Escrever e passar slides com gestos no ar, usando só uma câmera comum, sem sensores especiais.</p>
+      <p class="foot"><span class="status"><span class="st st-pesquisa">Pesquisa</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="dark-channel.html">
+    <span class="thumb"><img src="../assets/projetos/dark-channel-mini.jpg" alt="" width="640" height="359" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">IA aplicada</p>
+      <h3>Dark Channel</h3>
+      <p class="desc">Pipeline local que produz vídeos curtos em 3D: agentes de IA por etapa, voz sintetizada e render na GPU, tudo em Docker.</p>
+      <p class="foot"><span class="status"><span class="st st-andamento">Em desenvolvimento</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="rag-automacoes-ia.html">
+    <span class="thumb"><img src="../assets/projetos/assistente-rag-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">IA aplicada</p>
+      <h3>Assistente RAG e automações com IA</h3>
+      <p class="desc">Assistente que responde sobre documentos legislativos, evoluído em quatro versões até rodar 100% local.</p>
+      <p class="foot"><span class="status"><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+</ul>
+</section>
+<p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
 </article>
 </main>
 </body>

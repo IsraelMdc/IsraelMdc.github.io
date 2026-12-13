@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=3596d33e">
 </head>
 <body class="page">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -27,39 +27,99 @@
 </header>
 <main class="panels" id="conteudo" tabindex="-1">
 <article class="panel wide project">
-  <p class="cat">IA aplicada</p>
+<header class="intro">
+  <p class="cat"><span class="status"><span class="st st-andamento">Em desenvolvimento</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
   <h1>Dark Channel</h1>
-  <p class="meta">Produção de vídeos curtos em 3D orquestrada por IA. Projeto pessoal, em desenvolvimento desde dez. 2026</p>
+  <p class="sub">Produção de vídeos curtos em 3D orquestrada por IA</p>
   <p class="lead">Pipeline para produzir vídeos curtos em 3D para um canal sem apresentador. Uma equipe de agentes de IA cuida de cada etapa, eu dirijo e aprovo, e quase tudo roda em máquina local.</p>
-  <p class="note">Sem demo pública: o código é privado e o projeto está em desenvolvimento, ainda sem vídeos publicados.</p>
-  <dl class="stats">
-<div><dt>para renderizar uma prévia na GPU (antes, 24 min 36 s)</dt><dd>2 min 42 s</dd></div>
-<div><dt>rodadas de teste cego de voz</dt><dd>4</dd></div>
-<div><dt>decisões de arquitetura registradas</dt><dd>16</dd></div>
-</dl>
+  </header>
+<div class="cover"><figure><a href="../assets/projetos/dark-channel.jpg"><img src="../assets/projetos/dark-channel.jpg" alt="Arte do canal, com os personagens em 3D." width="1440" height="808"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Arte do canal, com os personagens em 3D.</figcaption></figure>
+</div>
+<div class="columns">
+<div class="main-col">
 <section>
-<h2>O que fiz</h2>
+<h2>Solução</h2>
 <ul>
   <li>Comando de linha em Python que conduz as etapas: diagnóstico do ambiente, mídia, narração, composição e painel do canal.</li>
-  <li>Ambiente inteiro em Docker, com um container para o pipeline e outro, com GPU, para a voz.</li>
-  <li>Escolha do sintetizador de voz por teste cego entre três modelos, em quatro rodadas, medindo tempo e uso de memória.</li>
-  <li>Render das animações na GPU dentro do container: uma prévia de 121 s caiu de 24 min 36 s para 2 min 42 s.</li>
+  <li>Render das animações na GPU dentro do container: uma prévia de 121 s caiu de 24 min 36 s para 2 min 42 s.</li>
+  <li>Busca de mídia só com licenças aceitas, em Wikimedia Commons e Openverse, com registro de autor e origem.</li>
   <li>Áudio normalizado em -14 LUFS na composição final.</li>
-  <li>Busca de mídia só com licenças aceitas, em Wikimedia Commons e Openverse, com registro da origem.</li>
   <li>Calendário de conteúdo, painel do canal e notas sincronizadas com o Obsidian.</li>
 </ul>
 </section>
-<section>
-<h2>Tecnologias</h2>
-<ul class="tags"><li>Python</li><li>Docker</li><li>LM Studio</li><li>Three.js</li><li>Blender</li><li>Node.js</li></ul>
-</section>
-<section>
-<h2>Imagens</h2>
-<div class="shots">
-<figure><a href="../assets/projetos/dark-channel.jpg"><img src="../assets/projetos/dark-channel.jpg" alt="Arte do canal, com os personagens em 3D." width="1440" height="808" loading="lazy"></a><figcaption>Arte do canal, com os personagens em 3D.</figcaption></figure>
 </div>
+<aside class="sheet" aria-label="Ficha do projeto">
+<dl>
+<div><dt>Participação</dt><dd>Projeto pessoal, em desenvolvimento desde dez. 2026</dd></div>
+<div><dt>Categoria</dt><dd><a href="../index.html#projetos/ia">IA aplicada</a></dd></div>
+<div><dt>Tecnologias</dt><dd><ul class="tags"><li><a href="../index.html#projetos/tec-python">Python</a></li><li><a href="../index.html#projetos/tec-docker">Docker</a></li><li><a href="../index.html#projetos/tec-lm-studio">LM Studio</a></li><li><a href="../index.html#projetos/tec-three-js">Three.js</a></li><li><a href="../index.html#projetos/tec-blender">Blender</a></li><li><a href="../index.html#projetos/tec-node-js">Node.js</a></li></ul></dd></div>
+<div><dt>Demonstração</dt><dd>Sem demo pública: o código é privado e o projeto está em desenvolvimento, ainda sem vídeos publicados.</dd></div>
+</dl>
+<p><a href="../index.html#no/dark-channel">Ver no mapa de projetos</a></p>
+</aside>
+</div>
+<section>
+<h2>Arquitetura</h2>
+<ol class="flow">
+<li><b>Ideia e roteiro</b><span>aprovados por mim</span></li>
+<li><b>Narração</b><span>voz sintetizada, na GPU</span></li>
+<li><b>Animação 3D</b><span>Three.js, por código</span></li>
+<li><b>Composição</b><span>fotos, textos e áudio</span></li>
+<li><b>Revisão</b><span>conferência antes de publicar</span></li>
+</ol>
 </section>
-  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+<section>
+<h2>Decisões técnicas</h2>
+<dl class="decisions">
+<div><dt>Dois containers, um com GPU</dt><dd>Os motores de voz pedem versões conflitantes das mesmas bibliotecas; separados, o ambiente é reproduzível.</dd><dd class="cost"><b>Custo:</b> O Docker disputa memória com os programas de 3D e imagem.</dd></div>
+<div><dt>Voz escolhida por teste cego</dt><dd>A primeira escolha tinha sido feita sem teste; quatro rodadas com nomes embaralhados mudaram a decisão.</dd></div>
+<div><dt>Narração gerada de uma vez só</dt><dd>Frase a frase, a entonação recomeça a cada corte.</dd></div>
+<div><dt>Fotos aplicadas depois do render</dt><dd>O motor de animação é de terceiros e não é alterado.</dd><dd class="cost"><b>Custo:</b> Mais uma etapa no processo, e alguns recortes pedem ajuste manual.</dd></div>
+</dl>
+</section>
+<section>
+<h2>Resultados</h2>
+<dl class="stats"><div><dt>para renderizar uma prévia na GPU (antes, 24 min 36 s)</dt><dd>2 min 42 s</dd></div><div><dt>rodadas de teste cego de voz</dt><dd>4</dd></div><div><dt>decisões de arquitetura registradas</dt><dd>16</dd></div></dl>
+</section>
+<section>
+<h2>Projetos relacionados</h2>
+<ul class="cards">
+<li class="more" >
+  <a class="card compact" href="tcc-bot-saude-emocional.html">
+    <span class="thumb"><img src="../assets/projetos/tcc-painel-mini.jpg" alt="" width="640" height="410" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">IA aplicada, Pesquisa</p>
+      <h3>Chatbot de WhatsApp para pesquisa em saúde emocional</h3>
+      <p class="desc">TCC: bot que aplica o questionário PHQ-9 numa conversa de WhatsApp, com consentimento LGPD.</p>
+      <p class="foot"><span class="status"><span class="st st-pesquisa">Pesquisa</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="rag-automacoes-ia.html">
+    <span class="thumb"><img src="../assets/projetos/assistente-rag-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">IA aplicada</p>
+      <h3>Assistente RAG e automações com IA</h3>
+      <p class="desc">Assistente que responde sobre documentos legislativos, evoluído em quatro versões até rodar 100% local.</p>
+      <p class="foot"><span class="status"><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="aw-board.html">
+    <span class="thumb"><img src="../assets/projetos/aw-board-mini.jpg" alt="" width="640" height="342" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Pesquisa, IA aplicada</p>
+      <h3>AW-Board</h3>
+      <p class="desc">Escrever e passar slides com gestos no ar, usando só uma câmera comum, sem sensores especiais.</p>
+      <p class="foot"><span class="status"><span class="st st-pesquisa">Pesquisa</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+</ul>
+</section>
+<p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
 </article>
 </main>
 </body>

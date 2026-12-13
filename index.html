@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3596d33e">
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
@@ -31,11 +31,13 @@
 <section class="hero" aria-label="Apresentação">
   <div class="hero-inner">
     <h1>Israel Magalhães do Carmo</h1>
-    <ul class="role"><li>Analytics Engineer</li><li>Engenharia de Dados</li><li>Business Intelligence</li></ul>
+    <p class="role">Analytics Engineer</p>
+    <p class="focus">Engenharia de Dados e Business Intelligence</p>
     <p class="lead">Levo o dado da origem ao painel: pipelines em Python e PostgreSQL, modelagem e Power BI.</p>
-    <nav class="menu" aria-label="Seções"><a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></nav>
-    <p class="hero-cv"><a class="btn primary" href="assets/Curriculo_Israel_Magalhaes.pdf" download>Baixar currículo</a></p>
-    <p class="hint">Cada ponto do fundo é um projeto, uma categoria ou uma tecnologia. Selecione um para explorar.</p>
+    <div class="actions"><a class="btn primary" href="#projetos">Explorar projetos</a><a class="btn" href="assets/Curriculo_Israel_Magalhaes.pdf" download>Baixar currículo</a></div>
+    <dl class="facts"><div><dt>documentos mantidos por um pipeline diário</dt><dd>179 mil</dd></div><div><dt>menos espera para abrir o painel</dt><dd>96%</dd></div><div><dt>de treinamento em Power BI e DAX</dt><dd>40 h</dd></div></dl>
+
+    <p class="legend"><span>Mapa dos projetos:</span> <span class="k k-cat">categoria</span> <span class="k k-proj">projeto</span> <span class="k k-tech">tecnologia</span> <a href="#mapa">Ver como lista</a></p>
   </div>
 </section>
 
@@ -43,87 +45,129 @@
 
 <main class="panels" id="conteudo">
 
-<article class="panel" id="sobre">
+<article class="panel wide" id="sobre">
   <div class="panel-head">
     <h2 tabindex="-1">Sobre</h2>
     <button type="button" class="close">Fechar</button>
   </div>
   <div class="panel-body">
-<p>Estudante de Sistemas de Informação no IFES e profissional em desenvolvimento de soluções de engenharia de dados e software para problemas operacionais reais. Atuo da ingestão e modelagem à disponibilização, governança e análise da informação, com experiência em pipelines Python e PostgreSQL que processaram mais de 28 mil processos e 179 mil documentos, otimização de aplicações com redução de aproximadamente 96% no tempo de carregamento e construção de soluções de Business Intelligence. Complemento essa atuação com automação de processos, capacitação em Power BI e IA aplicada a dados.</p>
-<div class="actions"><a class="btn primary" href="assets/Curriculo_Israel_Magalhaes.pdf" download>Baixar currículo em PDF</a><a class="btn" href="#projetos">Ver projetos</a></div>
-<h3>Competências</h3>
+<p class="lead">Estudante de Sistemas de Informação no IFES e profissional em desenvolvimento de soluções de engenharia de dados e software para problemas operacionais reais.</p>
+<p>Atuo da ingestão e modelagem à disponibilização, governança e análise da informação. Meus pipelines em Python e PostgreSQL processaram mais de 28 mil processos e 179 mil documentos, e reduzi em cerca de 96% o tempo de carregamento de uma aplicação.</p>
+<p>Complemento essa atuação com automação de processos, capacitação em Power BI e IA aplicada a dados.</p>
+<div class="actions"><a class="btn primary" href="assets/Curriculo_Israel_Magalhaes.pdf" download>Baixar currículo em PDF</a><a class="btn" href="#experiencia">Ver experiência</a></div>
+<h3>Áreas de atuação</h3>
+<ul class="areas">
+<li><a href="#projetos/dados"><b>Engenharia de dados</b><span>Pipelines, modelagem e cargas incrementais em PostgreSQL.</span></a></li>
+<li><a href="#projetos/bi"><b>BI e Analytics</b><span>Modelagem dimensional, DAX e capacitação em Power BI.</span></a></li>
+<li><a href="#projetos/web"><b>Sistemas web</b><span>Sistemas internos com controle de acesso e auditoria.</span></a></li>
+<li><a href="#projetos/ia"><b>IA aplicada</b><span>RAG em máquina local, automações com n8n e visão computacional.</span></a></li>
+</ul>
+<h3>Competências técnicas</h3>
 <dl class="skills">
-<dt>Engenharia de dados</dt><dd>SQL (PostgreSQL), ETL/ELT, modelagem relacional e dimensional, cargas incrementais, otimização de consultas, Data Quality e Data Lineage.</dd>
-<dt>BI e Analytics</dt><dd>Power BI, DAX, Power Query, esquema estrela, Excel avançado e Google Sheets/API.</dd>
-<dt>Desenvolvimento e infraestrutura</dt><dd>Python, Pandas, APIs, Flask, FastAPI, Playwright, Git/GitHub, Docker, Redis, n8n e GitHub Actions.</dd>
-<dt>IA aplicada</dt><dd>RAG, embeddings, bancos vetoriais, LLMs via API e locais, engenharia de prompts, visão computacional e Machine Learning.</dd>
-<dt>Governança e qualidade</dt><dd>LGPD, RBAC, Row-Level Security, auditoria e testes automatizados.</dd>
+<div><dt>Engenharia de dados</dt><dd><ul class="tags"><li>SQL (PostgreSQL)</li><li>ETL/ELT</li><li>Modelagem relacional</li><li>Modelagem dimensional</li><li>Cargas incrementais</li><li>Otimização de consultas</li><li>Data Quality</li><li>Data Lineage</li></ul></dd></div>
+<div><dt>BI e Analytics</dt><dd><ul class="tags"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Esquema estrela</li><li>Excel avançado</li><li>Google Sheets/API</li></ul></dd></div>
+<div><dt>Desenvolvimento e infraestrutura</dt><dd><ul class="tags"><li>Python</li><li>Pandas</li><li>APIs</li><li>Flask</li><li>FastAPI</li><li>Playwright</li><li>Git/GitHub</li><li>Docker</li><li>Redis</li><li>n8n</li><li>GitHub Actions</li></ul></dd></div>
+<div><dt>IA aplicada</dt><dd><ul class="tags"><li>RAG</li><li>Embeddings</li><li>Bancos vetoriais</li><li>LLMs via API e locais</li><li>Engenharia de prompts</li><li>Visão computacional</li><li>Machine Learning</li></ul></dd></div>
+<div><dt>Governança e qualidade</dt><dd><ul class="tags"><li>LGPD</li><li>RBAC</li><li>Row-Level Security</li><li>Auditoria</li><li>Testes automatizados</li></ul></dd></div>
 </dl>
-<h3>Formação</h3>
-<p>Bacharelado em Sistemas de Informação<br><span class="muted">Instituto Federal do Espírito Santo (IFES), Campus Serra, ago. 2022 a ago. 2027</span></p>
-<h3>Idioma</h3>
-<p>Inglês intermediário: boa leitura de documentação técnica e comunicação funcional.</p>
+<div class="pair">
+<section><h3>Formação</h3>
+<p><b>Bacharelado em Sistemas de Informação</b><br>Instituto Federal do Espírito Santo (IFES), Campus Serra<br><span class="muted">ago. 2022 a ago. 2027</span></p></section>
+<section><h3>Idiomas</h3>
+<p>Inglês intermediário: boa leitura de documentação técnica e comunicação funcional.</p></section>
+</div>
   </div>
 </article>
 
-<article class="panel" id="experiencia">
+<article class="panel wide" id="experiencia">
   <div class="panel-head">
     <h2 tabindex="-1">Experiência</h2>
     <button type="button" class="close">Fechar</button>
   </div>
   <div class="panel-body">
 <h3>Experiência profissional</h3>
-<section class="job">
+<ol class="timeline">
+<li class="job recent">
+<p class="when">nov. 2026</p>
+<div class="what">
 <h4>Instrutor de Power BI e DAX</h4>
-<p class="where">CEDTEC, nov. 2026</p>
+<p class="where">CEDTEC</p>
+<dl class="facts"><div><dt>em cinco dias</dt><dd>40 h</dd></div><div><dt>construído por participante</dt><dd>1 painel</dd></div></dl>
 <ul>
   <li>Ministrei treinamento corporativo de 40 horas, em cinco dias, para profissionais de manutenção da Samarco; cada participante desenvolveu seu próprio painel de manutenção.</li>
   <li>Abordei Power Query, modelagem dimensional (esquema estrela), relacionamentos e DAX, incluindo CALCULATE, contexto de filtro, SUMX, inteligência de tempo e RANKX, aplicados a MTBF, MTTR, backlog e Pareto de falhas.</li>
 </ul>
-</section>
-<section class="job">
+<ul class="tags"><li>Power BI</li><li>DAX</li><li>Power Query</li></ul>
+</div>
+</li>
+<li class="job recent">
+<p class="when">mar. 2026 a out. 2026</p>
+<div class="what">
 <h4>Desenvolvedor de Dados e Sistemas</h4>
-<p class="where">Câmara Municipal da Serra, mar. 2026 a out. 2026</p>
+<p class="where">Câmara Municipal da Serra</p>
+<dl class="facts"><div><dt>processos na base</dt><dd>28.436</dd></div><div><dt>documentos PDF</dt><dd>179.117</dd></div><div><dt>para abrir o painel (antes, 3,5 s)</dt><dd>140 ms</dd></div><div><dt>testes em CI</dt><dd>112</dd></div></dl>
 <ul>
   <li>Desenvolvi pipeline ETL/ELT para extração, tratamento e carga diária de dados do portal legislativo, mantendo base PostgreSQL com 28.436 processos e 179.117 documentos PDF.</li>
-  <li>Reduzi o carregamento do painel de aproximadamente 3,5 s para 140 ms (cerca de 96%) ao transferir filtros e paginação para SQL e implementar cache Redis.</li>
+  <li>Reduzi o carregamento do painel de aproximadamente 3,5 s para 140 ms (cerca de 96%) ao transferir filtros e paginação para SQL e implementar cache Redis.</li>
   <li>Modelei a estrutura relacional de processos, tramitações e documentos, com chaves, índices e base consolidada para análise; desenvolvi também um sistema de cadastro em produção.</li>
   <li>Implementei validações de qualidade, upsert idempotente, detecção de alterações e rastreabilidade da origem dos registros; solução validada por 112 testes em CI (GitHub Actions).</li>
   <li>Implementei controles de acesso por papel (RBAC), Row-Level Security no cadastro, restrição de exportações e trilha de auditoria, considerando requisitos de proteção de dados.</li>
   <li>Integrei automações com n8n para indexação documental e consulta com IA local (RAG, embeddings e banco vetorial), além de transcrição e resumo de vídeos com LLM.</li>
 </ul>
-</section>
-<section class="job">
+<ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Redis</li><li>GitHub Actions</li><li>n8n</li></ul>
+</div>
+</li>
+<li class="job">
+<p class="when">fev. 2022 a ago. 2022</p>
+<div class="what">
 <h4>Instrutor de Informática</h4>
-<p class="where">Microlins, fev. 2022 a ago. 2022</p>
+<p class="where">Microlins</p>
 <ul>
   <li>Ministrei aulas de informática, pacote Office e Excel básico e avançado para alunos de diferentes faixas etárias.</li>
 </ul>
-</section>
+<ul class="tags"><li>Excel</li><li>Pacote Office</li></ul>
+</div>
+</li>
+</ol>
 <h3>Pesquisa e desenvolvimento</h3>
-<section class="job">
+<ol class="timeline">
+<li class="job">
+<p class="when">set. 2024 a out. 2025</p>
+<div class="what">
 <h4>Bolsista de Pesquisa Aplicada</h4>
-<p class="where">IFES, Instituto Federal do Espírito Santo, set. 2024 a out. 2025</p>
+<p class="where">IFES, Instituto Federal do Espírito Santo</p>
 <ul>
   <li>Projeto BPM Pós-Gestão, de automação inteligente para programas de pós-graduação; atuei na arquitetura computacional para automação inteligente de processos de negócio.</li>
   <li>Trabalhei com infraestrutura Linux (RHEL), plataforma Camunda BPM e PostgreSQL, incluindo implantação de banco de dados e estrutura para acompanhamento de processos.</li>
 </ul>
-</section>
-<section class="job">
+<ul class="tags"><li>Linux (RHEL)</li><li>Camunda BPM</li><li>PostgreSQL</li></ul>
+</div>
+</li>
+<li class="job">
+<p class="when">set. 2023 a set. 2024</p>
+<div class="what">
 <h4>Bolsista de Iniciação Científica</h4>
-<p class="where">IFES, Instituto Federal do Espírito Santo, set. 2023 a set. 2024</p>
+<p class="where">IFES, Instituto Federal do Espírito Santo</p>
+<dl class="facts"><div><dt>FECINC 2024</dt><dd class="word">Menção Honrosa</dd></div><div><dt>ERI-ES 2024, como coautor</dt><dd class="word">Artigo aceito</dd></div></dl>
 <ul>
   <li>Projeto AW-Board: desenvolvimento de solução de Air Writing baseada em visão computacional, utilizando Python, OpenCV e MediaPipe.</li>
   <li>Pesquisa com datasets de 18 participantes; o trabalho recebeu Menção Honrosa na FECINC 2024 e teve artigo aceito no ERI-ES 2024 (coautor).</li>
 </ul>
-</section>
-<section class="job">
+<ul class="tags"><li>Python</li><li>OpenCV</li><li>MediaPipe</li></ul>
+</div>
+</li>
+<li class="job">
+<p class="when">set. 2022 a set. 2023</p>
+<div class="what">
 <h4>Pesquisador voluntário</h4>
-<p class="where">NERA, Laboratório de Projeto e Extensão, set. 2022 a set. 2023</p>
+<p class="where">NERA, Laboratório de Projeto e Extensão</p>
 <ul>
   <li>Coleta de dados e desenvolvimento de algoritmo de inteligência artificial para reconhecimento de gestos em tempo real, utilizando Python e OpenCV.</li>
 </ul>
-</section>
+<ul class="tags"><li>Python</li><li>OpenCV</li></ul>
+</div>
+</li>
+</ol>
   </div>
 </article>
 
@@ -134,143 +178,168 @@
   </div>
   <div class="panel-body">
 <div class="filters" role="group" aria-label="Filtrar por categoria"><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="bi" aria-pressed="false">BI e Analytics</button><button type="button" data-filter="dados" aria-pressed="false">Engenharia de dados</button><button type="button" data-filter="web" aria-pressed="false">Sistemas web</button><button type="button" data-filter="iot" aria-pressed="false">IoT e Web</button><button type="button" data-filter="pesquisa" aria-pressed="false">Pesquisa</button><button type="button" data-filter="ia" aria-pressed="false">IA aplicada</button></div>
-<p class="count" role="status">13 projetos</p>
+<p class="count"><span role="status">13 projetos</span> <button type="button" class="clear" hidden>Limpar filtro</button></p>
+<section class="group">
+<h3>Principais</h3>
 <ul class="cards">
-  <li class="feature" data-cat="dados web" data-nome="Gabinete Digital" data-curto="Gabinete Digital" data-tech="Python,PostgreSQL,Playwright,Flask,Redis,Docker,GitHub Actions" data-demo="https://israelmdc.github.io/reportsOfficeChamber/" data-demo-rotulo="Demo gratuita">
-    <a class="card" href="projetos/gabinete-digital.html">
-      <span class="thumb"><img src="assets/projetos/gabinete-painel-mini.jpg" alt="" width="880" height="550" loading="lazy"></span>
+<li class="main first" data-slug="gabinete-digital" data-cat="dados web" data-nome="Gabinete Digital" data-curto="Gabinete Digital" data-tech="Python,PostgreSQL,Playwright,Flask,Redis,Docker,GitHub Actions" data-tec="python postgresql playwright flask redis docker github-actions" data-demo="https://israelmdc.github.io/reportsOfficeChamber/" data-demo-rotulo="Demo gratuita">
+  <a class="card" href="projetos/gabinete-digital.html">
+    <span class="thumb"><img src="assets/projetos/gabinete-painel-mini.jpg" alt="" width="880" height="550" loading="lazy"></span>
+    <div class="card-body">
       <p class="cat">Engenharia de dados, Sistemas web</p>
-      <h3>Gabinete Digital</h3>
-      <p class="desc">Pipeline diário que coleta, guarda e torna consultáveis 28 mil processos legislativos e 179 mil PDFs.</p>
-      <p class="result">Painel de 3,5 s para 140 ms</p>
-      <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Playwright</li><li>Flask</li></ul>
-      <p class="foot"><span class="go">Ver projeto</span><span>Com demo</span></p>
-    </a>
-  </li>
-  <li class="feature" data-cat="web" data-nome="Cadastro de Pessoas" data-curto="Cadastro de Pessoas" data-tech="Python,FastAPI,PostgreSQL,JavaScript,Docker,Fly.io,pytest">
-    <a class="card" href="projetos/cadastro-de-pessoas.html">
-      <span class="thumb"><img src="assets/projetos/cadastro-triagem-kanban-mini.jpg" alt="" width="880" height="440" loading="lazy"></span>
+      <h4>Gabinete Digital</h4>
+      <p class="desc">Pipeline diário que coleta, guarda e torna consultáveis 28 mil processos legislativos e 179 mil PDFs.</p>
+      <p class="result">Painel de 3,5 s para 140 ms</p>
+      <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Playwright</li><li>Flask</li><li>Redis</li></ul>
+      <p class="foot"><span class="status"><span class="st st-demo">Demonstração disponível</span></span><span class="go">Ver projeto</span></p>
+    </div>
+  </a>
+</li>
+<li class="main" data-slug="cadastro-de-pessoas" data-cat="web" data-nome="Cadastro de Pessoas" data-curto="Cadastro de Pessoas" data-tech="Python,FastAPI,PostgreSQL,JavaScript,Docker,Fly.io,pytest" data-tec="python fastapi postgresql javascript docker fly-io pytest">
+  <a class="card" href="projetos/cadastro-de-pessoas.html">
+    <span class="thumb"><img src="assets/projetos/cadastro-triagem-kanban-mini.jpg" alt="" width="880" height="440" loading="lazy"></span>
+    <div class="card-body">
       <p class="cat">Sistemas web</p>
-      <h3>Cadastro de Pessoas</h3>
+      <h4>Cadastro de Pessoas</h4>
       <p class="desc">Sistema em produção para cadastrar contatos e acompanhar demandas, com RBAC, Row-Level Security e auditoria.</p>
       <p class="result">Cerca de 460 testes e 29 versões</p>
-      <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>JavaScript</li></ul>
-      <p class="foot"><span class="go">Ver projeto</span></p>
-    </a>
-  </li>
-  <li data-cat="bi web" data-nome="Recuperadora U00-09RC em 3D" data-curto="Recuperadora 3D" data-tech="Three.js,Blender,Power BI,TypeScript,Python,JavaScript" data-demo="https://israelmdc.github.io/MVP_Recuperadora/" data-demo-rotulo="Demo gratuita">
-    <a class="card" href="projetos/recuperadora-3d.html">
-      <span class="thumb"><img src="assets/projetos/recuperadora-3d-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+      <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>JavaScript</li><li>Docker</li></ul>
+      <p class="foot"><span class="status"><span class="st st-producao">Em produção</span><span class="st st-semdemo">Sem demonstração pública</span></span><span class="go">Ver projeto</span></p>
+    </div>
+  </a>
+</li>
+<li class="main" data-slug="recuperadora-3d" data-cat="bi web" data-nome="Recuperadora U00-09RC em 3D" data-curto="Recuperadora 3D" data-tech="Three.js,Blender,Power BI,TypeScript,Python,JavaScript" data-tec="three-js blender power-bi typescript python javascript" data-demo="https://israelmdc.github.io/MVP_Recuperadora/" data-demo-rotulo="Demo gratuita">
+  <a class="card" href="projetos/recuperadora-3d.html">
+    <span class="thumb"><img src="assets/projetos/recuperadora-3d-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
       <p class="cat">BI e Analytics, Sistemas web</p>
-      <h3>Recuperadora U00-09RC em 3D</h3>
+      <h4>Recuperadora U00-09RC em 3D</h4>
       <p class="desc">Modelo 3D interativo de uma máquina recuperadora, com as ordens de manutenção de cada peça e mapa de criticidade.</p>
-      <ul class="tags"><li>Three.js</li><li>Blender</li><li>Power BI</li><li>TypeScript</li></ul>
-      <p class="foot"><span class="go">Ver projeto</span><span>Com demo</span></p>
-    </a>
-  </li>
-  <li data-cat="dados" data-nome="Extração de demonstrativos da CVM" data-curto="Extração CVM" data-tech="Python,openpyxl,Jupyter,Excel">
-    <a class="card" href="projetos/extracao-cvm.html">
-      <span class="thumb"><img src="assets/projetos/extracao-cvm-mini.jpg" alt="" width="640" height="372" loading="lazy"></span>
+      <p class="result">236 peças ligadas às suas ordens</p>
+      <ul class="tags"><li>Three.js</li><li>Blender</li><li>Power BI</li><li>TypeScript</li><li>Python</li></ul>
+      <p class="foot"><span class="status"><span class="st st-mvp">MVP</span><span class="st st-demo">Demonstração disponível</span></span><span class="go">Ver projeto</span></p>
+    </div>
+  </a>
+</li>
+<li class="main" data-slug="extracao-cvm" data-cat="dados" data-nome="Extração de demonstrativos da CVM" data-curto="Extração CVM" data-tech="Python,openpyxl,Jupyter,Excel" data-tec="python openpyxl jupyter excel">
+  <a class="card" href="projetos/extracao-cvm.html">
+    <span class="thumb"><img src="assets/projetos/extracao-cvm-mini.jpg" alt="" width="640" height="372" loading="lazy"></span>
+    <div class="card-body">
       <p class="cat">Engenharia de dados</p>
-      <h3>Extração de demonstrativos da CVM</h3>
+      <h4>Extração de demonstrativos da CVM</h4>
       <p class="desc">Script que monta um painel de 30 companhias abertas em 5 anos a partir dos dados públicos da CVM e preenche a planilha da pesquisa.</p>
+      <p class="result">30 companhias e 150 observações anuais</p>
       <ul class="tags"><li>Python</li><li>openpyxl</li><li>Jupyter</li><li>Excel</li></ul>
-      <p class="foot"><span class="go">Ver projeto</span></p>
-    </a>
-  </li>
-  <li data-cat="bi" data-nome="Curso Power BI e DAX para Manutenção" data-curto="Curso Power BI" data-tech="Power BI,DAX,Power Query,Excel" data-demo="https://israelmdc.github.io/Curso_PowerBI_Dax/" data-demo-rotulo="Demo gratuita">
-    <a class="card" href="projetos/curso-power-bi-dax.html">
-      <span class="thumb"><img src="assets/projetos/curso-power-bi-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
-      <p class="cat">BI e Analytics</p>
-      <h3>Curso Power BI e DAX para Manutenção</h3>
-      <p class="desc">Treinamento de 40 horas em que cada profissional de manutenção construiu o próprio painel.</p>
-      <ul class="tags"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Excel</li></ul>
-      <p class="foot"><span class="go">Ver projeto</span><span>Com demo</span></p>
-    </a>
-  </li>
-  <li data-cat="bi" data-nome="Curso Excel Avançado e Power Query" data-curto="Curso Excel" data-tech="Excel,Power Query,Node.js,Python,JavaScript" data-demo="https://israelmdc.github.io/Curso_Excel/" data-demo-rotulo="Demo gratuita">
-    <a class="card" href="projetos/curso-excel-power-query.html">
-      <span class="thumb"><img src="assets/projetos/curso-excel-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
-      <p class="cat">BI e Analytics</p>
-      <h3>Curso Excel Avançado e Power Query</h3>
-      <p class="desc">Site de um curso de 40 horas: roteiros passo a passo, 36 aulas com quiz e planilhas de prática com dados de manutenção.</p>
-      <ul class="tags"><li>Excel</li><li>Power Query</li><li>Node.js</li><li>Python</li></ul>
-      <p class="foot"><span class="go">Ver projeto</span><span>Com demo</span></p>
-    </a>
-  </li>
-  <li data-cat="ia" data-nome="Assistente RAG e automações com IA" data-curto="Assistente RAG" data-tech="n8n,Qdrant,Pinecone,LM Studio,Gemini,Whisper">
-    <a class="card" href="projetos/rag-automacoes-ia.html">
-      <span class="thumb"><img src="assets/projetos/assistente-rag-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
-      <p class="cat">IA aplicada</p>
-      <h3>Assistente RAG e automações com IA</h3>
-      <p class="desc">Assistente que responde sobre documentos legislativos, evoluído em quatro versões até rodar 100% local.</p>
-      <ul class="tags"><li>n8n</li><li>Qdrant</li><li>Pinecone</li><li>LM Studio</li></ul>
-      <p class="foot"><span class="go">Ver projeto</span></p>
-    </a>
-  </li>
-  <li data-cat="ia" data-nome="Secretária Virtual" data-curto="Secretária Virtual" data-tech="n8n,Gemini,Google Calendar,Microsoft Graph,WAHA" data-demo="https://israelmdc.github.io/Secretaria-Virtual-Inteligente/" data-demo-rotulo="Ver documentação">
-    <a class="card" href="projetos/secretaria-virtual.html">
-      <span class="thumb"><img src="assets/projetos/secretaria-virtual-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
-      <p class="cat">IA aplicada</p>
-      <h3>Secretária Virtual</h3>
-      <p class="desc">Bot de WhatsApp que responde &quot;o que temos na sexta?&quot; consultando Google Calendar e Outlook.</p>
-      <ul class="tags"><li>n8n</li><li>Gemini</li><li>Google Calendar</li><li>Microsoft Graph</li></ul>
-      <p class="foot"><span class="go">Ver projeto</span></p>
-    </a>
-  </li>
-  <li data-cat="ia" data-nome="Dark Channel" data-curto="Dark Channel" data-tech="Python,Docker,LM Studio,Three.js,Blender,Node.js">
-    <a class="card" href="projetos/dark-channel.html">
-      <span class="thumb"><img src="assets/projetos/dark-channel-mini.jpg" alt="" width="640" height="359" loading="lazy"></span>
-      <p class="cat">IA aplicada</p>
-      <h3>Dark Channel</h3>
-      <p class="desc">Pipeline local que produz vídeos curtos em 3D: agentes de IA por etapa, voz sintetizada e render na GPU, tudo em Docker.</p>
-      <p class="result">Render de 24 min para 2 min 42 s</p>
-      <ul class="tags"><li>Python</li><li>Docker</li><li>LM Studio</li><li>Three.js</li></ul>
-      <p class="foot"><span class="go">Ver projeto</span></p>
-    </a>
-  </li>
-  <li data-cat="ia pesquisa" data-nome="Chatbot de WhatsApp para pesquisa em saúde emocional" data-curto="Bot de saúde emocional" data-tech="n8n,Node.js,Redis,PostgreSQL,Django,Docker">
-    <a class="card" href="projetos/tcc-bot-saude-emocional.html">
-      <span class="thumb"><img src="assets/projetos/tcc-painel-mini.jpg" alt="" width="640" height="410" loading="lazy"></span>
-      <p class="cat">IA aplicada, Pesquisa</p>
-      <h3>Chatbot de WhatsApp para pesquisa em saúde emocional</h3>
-      <p class="desc">TCC: bot que aplica o questionário PHQ-9 numa conversa de WhatsApp, com consentimento LGPD.</p>
-      <ul class="tags"><li>n8n</li><li>Node.js</li><li>Redis</li><li>PostgreSQL</li></ul>
-      <p class="foot"><span class="go">Ver projeto</span></p>
-    </a>
-  </li>
-  <li data-cat="pesquisa ia" data-nome="AW-Board" data-curto="AW-Board" data-tech="Python,OpenCV,MediaPipe,Unity (C#),Flask">
-    <a class="card" href="projetos/aw-board.html">
-      <span class="thumb"><img src="assets/projetos/aw-board-mini.jpg" alt="" width="640" height="342" loading="lazy"></span>
-      <p class="cat">Pesquisa, IA aplicada</p>
-      <h3>AW-Board</h3>
-      <p class="desc">Escrever e passar slides com gestos no ar, usando só uma câmera comum, sem sensores especiais.</p>
-      <p class="result">Menção Honrosa na FECINC 2024</p>
-      <ul class="tags"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>Unity (C#)</li></ul>
-      <p class="foot"><span class="go">Ver projeto</span></p>
-    </a>
-  </li>
-  <li data-cat="web" data-nome="Caderno de testes de homologação de ramal" data-curto="Homologação de ramal" data-tech="JavaScript,HTML,CSS,Mermaid" data-demo="https://israelmdc.github.io/Homologacao_ramal/" data-demo-rotulo="Demo gratuita">
-    <a class="card" href="projetos/homologacao-ramal.html">
-      <span class="thumb"><img src="assets/projetos/homologacao-ramal-mini.jpg" alt="" width="640" height="336" loading="lazy"></span>
-      <p class="cat">Sistemas web</p>
-      <h3>Caderno de testes de homologação de ramal</h3>
-      <p class="desc">Checklist interativo que organiza 38 testes de telefonia em um fluxo guiado, com progresso e exportação em CSV.</p>
-      <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Mermaid</li></ul>
-      <p class="foot"><span class="go">Ver projeto</span><span>Com demo</span></p>
-    </a>
-  </li>
-  <li data-cat="iot" data-nome="Galeria 3D servida por um ESP32" data-curto="Galeria 3D no ESP32" data-tech="C++,ESP32,PlatformIO,Three.js,JavaScript" data-demo="https://israelmdc.github.io/esp32-webgl-3d-gallery/" data-demo-rotulo="Demo gratuita">
-    <a class="card" href="projetos/galeria-3d-esp32.html">
-      <span class="thumb"><img src="assets/projetos/galeria-3d-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
-      <p class="cat">IoT e Web</p>
-      <h3>Galeria 3D servida por um ESP32</h3>
-      <p class="desc">Galeria 3D em WebGL cujos arquivos saem direto da memória flash de um ESP32.</p>
-      <ul class="tags"><li>C++</li><li>ESP32</li><li>PlatformIO</li><li>Three.js</li></ul>
-      <p class="foot"><span class="go">Ver projeto</span><span>Com demo</span></p>
-    </a>
-  </li>
+      <p class="foot"><span class="status"><span class="st st-semdemo">Sem demonstração pública</span></span><span class="go">Ver projeto</span></p>
+    </div>
+  </a>
+</li>
 </ul>
+</section>
+<section class="group">
+<h3>Outros projetos</h3>
+<ul class="cards">
+<li class="more" data-slug="curso-power-bi-dax" data-cat="bi" data-nome="Curso Power BI e DAX para Manutenção" data-curto="Curso Power BI" data-tech="Power BI,DAX,Power Query,Excel" data-tec="power-bi dax power-query excel" data-demo="https://israelmdc.github.io/Curso_PowerBI_Dax/" data-demo-rotulo="Demo gratuita">
+  <a class="card compact" href="projetos/curso-power-bi-dax.html">
+    <span class="thumb"><img src="assets/projetos/curso-power-bi-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">BI e Analytics</p>
+      <h4>Curso Power BI e DAX para Manutenção</h4>
+      <p class="desc">Treinamento de 40 horas em que cada profissional de manutenção construiu o próprio painel.</p>
+      <p class="foot"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" data-slug="curso-excel-power-query" data-cat="bi" data-nome="Curso Excel Avançado e Power Query" data-curto="Curso Excel" data-tech="Excel,Power Query,Node.js,Python,JavaScript" data-tec="excel power-query node-js python javascript" data-demo="https://israelmdc.github.io/Curso_Excel/" data-demo-rotulo="Demo gratuita">
+  <a class="card compact" href="projetos/curso-excel-power-query.html">
+    <span class="thumb"><img src="assets/projetos/curso-excel-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">BI e Analytics</p>
+      <h4>Curso Excel Avançado e Power Query</h4>
+      <p class="desc">Site de um curso de 40 horas: roteiros passo a passo, 36 aulas com quiz e planilhas de prática com dados de manutenção.</p>
+      <p class="foot"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" data-slug="rag-automacoes-ia" data-cat="ia" data-nome="Assistente RAG e automações com IA" data-curto="Assistente RAG" data-tech="n8n,Qdrant,Pinecone,LM Studio,Gemini,Whisper" data-tec="n8n qdrant pinecone lm-studio gemini whisper">
+  <a class="card compact" href="projetos/rag-automacoes-ia.html">
+    <span class="thumb"><img src="assets/projetos/assistente-rag-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">IA aplicada</p>
+      <h4>Assistente RAG e automações com IA</h4>
+      <p class="desc">Assistente que responde sobre documentos legislativos, evoluído em quatro versões até rodar 100% local.</p>
+      <p class="foot"><span class="status"><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" data-slug="secretaria-virtual" data-cat="ia" data-nome="Secretária Virtual" data-curto="Secretária Virtual" data-tech="n8n,Gemini,Google Calendar,Microsoft Graph,WAHA" data-tec="n8n gemini google-calendar microsoft-graph waha" data-demo="https://israelmdc.github.io/Secretaria-Virtual-Inteligente/" data-demo-rotulo="Ver documentação">
+  <a class="card compact" href="projetos/secretaria-virtual.html">
+    <span class="thumb"><img src="assets/projetos/secretaria-virtual-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">IA aplicada</p>
+      <h4>Secretária Virtual</h4>
+      <p class="desc">Bot de WhatsApp que responde &quot;o que temos na sexta?&quot; consultando Google Calendar e Outlook.</p>
+      <p class="foot"><span class="status"><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" data-slug="dark-channel" data-cat="ia" data-nome="Dark Channel" data-curto="Dark Channel" data-tech="Python,Docker,LM Studio,Three.js,Blender,Node.js" data-tec="python docker lm-studio three-js blender node-js">
+  <a class="card compact" href="projetos/dark-channel.html">
+    <span class="thumb"><img src="assets/projetos/dark-channel-mini.jpg" alt="" width="640" height="359" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">IA aplicada</p>
+      <h4>Dark Channel</h4>
+      <p class="desc">Pipeline local que produz vídeos curtos em 3D: agentes de IA por etapa, voz sintetizada e render na GPU, tudo em Docker.</p>
+      <p class="foot"><span class="status"><span class="st st-andamento">Em desenvolvimento</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" data-slug="tcc-bot-saude-emocional" data-cat="ia pesquisa" data-nome="Chatbot de WhatsApp para pesquisa em saúde emocional" data-curto="Bot de saúde emocional" data-tech="n8n,Node.js,Redis,PostgreSQL,Django,Docker" data-tec="n8n node-js redis postgresql django docker">
+  <a class="card compact" href="projetos/tcc-bot-saude-emocional.html">
+    <span class="thumb"><img src="assets/projetos/tcc-painel-mini.jpg" alt="" width="640" height="410" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">IA aplicada, Pesquisa</p>
+      <h4>Chatbot de WhatsApp para pesquisa em saúde emocional</h4>
+      <p class="desc">TCC: bot que aplica o questionário PHQ-9 numa conversa de WhatsApp, com consentimento LGPD.</p>
+      <p class="foot"><span class="status"><span class="st st-pesquisa">Pesquisa</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" data-slug="aw-board" data-cat="pesquisa ia" data-nome="AW-Board" data-curto="AW-Board" data-tech="Python,OpenCV,MediaPipe,Unity (C#),Flask" data-tec="python opencv mediapipe unity-csharp flask">
+  <a class="card compact" href="projetos/aw-board.html">
+    <span class="thumb"><img src="assets/projetos/aw-board-mini.jpg" alt="" width="640" height="342" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Pesquisa, IA aplicada</p>
+      <h4>AW-Board</h4>
+      <p class="desc">Escrever e passar slides com gestos no ar, usando só uma câmera comum, sem sensores especiais.</p>
+      <p class="foot"><span class="status"><span class="st st-pesquisa">Pesquisa</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" data-slug="homologacao-ramal" data-cat="web" data-nome="Caderno de testes de homologação de ramal" data-curto="Homologação de ramal" data-tech="JavaScript,HTML,CSS,Mermaid" data-tec="javascript html css mermaid" data-demo="https://israelmdc.github.io/Homologacao_ramal/" data-demo-rotulo="Demo gratuita">
+  <a class="card compact" href="projetos/homologacao-ramal.html">
+    <span class="thumb"><img src="assets/projetos/homologacao-ramal-mini.jpg" alt="" width="640" height="336" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Sistemas web</p>
+      <h4>Caderno de testes de homologação de ramal</h4>
+      <p class="desc">Checklist interativo que organiza 38 testes de telefonia em um fluxo guiado, com progresso e exportação em CSV.</p>
+      <p class="foot"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" data-slug="galeria-3d-esp32" data-cat="iot" data-nome="Galeria 3D servida por um ESP32" data-curto="Galeria 3D no ESP32" data-tech="C++,ESP32,PlatformIO,Three.js,JavaScript" data-tec="cpp esp32 platformio three-js javascript" data-demo="https://israelmdc.github.io/esp32-webgl-3d-gallery/" data-demo-rotulo="Demo gratuita">
+  <a class="card compact" href="projetos/galeria-3d-esp32.html">
+    <span class="thumb"><img src="assets/projetos/galeria-3d-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">IoT e Web</p>
+      <h4>Galeria 3D servida por um ESP32</h4>
+      <p class="desc">Galeria 3D em WebGL cujos arquivos saem direto da memória flash de um ESP32.</p>
+      <p class="foot"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+</ul>
+</section>
   </div>
 </article>
 
@@ -280,7 +349,7 @@
     <button type="button" class="close">Fechar</button>
   </div>
   <div class="panel-body">
-<p>Procuro oportunidades em engenharia de dados, analytics e BI. Estou em Serra, ES.</p>
+<p class="lead">Procuro oportunidades em engenharia de dados, analytics e BI. Estou em Serra, ES.</p>
 <dl class="contacts">
   <div><dt>E-mail</dt><dd><a href="mailto:israelmcarmo@gmail.com">israelmcarmo@gmail.com</a></dd></div>
   <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/israel-magalhaes/" target="_blank" rel="noopener">linkedin.com/in/israel-magalhaes<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (abre em nova aba)</span></a></dd></div>
@@ -289,8 +358,70 @@
   </div>
 </article>
 
+<article class="panel wide" id="mapa">
+  <div class="panel-head">
+    <h2 tabindex="-1">Mapa em lista</h2>
+    <button type="button" class="close">Fechar</button>
+  </div>
+  <div class="panel-body">
+<p>As mesmas relações do mapa interativo, em texto: cada categoria e cada tecnologia, com os projetos em que aparecem.</p>
+<h3>Categorias</h3>
+<dl class="index">
+<div><dt><a href="#projetos/bi">BI e Analytics</a></dt><dd><a href="projetos/recuperadora-3d.html">Recuperadora 3D</a>, <a href="projetos/curso-power-bi-dax.html">Curso Power BI</a>, <a href="projetos/curso-excel-power-query.html">Curso Excel</a></dd></div>
+<div><dt><a href="#projetos/dados">Engenharia de dados</a></dt><dd><a href="projetos/gabinete-digital.html">Gabinete Digital</a>, <a href="projetos/extracao-cvm.html">Extração CVM</a></dd></div>
+<div><dt><a href="#projetos/web">Sistemas web</a></dt><dd><a href="projetos/gabinete-digital.html">Gabinete Digital</a>, <a href="projetos/cadastro-de-pessoas.html">Cadastro de Pessoas</a>, <a href="projetos/recuperadora-3d.html">Recuperadora 3D</a>, <a href="projetos/homologacao-ramal.html">Homologação de ramal</a></dd></div>
+<div><dt><a href="#projetos/iot">IoT e Web</a></dt><dd><a href="projetos/galeria-3d-esp32.html">Galeria 3D no ESP32</a></dd></div>
+<div><dt><a href="#projetos/pesquisa">Pesquisa</a></dt><dd><a href="projetos/tcc-bot-saude-emocional.html">Bot de saúde emocional</a>, <a href="projetos/aw-board.html">AW-Board</a></dd></div>
+<div><dt><a href="#projetos/ia">IA aplicada</a></dt><dd><a href="projetos/rag-automacoes-ia.html">Assistente RAG</a>, <a href="projetos/secretaria-virtual.html">Secretária Virtual</a>, <a href="projetos/dark-channel.html">Dark Channel</a>, <a href="projetos/tcc-bot-saude-emocional.html">Bot de saúde emocional</a>, <a href="projetos/aw-board.html">AW-Board</a></dd></div>
+</dl>
+<h3>Tecnologias</h3>
+<dl class="index">
+<div><dt><a href="#projetos/tec-python">Python</a></dt><dd><a href="projetos/gabinete-digital.html">Gabinete Digital</a>, <a href="projetos/cadastro-de-pessoas.html">Cadastro de Pessoas</a>, <a href="projetos/recuperadora-3d.html">Recuperadora 3D</a>, <a href="projetos/extracao-cvm.html">Extração CVM</a>, <a href="projetos/curso-excel-power-query.html">Curso Excel</a>, <a href="projetos/dark-channel.html">Dark Channel</a>, <a href="projetos/aw-board.html">AW-Board</a></dd></div>
+<div><dt><a href="#projetos/tec-javascript">JavaScript</a></dt><dd><a href="projetos/cadastro-de-pessoas.html">Cadastro de Pessoas</a>, <a href="projetos/recuperadora-3d.html">Recuperadora 3D</a>, <a href="projetos/curso-excel-power-query.html">Curso Excel</a>, <a href="projetos/homologacao-ramal.html">Homologação de ramal</a>, <a href="projetos/galeria-3d-esp32.html">Galeria 3D no ESP32</a></dd></div>
+<div><dt><a href="#projetos/tec-docker">Docker</a></dt><dd><a href="projetos/gabinete-digital.html">Gabinete Digital</a>, <a href="projetos/cadastro-de-pessoas.html">Cadastro de Pessoas</a>, <a href="projetos/dark-channel.html">Dark Channel</a>, <a href="projetos/tcc-bot-saude-emocional.html">Bot de saúde emocional</a></dd></div>
+<div><dt><a href="#projetos/tec-excel">Excel</a></dt><dd><a href="projetos/extracao-cvm.html">Extração CVM</a>, <a href="projetos/curso-power-bi-dax.html">Curso Power BI</a>, <a href="projetos/curso-excel-power-query.html">Curso Excel</a></dd></div>
+<div><dt><a href="#projetos/tec-n8n">n8n</a></dt><dd><a href="projetos/rag-automacoes-ia.html">Assistente RAG</a>, <a href="projetos/secretaria-virtual.html">Secretária Virtual</a>, <a href="projetos/tcc-bot-saude-emocional.html">Bot de saúde emocional</a></dd></div>
+<div><dt><a href="#projetos/tec-node-js">Node.js</a></dt><dd><a href="projetos/curso-excel-power-query.html">Curso Excel</a>, <a href="projetos/dark-channel.html">Dark Channel</a>, <a href="projetos/tcc-bot-saude-emocional.html">Bot de saúde emocional</a></dd></div>
+<div><dt><a href="#projetos/tec-postgresql">PostgreSQL</a></dt><dd><a href="projetos/gabinete-digital.html">Gabinete Digital</a>, <a href="projetos/cadastro-de-pessoas.html">Cadastro de Pessoas</a>, <a href="projetos/tcc-bot-saude-emocional.html">Bot de saúde emocional</a></dd></div>
+<div><dt><a href="#projetos/tec-three-js">Three.js</a></dt><dd><a href="projetos/recuperadora-3d.html">Recuperadora 3D</a>, <a href="projetos/dark-channel.html">Dark Channel</a>, <a href="projetos/galeria-3d-esp32.html">Galeria 3D no ESP32</a></dd></div>
+<div><dt><a href="#projetos/tec-blender">Blender</a></dt><dd><a href="projetos/recuperadora-3d.html">Recuperadora 3D</a>, <a href="projetos/dark-channel.html">Dark Channel</a></dd></div>
+<div><dt><a href="#projetos/tec-flask">Flask</a></dt><dd><a href="projetos/gabinete-digital.html">Gabinete Digital</a>, <a href="projetos/aw-board.html">AW-Board</a></dd></div>
+<div><dt><a href="#projetos/tec-gemini">Gemini</a></dt><dd><a href="projetos/rag-automacoes-ia.html">Assistente RAG</a>, <a href="projetos/secretaria-virtual.html">Secretária Virtual</a></dd></div>
+<div><dt><a href="#projetos/tec-lm-studio">LM Studio</a></dt><dd><a href="projetos/rag-automacoes-ia.html">Assistente RAG</a>, <a href="projetos/dark-channel.html">Dark Channel</a></dd></div>
+<div><dt><a href="#projetos/tec-power-bi">Power BI</a></dt><dd><a href="projetos/recuperadora-3d.html">Recuperadora 3D</a>, <a href="projetos/curso-power-bi-dax.html">Curso Power BI</a></dd></div>
+<div><dt><a href="#projetos/tec-power-query">Power Query</a></dt><dd><a href="projetos/curso-power-bi-dax.html">Curso Power BI</a>, <a href="projetos/curso-excel-power-query.html">Curso Excel</a></dd></div>
+<div><dt><a href="#projetos/tec-redis">Redis</a></dt><dd><a href="projetos/gabinete-digital.html">Gabinete Digital</a>, <a href="projetos/tcc-bot-saude-emocional.html">Bot de saúde emocional</a></dd></div>
+<div><dt><a href="#projetos/tec-cpp">C++</a></dt><dd><a href="projetos/galeria-3d-esp32.html">Galeria 3D no ESP32</a></dd></div>
+<div><dt><a href="#projetos/tec-css">CSS</a></dt><dd><a href="projetos/homologacao-ramal.html">Homologação de ramal</a></dd></div>
+<div><dt><a href="#projetos/tec-dax">DAX</a></dt><dd><a href="projetos/curso-power-bi-dax.html">Curso Power BI</a></dd></div>
+<div><dt><a href="#projetos/tec-django">Django</a></dt><dd><a href="projetos/tcc-bot-saude-emocional.html">Bot de saúde emocional</a></dd></div>
+<div><dt><a href="#projetos/tec-esp32">ESP32</a></dt><dd><a href="projetos/galeria-3d-esp32.html">Galeria 3D no ESP32</a></dd></div>
+<div><dt><a href="#projetos/tec-fastapi">FastAPI</a></dt><dd><a href="projetos/cadastro-de-pessoas.html">Cadastro de Pessoas</a></dd></div>
+<div><dt><a href="#projetos/tec-fly-io">Fly.io</a></dt><dd><a href="projetos/cadastro-de-pessoas.html">Cadastro de Pessoas</a></dd></div>
+<div><dt><a href="#projetos/tec-github-actions">GitHub Actions</a></dt><dd><a href="projetos/gabinete-digital.html">Gabinete Digital</a></dd></div>
+<div><dt><a href="#projetos/tec-google-calendar">Google Calendar</a></dt><dd><a href="projetos/secretaria-virtual.html">Secretária Virtual</a></dd></div>
+<div><dt><a href="#projetos/tec-html">HTML</a></dt><dd><a href="projetos/homologacao-ramal.html">Homologação de ramal</a></dd></div>
+<div><dt><a href="#projetos/tec-jupyter">Jupyter</a></dt><dd><a href="projetos/extracao-cvm.html">Extração CVM</a></dd></div>
+<div><dt><a href="#projetos/tec-mediapipe">MediaPipe</a></dt><dd><a href="projetos/aw-board.html">AW-Board</a></dd></div>
+<div><dt><a href="#projetos/tec-mermaid">Mermaid</a></dt><dd><a href="projetos/homologacao-ramal.html">Homologação de ramal</a></dd></div>
+<div><dt><a href="#projetos/tec-microsoft-graph">Microsoft Graph</a></dt><dd><a href="projetos/secretaria-virtual.html">Secretária Virtual</a></dd></div>
+<div><dt><a href="#projetos/tec-opencv">OpenCV</a></dt><dd><a href="projetos/aw-board.html">AW-Board</a></dd></div>
+<div><dt><a href="#projetos/tec-openpyxl">openpyxl</a></dt><dd><a href="projetos/extracao-cvm.html">Extração CVM</a></dd></div>
+<div><dt><a href="#projetos/tec-pinecone">Pinecone</a></dt><dd><a href="projetos/rag-automacoes-ia.html">Assistente RAG</a></dd></div>
+<div><dt><a href="#projetos/tec-platformio">PlatformIO</a></dt><dd><a href="projetos/galeria-3d-esp32.html">Galeria 3D no ESP32</a></dd></div>
+<div><dt><a href="#projetos/tec-playwright">Playwright</a></dt><dd><a href="projetos/gabinete-digital.html">Gabinete Digital</a></dd></div>
+<div><dt><a href="#projetos/tec-pytest">pytest</a></dt><dd><a href="projetos/cadastro-de-pessoas.html">Cadastro de Pessoas</a></dd></div>
+<div><dt><a href="#projetos/tec-qdrant">Qdrant</a></dt><dd><a href="projetos/rag-automacoes-ia.html">Assistente RAG</a></dd></div>
+<div><dt><a href="#projetos/tec-typescript">TypeScript</a></dt><dd><a href="projetos/recuperadora-3d.html">Recuperadora 3D</a></dd></div>
+<div><dt><a href="#projetos/tec-unity-csharp">Unity (C#)</a></dt><dd><a href="projetos/aw-board.html">AW-Board</a></dd></div>
+<div><dt><a href="#projetos/tec-waha">WAHA</a></dt><dd><a href="projetos/secretaria-virtual.html">Secretária Virtual</a></dd></div>
+<div><dt><a href="#projetos/tec-whisper">Whisper</a></dt><dd><a href="projetos/rag-automacoes-ia.html">Assistente RAG</a></dd></div>
+</dl>
+  </div>
+</article>
+
 </main>
 
-<script src="script.js"></script>
+<script src="script.js?v=6a1bedc3"></script>
 </body>
 </html>

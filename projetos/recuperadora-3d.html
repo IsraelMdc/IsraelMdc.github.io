@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=3596d33e">
 </head>
 <body class="page">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -27,19 +27,19 @@
 </header>
 <main class="panels" id="conteudo" tabindex="-1">
 <article class="panel wide project">
-  <p class="cat">BI e Analytics, Sistemas web</p>
+<header class="intro">
+  <p class="cat"><span class="status"><span class="st st-mvp">MVP</span><span class="st st-demo">Demonstração disponível</span></span></p>
   <h1>Recuperadora U00-09RC em 3D</h1>
-  <p class="meta">Ordens de manutenção sobre o modelo 3D da máquina. Projeto de demonstração (MVP), nov. 2026</p>
+  <p class="sub">Ordens de manutenção sobre o modelo 3D da máquina</p>
   <p class="lead">Modelo 3D interativo de uma recuperadora em que cada peça mostra as suas ordens de manutenção (OMs). Um mapa de calor pinta a máquina pela criticidade das OMs abertas, e o mesmo visualizador roda dentro do Power BI como visual personalizado.</p>
   <div class="actions"><a class="btn primary" href="https://israelmdc.github.io/MVP_Recuperadora/" target="_blank" rel="noopener">Demo gratuita<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (abre em nova aba)</span></a></div>
-<p class="note">A demo usa 377 ordens de manutenção fictícias, geradas para demonstração; nenhuma OM real é publicada.</p>
-  <dl class="stats">
-<div><dt>peças no modelo</dt><dd>236</dd></div>
-<div><dt>OMs fictícias na demo</dt><dd>377</dd></div>
-<div><dt>máquinas, RC001 e RC002</dt><dd>2</dd></div>
-</dl>
+</header>
+<div class="cover"><figure><a href="../assets/projetos/recuperadora-3d.jpg"><img src="../assets/projetos/recuperadora-3d.jpg" alt="Visualizador 3D, com a árvore de componentes ao lado." width="1440" height="806"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Visualizador 3D, com a árvore de componentes ao lado.</figcaption></figure>
+</div>
+<div class="columns">
+<div class="main-col">
 <section>
-<h2>O que fiz</h2>
+<h2>Solução</h2>
 <ul>
   <li>Modelo da máquina feito no Blender e exportado em glTF, com histórico de versões.</li>
   <li>Visualizador em Three.js: seleção de peça, árvore de componentes, corte, vista explodida, raio-X e cubo de navegação.</li>
@@ -50,17 +50,79 @@
   <li>Scripts em Python para extrair o catálogo de peças e gerar os dados de teste.</li>
 </ul>
 </section>
-<section>
-<h2>Tecnologias</h2>
-<ul class="tags"><li>Three.js</li><li>Blender</li><li>Power BI</li><li>TypeScript</li><li>Python</li><li>JavaScript</li></ul>
-</section>
-<section>
-<h2>Imagens</h2>
-<div class="shots">
-<figure><a href="../assets/projetos/recuperadora-3d.jpg"><img src="../assets/projetos/recuperadora-3d.jpg" alt="Visualizador 3D, com a árvore de componentes ao lado." width="1440" height="806" loading="lazy"></a><figcaption>Visualizador 3D, com a árvore de componentes ao lado.</figcaption></figure>
 </div>
+<aside class="sheet" aria-label="Ficha do projeto">
+<dl>
+<div><dt>Participação</dt><dd>Projeto de demonstração (MVP), nov. 2026</dd></div>
+<div><dt>Categoria</dt><dd><a href="../index.html#projetos/bi">BI e Analytics</a>, <a href="../index.html#projetos/web">Sistemas web</a></dd></div>
+<div><dt>Tecnologias</dt><dd><ul class="tags"><li><a href="../index.html#projetos/tec-three-js">Three.js</a></li><li><a href="../index.html#projetos/tec-blender">Blender</a></li><li><a href="../index.html#projetos/tec-power-bi">Power BI</a></li><li><a href="../index.html#projetos/tec-typescript">TypeScript</a></li><li><a href="../index.html#projetos/tec-python">Python</a></li><li><a href="../index.html#projetos/tec-javascript">JavaScript</a></li></ul></dd></div>
+<div><dt>Demonstração</dt><dd>A demo usa 377 ordens de manutenção fictícias, geradas para demonstração; nenhuma OM real é publicada.</dd></div>
+</dl>
+<p><a href="../index.html#no/recuperadora-3d">Ver no mapa de projetos</a></p>
+</aside>
+</div>
+<section>
+<h2>Arquitetura</h2>
+<ol class="flow">
+<li><b>Planilha de OMs</b><span>ordens de manutenção</span></li>
+<li><b>Scripts em Python</b><span>catálogo de peças e dados</span></li>
+<li><b>Blender</b><span>modelo 3D exportado em glTF</span></li>
+<li><b>Visualizador</b><span>Three.js, no navegador</span></li>
+<li><b>Power BI</b><span>o mesmo visualizador, como visual próprio</span></li>
+</ol>
 </section>
-  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+<section>
+<h2>Decisões técnicas</h2>
+<dl class="decisions">
+<div><dt>Visual próprio no Power BI, sem iframe</dt><dd>Leva ao relatório a mesma experiência do site, com os dados do próprio modelo.</dd></div>
+<div><dt>Lista de peças como âncora fixa</dt><dd>Um local novo na planilha não desloca os identificadores gravados no modelo 3D.</dd></div>
+<div><dt>Origem do modelo 3D por parâmetro</dt><dd>Dá para trocar o GitHub por SharePoint ou outro endereço sem mexer em código.</dd></div>
+<div><dt>Dados fictícios na demo</dt><dd>O MVP pode ser mostrado sem expor ordens reais.</dd></div>
+</dl>
+</section>
+<section>
+<h2>Em números</h2>
+<dl class="stats"><div><dt>peças no modelo</dt><dd>236</dd></div><div><dt>OMs fictícias na demo</dt><dd>377</dd></div><div><dt>máquinas, RC001 e RC002</dt><dd>2</dd></div></dl>
+</section>
+<section>
+<h2>Projetos relacionados</h2>
+<ul class="cards">
+<li class="more" >
+  <a class="card compact" href="cadastro-de-pessoas.html">
+    <span class="thumb"><img src="../assets/projetos/cadastro-triagem-kanban-mini.jpg" alt="" width="880" height="440" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Sistemas web</p>
+      <h3>Cadastro de Pessoas</h3>
+      <p class="desc">Sistema em produção para cadastrar contatos e acompanhar demandas, com RBAC, Row-Level Security e auditoria.</p>
+      <p class="foot"><span class="status"><span class="st st-producao">Em produção</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="curso-excel-power-query.html">
+    <span class="thumb"><img src="../assets/projetos/curso-excel-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">BI e Analytics</p>
+      <h3>Curso Excel Avançado e Power Query</h3>
+      <p class="desc">Site de um curso de 40 horas: roteiros passo a passo, 36 aulas com quiz e planilhas de prática com dados de manutenção.</p>
+      <p class="foot"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="gabinete-digital.html">
+    <span class="thumb"><img src="../assets/projetos/gabinete-painel-mini.jpg" alt="" width="880" height="550" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Engenharia de dados, Sistemas web</p>
+      <h3>Gabinete Digital</h3>
+      <p class="desc">Pipeline diário que coleta, guarda e torna consultáveis 28 mil processos legislativos e 179 mil PDFs.</p>
+      <p class="foot"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+</ul>
+</section>
+<p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
 </article>
 </main>
 </body>

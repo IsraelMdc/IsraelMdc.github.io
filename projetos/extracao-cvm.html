@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=3596d33e">
 </head>
 <body class="page">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -27,43 +27,104 @@
 </header>
 <main class="panels" id="conteudo" tabindex="-1">
 <article class="panel wide project">
-  <p class="cat">Engenharia de dados</p>
+<header class="intro">
+  <p class="cat"><span class="status"><span class="st st-semdemo">Sem demonstração pública</span></span></p>
   <h1>Extração de demonstrativos da CVM</h1>
-  <p class="meta">Dados contábeis de 30 companhias para uma pesquisa acadêmica. Out. 2026</p>
+  <p class="sub">Dados contábeis de 30 companhias para uma pesquisa acadêmica</p>
   <p class="lead">Script que baixa os demonstrativos financeiros publicados pela CVM, extrai cinco variáveis contábeis de 30 companhias abertas entre 2019 e 2023 e preenche a planilha de uma pesquisa acadêmica.</p>
   <div class="actions"><a class="btn" href="https://github.com/IsraelMdc/ScraperInvestSide" target="_blank" rel="noopener">Ver o código no GitHub<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (abre em nova aba)</span></a></div>
-<p class="note">Sem demo: é um script de linha de comando. O repositório traz um notebook que explica cada etapa.</p>
-  <dl class="stats">
-<div><dt>companhias abertas</dt><dd>30</dd></div>
-<div><dt>de 2019 a 2023</dt><dd>5 anos</dd></div>
-<div><dt>observações anuais</dt><dd>150</dd></div>
-</dl>
+</header>
+<div class="cover"><figure><a href="../assets/projetos/extracao-cvm.jpg"><img src="../assets/projetos/extracao-cvm.jpg" alt="Notebook que explica a extração passo a passo." width="1180" height="686"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Notebook que explica a extração passo a passo.</figcaption></figure>
+</div>
+<div class="columns">
+<div class="main-col">
 <section>
-<h2>O problema</h2>
+<h2>Problema</h2>
 <p>Os dados eram consultados manualmente em um site que passou a exigir login. A CVM, fonte primária dos demonstrativos, publica os mesmos dados em arquivos abertos.</p>
 </section>
 <section>
-<h2>O que fiz</h2>
+<h2>Solução</h2>
 <ul>
   <li>Mapeamento dos tickers da B3 para os códigos de registro da CVM, com os casos de empresas que mudaram de registro.</li>
-  <li>Download dos arquivos anuais com cache local, para não baixar de novo o que já existe.</li>
-  <li>Extração das contas pelo plano padronizado, com prioridade para o demonstrativo consolidado e recurso ao individual.</li>
-  <li>Preenchimento da planilha com openpyxl, preservando a formatação e criando um backup antes de alterar.</li>
+  <li>Extração das contas pelo plano padronizado, com tratamento das exceções.</li>
+  <li>Preenchimento da planilha com openpyxl, preservando a formatação.</li>
   <li>Uma aba com os dados em formato longo, pronta para análise estatística.</li>
   <li>Notebook didático que explica o processo passo a passo.</li>
 </ul>
 </section>
-<section>
-<h2>Tecnologias</h2>
-<ul class="tags"><li>Python</li><li>openpyxl</li><li>Jupyter</li><li>Excel</li></ul>
-</section>
-<section>
-<h2>Imagens</h2>
-<div class="shots">
-<figure><a href="../assets/projetos/extracao-cvm.jpg"><img src="../assets/projetos/extracao-cvm.jpg" alt="Notebook que explica a extração passo a passo." width="1180" height="686" loading="lazy"></a><figcaption>Notebook que explica a extração passo a passo.</figcaption></figure>
 </div>
+<aside class="sheet" aria-label="Ficha do projeto">
+<dl>
+<div><dt>Participação</dt><dd>Out. 2026</dd></div>
+<div><dt>Categoria</dt><dd><a href="../index.html#projetos/dados">Engenharia de dados</a></dd></div>
+<div><dt>Tecnologias</dt><dd><ul class="tags"><li><a href="../index.html#projetos/tec-python">Python</a></li><li><a href="../index.html#projetos/tec-openpyxl">openpyxl</a></li><li><a href="../index.html#projetos/tec-jupyter">Jupyter</a></li><li><a href="../index.html#projetos/tec-excel">Excel</a></li></ul></dd></div>
+<div><dt>Demonstração</dt><dd>Sem demo: é um script de linha de comando. O repositório traz um notebook que explica cada etapa.</dd></div>
+</dl>
+<p><a href="../index.html#no/extracao-cvm">Ver no mapa de projetos</a></p>
+</aside>
+</div>
+<section>
+<h2>Arquitetura</h2>
+<ol class="flow">
+<li><b>Dados abertos da CVM</b><span>demonstrativos de 2019 a 2023</span></li>
+<li><b>Cache local</b><span>um arquivo por ano</span></li>
+<li><b>Índice em memória</b><span>por demonstrativo, empresa e exercício</span></li>
+<li><b>Extração</b><span>cinco variáveis contábeis</span></li>
+<li><b>Planilha</b><span>150 observações, em dois formatos</span></li>
+</ol>
 </section>
-  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+<section>
+<h2>Decisões técnicas</h2>
+<dl class="decisions">
+<div><dt>CVM em vez do site de consulta</dt><dd>É a fonte primária, e o site usado antes passou a exigir login.</dd></div>
+<div><dt>Consolidado primeiro, individual como reserva</dt><dd>O individual cobre os casos em que a empresa não publicou o consolidado.</dd></div>
+<div><dt>Índice em memória</dt><dd>Os cinco anos são lidos uma vez e consultados direto, sem reabrir os arquivos a cada empresa.</dd></div>
+<div><dt>Backup antes de escrever</dt><dd>A planilha da pesquisa é preservada se algo der errado.</dd></div>
+</dl>
+</section>
+<section>
+<h2>Em números</h2>
+<dl class="stats"><div><dt>companhias abertas</dt><dd>30</dd></div><div><dt>de 2019 a 2023</dt><dd>5 anos</dd></div><div><dt>observações anuais</dt><dd>150</dd></div></dl>
+</section>
+<section>
+<h2>Projetos relacionados</h2>
+<ul class="cards">
+<li class="more" >
+  <a class="card compact" href="gabinete-digital.html">
+    <span class="thumb"><img src="../assets/projetos/gabinete-painel-mini.jpg" alt="" width="880" height="550" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Engenharia de dados, Sistemas web</p>
+      <h3>Gabinete Digital</h3>
+      <p class="desc">Pipeline diário que coleta, guarda e torna consultáveis 28 mil processos legislativos e 179 mil PDFs.</p>
+      <p class="foot"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="curso-excel-power-query.html">
+    <span class="thumb"><img src="../assets/projetos/curso-excel-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">BI e Analytics</p>
+      <h3>Curso Excel Avançado e Power Query</h3>
+      <p class="desc">Site de um curso de 40 horas: roteiros passo a passo, 36 aulas com quiz e planilhas de prática com dados de manutenção.</p>
+      <p class="foot"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="cadastro-de-pessoas.html">
+    <span class="thumb"><img src="../assets/projetos/cadastro-triagem-kanban-mini.jpg" alt="" width="880" height="440" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Sistemas web</p>
+      <h3>Cadastro de Pessoas</h3>
+      <p class="desc">Sistema em produção para cadastrar contatos e acompanhar demandas, com RBAC, Row-Level Security e auditoria.</p>
+      <p class="foot"><span class="status"><span class="st st-producao">Em produção</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+</ul>
+</section>
+<p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
 </article>
 </main>
 </body>

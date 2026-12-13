@@ -21,3 +21,18 @@ Não edite `index.html`, `curriculo.html` nem `projetos/*.html` à mão: o gerad
 | `curriculo.html` | Versão para impressão, de onde sai o PDF em `assets/` (imprimir em A4 pelo navegador) |
 
 Telas de projeto ficam em `assets/projetos/`. Se existir um `.jpg` com o mesmo nome do `.png`, a página mostra o `.jpg` e o clique abre o original. Todo projeto precisa de pelo menos uma imagem em `telas`: a primeira vira a miniatura do cartão, lida de `<nome>-mini.jpg` (640 px de largura).
+
+## Campos de um projeto
+
+Além dos textos, cada projeto em `conteudo.json` pode ter:
+
+- `principal`: entra no grupo de destaque; exige `resultado`.
+- `estado`: um ou mais entre `producao`, `demo`, `mvp`, `pesquisa`, `andamento` e `semdemo`.
+- `arquitetura`: passos em sequência (`nome`, `detalhe`), que viram o diagrama da página.
+- `decisoes`: `escolha`, `motivo` e, quando houver, `custo`.
+
+Campos ausentes simplesmente não aparecem na página.
+
+## Endereços diretos
+
+`#projetos/bi` filtra por categoria, `#projetos/tec-python` por tecnologia, `#no/aw-board` seleciona um projeto no mapa e `#mapa` abre o mapa em lista.
