@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cadastro de Pessoas | Israel Magalhães</title>
 <meta name="description" content="Sistema em produção para cadastrar contatos e acompanhar demandas, com RBAC, Row-Level Security e auditoria.">
+<meta name="theme-color" content="#0F1830">
 <meta property="og:title" content="Cadastro de Pessoas | Israel Magalhães">
 <meta property="og:description" content="Sistema em produção para cadastrar contatos e acompanhar demandas, com RBAC, Row-Level Security e auditoria.">
 <meta property="og:type" content="website">
@@ -15,21 +16,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 </head>
-<body>
-<header class="topbar">
-  <a href="../index.html">Israel Magalhães do Carmo</a>
-  <a href="../index.html#projetos">Todos os projetos</a>
+<body class="page">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28"><span>Israel Magalhães</span><span class="sr">, voltar ao início</span></a>
+    <nav class="bar-nav" aria-label="Seções"><a href="../index.html#sobre">Sobre</a><a href="../index.html#experiencia">Experiência</a><a href="../index.html#projetos" aria-current="true">Projetos</a><a href="../index.html#contato">Contato</a></nav>
+    <a class="btn bar-cv" href="../assets/Curriculo_Israel_Magalhaes.pdf" download>Baixar currículo</a>
+  </div>
 </header>
-<main class="project">
-<article class="project-inner">
+<main class="panels" id="conteudo" tabindex="-1">
+<article class="panel wide project">
   <p class="cat">Sistemas web</p>
   <h1>Cadastro de Pessoas</h1>
-  <p class="sub">CRM de um gabinete parlamentar</p>
-  <p class="meta">Desenvolvedor único, mar. a out. 2026</p>
+  <p class="meta">CRM de um gabinete parlamentar. Desenvolvedor único, mar. a out. 2026</p>
   <p class="lead">Sistema web para um gabinete cadastrar contatos e acompanhar as demandas que recebe, com controle de acesso por papel, trilha de auditoria e mapa por bairro. Projetei e construí sozinho, do banco ao deploy, e ele entrou em produção.</p>
   <p class="note">Sem demo pública: o sistema guarda dados pessoais protegidos pela LGPD e o código é privado. As telas abaixo usam dados de teste.</p>
   <dl class="stats">
-<div><dt>testes automatizados</dt><dd>cerca de 460</dd></div>
+<div><dt>testes automatizados</dt><dd class="word">cerca de 460</dd></div>
 <div><dt>versões com changelog</dt><dd>29</dd></div>
 <div><dt>endpoints</dt><dd>55</dd></div>
 <div><dt>permissões em 3 papéis</dt><dd>21</dd></div>
@@ -57,21 +61,19 @@
 </section>
 <section>
 <h2>Tecnologias</h2>
-<ul class="tech"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>JavaScript</li><li>Docker</li><li>Fly.io</li><li>pytest</li></ul>
+<ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>JavaScript</li><li>Docker</li><li>Fly.io</li><li>pytest</li></ul>
 </section>
 <section>
-<h2>Telas</h2>
+<h2>Imagens</h2>
 <div class="shots">
-<figure><a href="../assets/projetos/cadastro-triagem-kanban.png"><img src="../assets/projetos/cadastro-triagem-kanban.png" alt="Triagem de demandas em kanban." loading="lazy"></a><figcaption>Triagem de demandas em kanban.</figcaption></figure>
-<figure><a href="../assets/projetos/cadastro-mapa-choropleth.png"><img src="../assets/projetos/cadastro-mapa-choropleth.png" alt="Mapa por bairro." loading="lazy"></a><figcaption>Mapa por bairro.</figcaption></figure>
-<figure><a href="../assets/projetos/cadastro-admin-auditoria.png"><img src="../assets/projetos/cadastro-admin-auditoria.png" alt="Trilha de auditoria com filtros." loading="lazy"></a><figcaption>Trilha de auditoria com filtros.</figcaption></figure>
-<figure><a href="../assets/projetos/cadastro-admin-permissoes.png"><img src="../assets/projetos/cadastro-admin-permissoes.png" alt="Permissões por papel." loading="lazy"></a><figcaption>Permissões por papel.</figcaption></figure>
+<figure><a href="../assets/projetos/cadastro-triagem-kanban.png"><img src="../assets/projetos/cadastro-triagem-kanban.png" alt="Triagem de demandas em kanban." width="1800" height="900" loading="lazy"></a><figcaption>Triagem de demandas em kanban.</figcaption></figure>
+<figure><a href="../assets/projetos/cadastro-mapa-choropleth.png"><img src="../assets/projetos/cadastro-mapa-choropleth.jpg" alt="Mapa por bairro." width="1440" height="900" loading="lazy"></a><figcaption>Mapa por bairro.</figcaption></figure>
+<figure><a href="../assets/projetos/cadastro-admin-auditoria.png"><img src="../assets/projetos/cadastro-admin-auditoria.png" alt="Trilha de auditoria com filtros." width="1440" height="900" loading="lazy"></a><figcaption>Trilha de auditoria com filtros.</figcaption></figure>
+<figure><a href="../assets/projetos/cadastro-admin-permissoes.png"><img src="../assets/projetos/cadastro-admin-permissoes.png" alt="Permissões por papel." width="1440" height="900" loading="lazy"></a><figcaption>Permissões por papel.</figcaption></figure>
 </div>
 </section>
-
   <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
 </article>
 </main>
-<footer class="site-foot"><a href="mailto:israelmcarmo@gmail.com">israelmcarmo@gmail.com</a></footer>
 </body>
 </html>

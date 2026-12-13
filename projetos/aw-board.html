@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AW-Board | Israel Magalhães</title>
-<meta name="description" content="Escrever e passar slides com gestos no ar, usando só uma câmera comum. Menção Honrosa na FECINC 2024.">
+<meta name="description" content="Escrever e passar slides com gestos no ar, usando só uma câmera comum, sem sensores especiais.">
+<meta name="theme-color" content="#0F1830">
 <meta property="og:title" content="AW-Board | Israel Magalhães">
-<meta property="og:description" content="Escrever e passar slides com gestos no ar, usando só uma câmera comum. Menção Honrosa na FECINC 2024.">
+<meta property="og:description" content="Escrever e passar slides com gestos no ar, usando só uma câmera comum, sem sensores especiais.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://israelmdc.github.io/projetos/aw-board.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -15,26 +16,27 @@
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 </head>
-<body>
-<header class="topbar">
-  <a href="../index.html">Israel Magalhães do Carmo</a>
-  <a href="../index.html#projetos">Todos os projetos</a>
+<body class="page">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28"><span>Israel Magalhães</span><span class="sr">, voltar ao início</span></a>
+    <nav class="bar-nav" aria-label="Seções"><a href="../index.html#sobre">Sobre</a><a href="../index.html#experiencia">Experiência</a><a href="../index.html#projetos" aria-current="true">Projetos</a><a href="../index.html#contato">Contato</a></nav>
+    <a class="btn bar-cv" href="../assets/Curriculo_Israel_Magalhaes.pdf" download>Baixar currículo</a>
+  </div>
 </header>
-<main class="project">
-<article class="project-inner">
+<main class="panels" id="conteudo" tabindex="-1">
+<article class="panel wide project">
   <p class="cat">Pesquisa, IA aplicada</p>
   <h1>AW-Board</h1>
-  <p class="sub">Lousa virtual controlada por gestos</p>
-  <p class="meta">Bolsista de Iniciação Científica (PIBIC/FAPES), IFES, set. 2023 a set. 2024</p>
+  <p class="meta">Lousa virtual controlada por gestos. Bolsista de Iniciação Científica (PIBIC/FAPES), IFES, set. 2023 a set. 2024</p>
   <p class="lead">Escrever e passar slides com gestos no ar, usando só uma câmera comum, sem sensores especiais.</p>
-  <div class="actions">
-<a class="btn" href="https://www.agazeta.com.br/es/cotidiano/alunos-do-es-desenvolvem-tecnologia-que-permite-escrever-no-ar-0925" target="_blank" rel="noopener">Ler a matéria n&#x27;A Gazeta</a>
-</div>
+  <div class="actions"><a class="btn" href="https://www.agazeta.com.br/es/cotidiano/alunos-do-es-desenvolvem-tecnologia-que-permite-escrever-no-ar-0925" target="_blank" rel="noopener">Ler a matéria n&#x27;A Gazeta<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (abre em nova aba)</span></a></div>
 <p class="note">Sem demo pública.</p>
   <dl class="stats">
 <div><dt>participantes nos datasets</dt><dd>18</dd></div>
-<div><dt>FECINC 2024</dt><dd>Menção Honrosa</dd></div>
-<div><dt>ERI-ES 2024, como coautor</dt><dd>Artigo aceito</dd></div>
+<div><dt>FECINC 2024</dt><dd class="word">Menção Honrosa</dd></div>
+<div><dt>ERI-ES 2024, como coautor</dt><dd class="word">Artigo aceito</dd></div>
 </dl>
 <section>
 <h2>O que fiz</h2>
@@ -49,12 +51,16 @@
 </section>
 <section>
 <h2>Tecnologias</h2>
-<ul class="tech"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>Unity (C#)</li><li>Flask</li></ul>
+<ul class="tags"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>Unity (C#)</li><li>Flask</li></ul>
 </section>
-
+<section>
+<h2>Imagens</h2>
+<div class="shots">
+<figure><a href="../assets/projetos/aw-board.jpg"><img src="../assets/projetos/aw-board.jpg" alt="Texto escrito no ar, com gestos, na lousa do AW-Board." width="1440" height="770" loading="lazy"></a><figcaption>Texto escrito no ar, com gestos, na lousa do AW-Board.</figcaption></figure>
+</div>
+</section>
   <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
 </article>
 </main>
-<footer class="site-foot"><a href="mailto:israelmcarmo@gmail.com">israelmcarmo@gmail.com</a></footer>
 </body>
 </html>

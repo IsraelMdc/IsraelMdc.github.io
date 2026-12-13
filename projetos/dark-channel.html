@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dark Channel | Israel Magalhães</title>
 <meta name="description" content="Pipeline local que produz vídeos curtos em 3D: agentes de IA por etapa, voz sintetizada e render na GPU, tudo em Docker.">
+<meta name="theme-color" content="#0F1830">
 <meta property="og:title" content="Dark Channel | Israel Magalhães">
 <meta property="og:description" content="Pipeline local que produz vídeos curtos em 3D: agentes de IA por etapa, voz sintetizada e render na GPU, tudo em Docker.">
 <meta property="og:type" content="website">
@@ -15,17 +16,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 </head>
-<body>
-<header class="topbar">
-  <a href="../index.html">Israel Magalhães do Carmo</a>
-  <a href="../index.html#projetos">Todos os projetos</a>
+<body class="page">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28"><span>Israel Magalhães</span><span class="sr">, voltar ao início</span></a>
+    <nav class="bar-nav" aria-label="Seções"><a href="../index.html#sobre">Sobre</a><a href="../index.html#experiencia">Experiência</a><a href="../index.html#projetos" aria-current="true">Projetos</a><a href="../index.html#contato">Contato</a></nav>
+    <a class="btn bar-cv" href="../assets/Curriculo_Israel_Magalhaes.pdf" download>Baixar currículo</a>
+  </div>
 </header>
-<main class="project">
-<article class="project-inner">
+<main class="panels" id="conteudo" tabindex="-1">
+<article class="panel wide project">
   <p class="cat">IA aplicada</p>
   <h1>Dark Channel</h1>
-  <p class="sub">Produção de vídeos curtos em 3D orquestrada por IA</p>
-  <p class="meta">Projeto pessoal, em desenvolvimento desde dez. 2026</p>
+  <p class="meta">Produção de vídeos curtos em 3D orquestrada por IA. Projeto pessoal, em desenvolvimento desde dez. 2026</p>
   <p class="lead">Pipeline para produzir vídeos curtos em 3D para um canal sem apresentador. Uma equipe de agentes de IA cuida de cada etapa, eu dirijo e aprovo, e quase tudo roda em máquina local.</p>
   <p class="note">Sem demo pública: o código é privado e o projeto está em desenvolvimento, ainda sem vídeos publicados.</p>
   <dl class="stats">
@@ -47,12 +51,16 @@
 </section>
 <section>
 <h2>Tecnologias</h2>
-<ul class="tech"><li>Python</li><li>Docker</li><li>LM Studio</li><li>Three.js</li><li>Blender</li><li>Node.js</li></ul>
+<ul class="tags"><li>Python</li><li>Docker</li><li>LM Studio</li><li>Three.js</li><li>Blender</li><li>Node.js</li></ul>
 </section>
-
+<section>
+<h2>Imagens</h2>
+<div class="shots">
+<figure><a href="../assets/projetos/dark-channel.jpg"><img src="../assets/projetos/dark-channel.jpg" alt="Arte do canal, com os personagens em 3D." width="1440" height="808" loading="lazy"></a><figcaption>Arte do canal, com os personagens em 3D.</figcaption></figure>
+</div>
+</section>
   <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
 </article>
 </main>
-<footer class="site-foot"><a href="mailto:israelmcarmo@gmail.com">israelmcarmo@gmail.com</a></footer>
 </body>
 </html>
