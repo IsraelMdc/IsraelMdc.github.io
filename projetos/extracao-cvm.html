@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extração de demonstrativos da CVM | Israel Magalhães</title>
+<meta name="description" content="Script que monta um painel de 30 companhias abertas em 5 anos a partir dos dados públicos da CVM e preenche a planilha da pesquisa.">
+<meta property="og:title" content="Extração de demonstrativos da CVM | Israel Magalhães">
+<meta property="og:description" content="Script que monta um painel de 30 companhias abertas em 5 anos a partir dos dados públicos da CVM e preenche a planilha da pesquisa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://israelmdc.github.io/projetos/extracao-cvm.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="../index.html">Israel Magalhães do Carmo</a>
+  <a href="../index.html#projetos">Todos os projetos</a>
+</header>
+<main class="project">
+<article class="project-inner">
+  <p class="cat">Engenharia de dados</p>
+  <h1>Extração de demonstrativos da CVM</h1>
+  <p class="sub">Dados contábeis de 30 companhias para uma pesquisa acadêmica</p>
+  <p class="meta">Out. 2026</p>
+  <p class="lead">Script que baixa os demonstrativos financeiros publicados pela CVM, extrai cinco variáveis contábeis de 30 companhias abertas entre 2019 e 2023 e preenche a planilha de uma pesquisa acadêmica.</p>
+  <div class="actions">
+<a class="btn" href="https://github.com/IsraelMdc/ScraperInvestSide" target="_blank" rel="noopener">Ver o código no GitHub</a>
+</div>
+<p class="note">Sem demo: é um script de linha de comando. O repositório traz um notebook que explica cada etapa.</p>
+  <dl class="stats">
+<div><dt>companhias abertas</dt><dd>30</dd></div>
+<div><dt>de 2019 a 2023</dt><dd>5 anos</dd></div>
+<div><dt>observações anuais</dt><dd>150</dd></div>
+</dl>
+<section>
+<h2>O problema</h2>
+<p>Os dados eram consultados manualmente em um site que passou a exigir login. A CVM, fonte primária dos demonstrativos, publica os mesmos dados em arquivos abertos.</p>
+</section>
+<section>
+<h2>O que fiz</h2>
+<ul>
+  <li>Mapeamento dos tickers da B3 para os códigos de registro da CVM, com os casos de empresas que mudaram de registro.</li>
+  <li>Download dos arquivos anuais com cache local, para não baixar de novo o que já existe.</li>
+  <li>Extração das contas pelo plano padronizado, com prioridade para o demonstrativo consolidado e recurso ao individual.</li>
+  <li>Preenchimento da planilha com openpyxl, preservando a formatação e criando um backup antes de alterar.</li>
+  <li>Uma aba com os dados em formato longo, pronta para análise estatística.</li>
+  <li>Notebook didático que explica o processo passo a passo.</li>
+</ul>
+</section>
+<section>
+<h2>Tecnologias</h2>
+<ul class="tech"><li>Python</li><li>openpyxl</li><li>Jupyter</li><li>Excel</li></ul>
+</section>
+
+  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+</article>
+</main>
+<footer class="site-foot"><a href="mailto:israelmcarmo@gmail.com">israelmcarmo@gmail.com</a></footer>
+</body>
+</html>

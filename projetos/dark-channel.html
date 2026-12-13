@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Channel | Israel Magalhães</title>
+<meta name="description" content="Pipeline local que produz vídeos curtos em 3D: agentes de IA por etapa, voz sintetizada e render na GPU, tudo em Docker.">
+<meta property="og:title" content="Dark Channel | Israel Magalhães">
+<meta property="og:description" content="Pipeline local que produz vídeos curtos em 3D: agentes de IA por etapa, voz sintetizada e render na GPU, tudo em Docker.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://israelmdc.github.io/projetos/dark-channel.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="../index.html">Israel Magalhães do Carmo</a>
+  <a href="../index.html#projetos">Todos os projetos</a>
+</header>
+<main class="project">
+<article class="project-inner">
+  <p class="cat">IA aplicada</p>
+  <h1>Dark Channel</h1>
+  <p class="sub">Produção de vídeos curtos em 3D orquestrada por IA</p>
+  <p class="meta">Projeto pessoal, em desenvolvimento desde dez. 2026</p>
+  <p class="lead">Pipeline para produzir vídeos curtos em 3D para um canal sem apresentador. Uma equipe de agentes de IA cuida de cada etapa, eu dirijo e aprovo, e quase tudo roda em máquina local.</p>
+  <p class="note">Sem demo pública: o código é privado e o projeto está em desenvolvimento, ainda sem vídeos publicados.</p>
+  <dl class="stats">
+<div><dt>para renderizar uma prévia na GPU (antes, 24 min 36 s)</dt><dd>2 min 42 s</dd></div>
+<div><dt>rodadas de teste cego de voz</dt><dd>4</dd></div>
+<div><dt>decisões de arquitetura registradas</dt><dd>16</dd></div>
+</dl>
+<section>
+<h2>O que fiz</h2>
+<ul>
+  <li>Comando de linha em Python que conduz as etapas: diagnóstico do ambiente, mídia, narração, composição e painel do canal.</li>
+  <li>Ambiente inteiro em Docker, com um container para o pipeline e outro, com GPU, para a voz.</li>
+  <li>Escolha do sintetizador de voz por teste cego entre três modelos, em quatro rodadas, medindo tempo e uso de memória.</li>
+  <li>Render das animações na GPU dentro do container: uma prévia de 121 s caiu de 24 min 36 s para 2 min 42 s.</li>
+  <li>Áudio normalizado em -14 LUFS na composição final.</li>
+  <li>Busca de mídia só com licenças aceitas, em Wikimedia Commons e Openverse, com registro da origem.</li>
+  <li>Calendário de conteúdo, painel do canal e notas sincronizadas com o Obsidian.</li>
+</ul>
+</section>
+<section>
+<h2>Tecnologias</h2>
+<ul class="tech"><li>Python</li><li>Docker</li><li>LM Studio</li><li>Three.js</li><li>Blender</li><li>Node.js</li></ul>
+</section>
+
+  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+</article>
+</main>
+<footer class="site-foot"><a href="mailto:israelmcarmo@gmail.com">israelmcarmo@gmail.com</a></footer>
+</body>
+</html>
