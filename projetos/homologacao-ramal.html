@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=3596d33e">
 </head>
 <body class="page">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -27,19 +27,19 @@
 </header>
 <main class="panels" id="conteudo" tabindex="-1">
 <article class="panel wide project">
-  <p class="cat">Sistemas web</p>
+<header class="intro">
+  <p class="cat"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
   <h1>Caderno de testes de homologação de ramal</h1>
-  <p class="meta">Checklist interativo para telefonia. Nov. 2026</p>
+  <p class="sub">Checklist interativo para telefonia</p>
   <p class="lead">Transforma uma folha de testes de homologação de ramais telefônicos em um fluxo guiado: os testes são agrupados em baterias, para validar vários requisitos na mesma ligação.</p>
   <div class="actions"><a class="btn primary" href="https://israelmdc.github.io/Homologacao_ramal/" target="_blank" rel="noopener">Demo gratuita<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (abre em nova aba)</span></a></div>
-<p class="note">A demo abre o caderno completo; as marcações ficam só no seu navegador.</p>
-  <dl class="stats">
-<div><dt>itens no caderno</dt><dd>38</dd></div>
-<div><dt>testes ativos</dt><dd>23</dd></div>
-<div><dt>baterias de chamadas</dt><dd>5</dd></div>
-</dl>
+</header>
+<div class="cover"><figure><a href="../assets/projetos/homologacao-ramal.jpg"><img src="../assets/projetos/homologacao-ramal.jpg" alt="Caderno de testes, com progresso e fluxo guiado." width="1440" height="756"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Caderno de testes, com progresso e fluxo guiado.</figcaption></figure>
+</div>
+<div class="columns">
+<div class="main-col">
 <section>
-<h2>O que fiz</h2>
+<h2>Solução</h2>
 <ul>
   <li>Fluxo passo a passo, com marcação de aprovado ou reprovado em cada item.</li>
   <li>Fluxograma da sequência de chamadas, desenhado com Mermaid.</li>
@@ -47,17 +47,60 @@
   <li>Estado salvo no navegador, exportação em CSV e versão para impressão.</li>
 </ul>
 </section>
-<section>
-<h2>Tecnologias</h2>
-<ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Mermaid</li></ul>
-</section>
-<section>
-<h2>Imagens</h2>
-<div class="shots">
-<figure><a href="../assets/projetos/homologacao-ramal.jpg"><img src="../assets/projetos/homologacao-ramal.jpg" alt="Caderno de testes, com progresso e fluxo guiado." width="1440" height="756" loading="lazy"></a><figcaption>Caderno de testes, com progresso e fluxo guiado.</figcaption></figure>
 </div>
+<aside class="sheet" aria-label="Ficha do projeto">
+<dl>
+<div><dt>Participação</dt><dd>Nov. 2026</dd></div>
+<div><dt>Categoria</dt><dd><a href="../index.html#projetos/web">Sistemas web</a></dd></div>
+<div><dt>Tecnologias</dt><dd><ul class="tags"><li><a href="../index.html#projetos/tec-javascript">JavaScript</a></li><li><a href="../index.html#projetos/tec-html">HTML</a></li><li><a href="../index.html#projetos/tec-css">CSS</a></li><li><a href="../index.html#projetos/tec-mermaid">Mermaid</a></li></ul></dd></div>
+<div><dt>Demonstração</dt><dd>A demo abre o caderno completo; as marcações ficam só no seu navegador.</dd></div>
+</dl>
+<p><a href="../index.html#no/homologacao-ramal">Ver no mapa de projetos</a></p>
+</aside>
+</div>
+<section>
+<h2>Em números</h2>
+<dl class="stats"><div><dt>itens no caderno</dt><dd>38</dd></div><div><dt>testes ativos</dt><dd>23</dd></div><div><dt>baterias de chamadas</dt><dd>5</dd></div></dl>
 </section>
-  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+<section>
+<h2>Projetos relacionados</h2>
+<ul class="cards">
+<li class="more" >
+  <a class="card compact" href="cadastro-de-pessoas.html">
+    <span class="thumb"><img src="../assets/projetos/cadastro-triagem-kanban-mini.jpg" alt="" width="880" height="440" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Sistemas web</p>
+      <h3>Cadastro de Pessoas</h3>
+      <p class="desc">Sistema em produção para cadastrar contatos e acompanhar demandas, com RBAC, Row-Level Security e auditoria.</p>
+      <p class="foot"><span class="status"><span class="st st-producao">Em produção</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="recuperadora-3d.html">
+    <span class="thumb"><img src="../assets/projetos/recuperadora-3d-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">BI e Analytics, Sistemas web</p>
+      <h3>Recuperadora U00-09RC em 3D</h3>
+      <p class="desc">Modelo 3D interativo de uma máquina recuperadora, com as ordens de manutenção de cada peça e mapa de criticidade.</p>
+      <p class="foot"><span class="status"><span class="st st-mvp">MVP</span><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="gabinete-digital.html">
+    <span class="thumb"><img src="../assets/projetos/gabinete-painel-mini.jpg" alt="" width="880" height="550" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Engenharia de dados, Sistemas web</p>
+      <h3>Gabinete Digital</h3>
+      <p class="desc">Pipeline diário que coleta, guarda e torna consultáveis 28 mil processos legislativos e 179 mil PDFs.</p>
+      <p class="foot"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+</ul>
+</section>
+<p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
 </article>
 </main>
 </body>

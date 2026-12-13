@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabinete Digital | Israel Magalhães</title>
-<meta name="description" content="Pipeline diário que coleta, guarda e torna consultáveis 28 mil processos legislativos e 179 mil PDFs.">
+<meta name="description" content="Pipeline diário que coleta, guarda e torna consultáveis 28 mil processos legislativos e 179 mil PDFs.">
 <meta name="theme-color" content="#0F1830">
 <meta property="og:title" content="Gabinete Digital | Israel Magalhães">
-<meta property="og:description" content="Pipeline diário que coleta, guarda e torna consultáveis 28 mil processos legislativos e 179 mil PDFs.">
+<meta property="og:description" content="Pipeline diário que coleta, guarda e torna consultáveis 28 mil processos legislativos e 179 mil PDFs.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://israelmdc.github.io/projetos/gabinete-digital.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=3596d33e">
 </head>
 <body class="page">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -27,46 +27,110 @@
 </header>
 <main class="panels" id="conteudo" tabindex="-1">
 <article class="panel wide project">
-  <p class="cat">Engenharia de dados, Sistemas web</p>
+<header class="intro">
+  <p class="cat"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
   <h1>Gabinete Digital</h1>
-  <p class="meta">Monitoramento dos processos legislativos da Câmara da Serra. Desenvolvedor único, set. a out. 2026</p>
+  <p class="sub">Monitoramento dos processos legislativos da Câmara da Serra</p>
   <p class="lead">Pipeline que coleta todo dia os processos, as tramitações e os documentos do portal da Câmara Municipal da Serra, guarda tudo em PostgreSQL e avisa a assessoria jurídica do que mudou.</p>
   <div class="actions"><a class="btn primary" href="https://israelmdc.github.io/reportsOfficeChamber/" target="_blank" rel="noopener">Demo gratuita<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (abre em nova aba)</span></a><a class="btn" href="https://israelmdc.github.io/reportsOfficeChamber/tecnica.html" target="_blank" rel="noopener">Página técnica<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (abre em nova aba)</span></a></div>
-<p class="note">O código é privado e o sistema roda localmente. A demo é a apresentação pública do projeto, com telas reais.</p>
-  <dl class="stats">
-<div><dt>processos na base</dt><dd>28.436</dd></div>
-<div><dt>documentos PDF</dt><dd>179.117</dd></div>
-<div><dt>para carregar o painel (antes, 3,5 s)</dt><dd>140 ms</dd></div>
-<div><dt>testes em CI</dt><dd>112</dd></div>
-</dl>
+</header>
+<div class="cover"><figure><a href="../assets/projetos/gabinete-painel.png"><img src="../assets/projetos/gabinete-painel.jpg" alt="Painel de processos, com filtros por vereador, categoria, situação e ano." width="1440" height="900"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Painel de processos, com filtros por vereador, categoria, situação e ano.</figcaption></figure>
+</div>
+<div class="columns">
+<div class="main-col">
 <section>
-<h2>O problema</h2>
+<h2>Problema</h2>
 <p>O portal da Câmara não avisa quando um processo anda. Para acompanhar a tramitação, a assessoria jurídica precisava consultar o site manualmente, processo por processo.</p>
 </section>
 <section>
-<h2>O que fiz</h2>
+<h2>Solução</h2>
 <ul>
   <li>Coleta automatizada com Playwright, em paralelo e incremental: só entra o que mudou desde a última execução.</li>
   <li>Carga em PostgreSQL com upsert idempotente, detecção de alterações e rastreabilidade da origem de cada registro.</li>
   <li>Modelagem relacional de processos, tramitações e documentos, com chaves, índices e uma base consolidada para análise.</li>
   <li>Painel web em Flask com filtros por autor, ano e situação, linha do tempo da tramitação e leitor de documentos.</li>
-  <li>Filtros e paginação transferidos para o SQL e cache em Redis: o painel passou de cerca de 3,5 s para 140 ms.</li>
+  <li>Filtros e paginação transferidos para o SQL e cache em Redis: o painel passou de cerca de 3,5 s para 140 ms.</li>
   <li>Agendamento diário, boletim por e-mail para o jurídico e dossiês em PDF.</li>
   <li>Controle de acesso por papel (RBAC), trilha de auditoria, 112 testes automatizados e CI no GitHub Actions.</li>
 </ul>
 </section>
-<section>
-<h2>Tecnologias</h2>
-<ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Playwright</li><li>Flask</li><li>Redis</li><li>Docker</li><li>GitHub Actions</li></ul>
-</section>
-<section>
-<h2>Imagens</h2>
-<div class="shots">
-<figure><a href="../assets/projetos/gabinete-painel.png"><img src="../assets/projetos/gabinete-painel.jpg" alt="Painel de processos, com filtros por vereador, categoria, situação e ano." width="1440" height="900" loading="lazy"></a><figcaption>Painel de processos, com filtros por vereador, categoria, situação e ano.</figcaption></figure>
-<figure><a href="../assets/projetos/gabinete-processo.png"><img src="../assets/projetos/gabinete-processo.jpg" alt="Ficha de um processo: setor atual, rota percorrida e documentos baixados." width="1440" height="900" loading="lazy"></a><figcaption>Ficha de um processo: setor atual, rota percorrida e documentos baixados.</figcaption></figure>
 </div>
+<aside class="sheet" aria-label="Ficha do projeto">
+<dl>
+<div><dt>Participação</dt><dd>Desenvolvedor único, set. a out. 2026</dd></div>
+<div><dt>Categoria</dt><dd><a href="../index.html#projetos/dados">Engenharia de dados</a>, <a href="../index.html#projetos/web">Sistemas web</a></dd></div>
+<div><dt>Tecnologias</dt><dd><ul class="tags"><li><a href="../index.html#projetos/tec-python">Python</a></li><li><a href="../index.html#projetos/tec-postgresql">PostgreSQL</a></li><li><a href="../index.html#projetos/tec-playwright">Playwright</a></li><li><a href="../index.html#projetos/tec-flask">Flask</a></li><li><a href="../index.html#projetos/tec-redis">Redis</a></li><li><a href="../index.html#projetos/tec-docker">Docker</a></li><li><a href="../index.html#projetos/tec-github-actions">GitHub Actions</a></li></ul></dd></div>
+<div><dt>Demonstração</dt><dd>O código é privado e o sistema roda localmente. A demo é a apresentação pública do projeto, com telas reais.</dd></div>
+</dl>
+<p><a href="../index.html#no/gabinete-digital">Ver no mapa de projetos</a></p>
+</aside>
+</div>
+<section>
+<h2>Arquitetura</h2>
+<ol class="flow">
+<li><b>Portal da Câmara</b><span>páginas e PDFs públicos</span></li>
+<li><b>Coletor</b><span>Playwright, em paralelo e incremental</span></li>
+<li><b>PostgreSQL</b><span>upsert e base consolidada</span></li>
+<li><b>Painel</b><span>Flask, filtros em SQL e cache Redis</span></li>
+<li><b>Boletim e dossiês</b><span>e-mail diário e PDF</span></li>
+</ol>
 </section>
-  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+<section>
+<h2>Decisões técnicas</h2>
+<dl class="decisions">
+<div><dt>Navegador real para coletar</dt><dd>O portal exige sessão e monta as páginas com JavaScript; uma requisição simples não basta.</dd></div>
+<div><dt>Filtros e paginação no SQL</dt><dd>O banco devolve só a página pedida, em vez de carregar tudo na aplicação.</dd></div>
+<div><dt>Uma base consolidada e tabelas por vereador</dt><dd>A base atende às buscas em toda a Câmara; as tabelas separadas permitem backup e exportação por gabinete.</dd><dd class="cost"><b>Custo:</b> Cada carga é gravada duas vezes, e o banco passa de 81 tabelas.</dd></div>
+<div><dt>Número do processo como chave única</dt><dd>Repetir a coleta atualiza o registro em vez de duplicá-lo.</dd></div>
+</dl>
+</section>
+<section>
+<h2>Resultados</h2>
+<dl class="stats"><div><dt>processos na base</dt><dd>28.436</dd></div><div><dt>documentos PDF</dt><dd>179.117</dd></div><div><dt>para carregar o painel (antes, 3,5 s)</dt><dd>140 ms</dd></div><div><dt>testes em CI</dt><dd>112</dd></div></dl>
+</section>
+<section>
+<h2>Mais imagens</h2>
+<div class="shots"><figure><a href="../assets/projetos/gabinete-processo.png"><img src="../assets/projetos/gabinete-processo.jpg" alt="Ficha de um processo: setor atual, rota percorrida e documentos baixados." width="1440" height="900" loading="lazy"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Ficha de um processo: setor atual, rota percorrida e documentos baixados.</figcaption></figure>
+</div></section>
+<section>
+<h2>Projetos relacionados</h2>
+<ul class="cards">
+<li class="more" >
+  <a class="card compact" href="cadastro-de-pessoas.html">
+    <span class="thumb"><img src="../assets/projetos/cadastro-triagem-kanban-mini.jpg" alt="" width="880" height="440" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Sistemas web</p>
+      <h3>Cadastro de Pessoas</h3>
+      <p class="desc">Sistema em produção para cadastrar contatos e acompanhar demandas, com RBAC, Row-Level Security e auditoria.</p>
+      <p class="foot"><span class="status"><span class="st st-producao">Em produção</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="recuperadora-3d.html">
+    <span class="thumb"><img src="../assets/projetos/recuperadora-3d-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">BI e Analytics, Sistemas web</p>
+      <h3>Recuperadora U00-09RC em 3D</h3>
+      <p class="desc">Modelo 3D interativo de uma máquina recuperadora, com as ordens de manutenção de cada peça e mapa de criticidade.</p>
+      <p class="foot"><span class="status"><span class="st st-mvp">MVP</span><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="extracao-cvm.html">
+    <span class="thumb"><img src="../assets/projetos/extracao-cvm-mini.jpg" alt="" width="640" height="372" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Engenharia de dados</p>
+      <h3>Extração de demonstrativos da CVM</h3>
+      <p class="desc">Script que monta um painel de 30 companhias abertas em 5 anos a partir dos dados públicos da CVM e preenche a planilha da pesquisa.</p>
+      <p class="foot"><span class="status"><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+</ul>
+</section>
+<p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
 </article>
 </main>
 </body>

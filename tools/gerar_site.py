@@ -4,9 +4,12 @@ Uso, na raiz do repositório:  python tools/gerar_site.py
 Só usa a biblioteca padrão. Para mudar um texto ou incluir um projeto, edite
 tools/conteudo.json e rode de novo; não edite os HTML gerados à mão.
 """
+import hashlib
 import html
 import json
+import re
 import struct
+import unicodedata
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -22,14 +25,34 @@ FONTES = '''<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">'''
 ICONE_EXTERNO = ('<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" '
                  'stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (abre em nova aba)</span>')
-esc = html.escape
+ESTADO = {'producao': 'Em produção', 'demo': 'Demonstração disponível', 'mvp': 'MVP', 'pesquisa': 'Pesquisa',
+          'andamento': 'Em desenvolvimento', 'semdemo': 'Sem demonstração pública'}
+ATUAL, PALAVRA = ' aria-current="true"', ' class="word"'
+
+
+def esc(t):
+    """Escapa o texto e mantém número e unidade na mesma linha."""
+    return re.sub(r'(\d) (?=(?:s|ms|h|min|mil|MB|KB|px)\b)', '\\1\u00a0', html.escape(t))
 
 
 # ---------- componentes ----------
+def slug(t):
+    """Nome de tecnologia em forma de endereço: 'Unity (C#)' vira 'unity-csharp'."""
+    t = t.lower().replace('c++', 'cpp').replace('c#', 'csharp')
+    t = unicodedata.normalize('NFD', t).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+
+
 def gravar(caminho, texto):
     destino = RAIZ / caminho
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(texto, encoding='utf-8', newline='\n')
+
+
+def versao(arquivo):
+    """Muda com o conteúdo: evita HTML novo com CSS ou script antigo do cache."""
+    b = (RAIZ / arquivo).read_bytes().replace(b'\r\n', b'\n')
+    return f'{arquivo}?v={hashlib.sha256(b).hexdigest()[:8]}'
 
 
 def lista(itens, tag='ul'):
@@ -64,12 +87,12 @@ def tamanho(arquivo):
     raise ValueError(arquivo)
 
 
-def imagem(raiz, arquivo, alt, sufixo=''):
+def imagem(raiz, arquivo, alt, sufixo='', preguicosa=True):
     """Usa a versão leve (nome + sufixo .jpg), se houver, e declara as dimensões."""
     leve = TELAS / f'{Path(arquivo).stem}{sufixo}.jpg'
     leve = leve if leve.exists() else TELAS / arquivo
     l, a = tamanho(leve)
-    return f'<img src="{raiz}assets/projetos/{leve.name}" alt="{esc(alt)}" width="{l}" height="{a}" loading="lazy">'
+    return f'<img src="{raiz}assets/projetos/{leve.name}" alt="{esc(alt)}" width="{l}" height="{a}"{" loading=" + chr(34) + "lazy" + chr(34) if preguicosa else ""}>'
 
 
 def cabeca(titulo, descricao, raiz, url, extra=''):
@@ -87,17 +110,16 @@ def cabeca(titulo, descricao, raiz, url, extra=''):
 <meta property="og:url" content="{url}">
 <link rel="icon" href="{raiz}favicon.svg" type="image/svg+xml">
 {FONTES}
-<link rel="stylesheet" href="{raiz}styles.css">
+<link rel="stylesheet" href="{raiz}{versao('styles.css')}">
 {extra}</head>
 '''
 
 
 def barra(raiz, atual=None):
-    """A mesma barra na página inicial (com painel aberto) e nas páginas de projeto."""
+    """A mesma barra na página inicial e nas páginas de projeto."""
     base = f'{raiz}index.html' if raiz else ''
     itens = ''.join(
-        f'<a href="{base}#{i}"{" aria-current=" + chr(34) + "true" + chr(34) if i == atual else ""}>{n}</a>'
-        for i, n in SECOES)
+        f'<a href="{base}#{i}"{ATUAL if i == atual else ""}>{n}</a>' for i, n in SECOES)
     return f'''<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="bar">
   <div class="bar-inner">
@@ -122,68 +144,150 @@ def painel(id_, titulo, corpo, classe=''):
 '''
 
 
+def indicadores(itens, classe='stats'):
+    """Números e reconhecimentos; valores em palavras ganham um tamanho menor."""
+    if not itens:
+        return ''
+    return f'<dl class="{classe}">' + ''.join(
+        f'<div><dt>{esc(x["rotulo"])}</dt><dd{"" if x["valor"][0].isdigit() else PALAVRA}>{esc(x["valor"])}</dd></div>'
+        for x in itens) + '</dl>\n'
+
+
+def estados(p):
+    return '<span class="status">' + ''.join(
+        f'<span class="st st-{e}">{ESTADO[e]}</span>' for e in p['estado']) + '</span>'
+
+
 def cargos(itens):
-    return ''.join(f'''<section class="job">
+    return '<ol class="timeline">\n' + ''.join(f'''<li class="job{' recent' if j.get('recente') else ''}">
+<p class="when">{esc(j['periodo'])}</p>
+<div class="what">
 <h4>{esc(j['cargo'])}</h4>
-<p class="where">{esc(j['onde'])}, {esc(j['periodo'])}</p>
-{lista(j['itens'])}</section>
-''' for j in itens)
+<p class="where">{esc(j['onde'])}</p>
+{indicadores(j.get('destaques'), 'facts')}{lista(j['itens'])}{etiquetas(j['tecnologias'])}
+</div>
+</li>
+''' for j in itens) + '</ol>\n'
 
 
-def cartao(p):
-    destaque = p['slug'] in ('gabinete-digital', 'cadastro-de-pessoas')
-    foto = f'<span class="thumb">{imagem("", p["telas"][0]["arquivo"], "", "-mini")}</span>\n      '
-    resultado = f'<p class="result">{esc(p["resultado"])}</p>\n      ' if p.get('resultado') else ''
-    tem_demo = p['demo'] and p['demo_rotulo'] == 'Demo gratuita'
-    demo = '<span>Com demo</span>' if tem_demo else ''
-    dados = f'data-cat="{" ".join(p["categorias"])}" data-nome="{esc(p["nome"])}" data-curto="{esc(p["curto"])}" data-tech="{esc(",".join(p["tecnologias"]))}"'
+def miniatura(p, raiz):
+    return f'<span class="thumb">{imagem(raiz, p["telas"][0]["arquivo"], "", "-mini")}</span>'
+
+
+def dados_do_mapa(p):
+    """O que o grafo e os filtros leem de cada cartão."""
+    d = (f'data-slug="{p["slug"]}" data-cat="{" ".join(p["categorias"])}" data-nome="{esc(p["nome"])}" data-curto="{esc(p["curto"])}" '
+         f'data-tech="{esc(",".join(p["tecnologias"]))}" data-tec="{" ".join(slug(t) for t in p["tecnologias"])}"')
     if p['demo']:
-        dados += f' data-demo="{esc(p["demo"])}" data-demo-rotulo="{esc(p["demo_rotulo"])}"'
-    return f'''  <li{' class="feature"' if destaque else ''} {dados}>
-    <a class="card" href="projetos/{p['slug']}.html">
-      {foto}<p class="cat">{esc(categorias(p))}</p>
-      <h3>{esc(p['nome'])}</h3>
+        d += f' data-demo="{esc(p["demo"])}" data-demo-rotulo="{esc(p["demo_rotulo"])}"'
+    return d
+
+
+def cartao_principal(p, primeiro):
+    return f'''<li class="main{' first' if primeiro else ''}" {dados_do_mapa(p)}>
+  <a class="card" href="projetos/{p['slug']}.html">
+    {miniatura(p, '')}
+    <div class="card-body">
+      <p class="cat">{esc(categorias(p))}</p>
+      <h4>{esc(p['nome'])}</h4>
       <p class="desc">{esc(p['cartao'])}</p>
-      {resultado}{etiquetas(p['tecnologias'][:4])}
-      <p class="foot"><span class="go">Ver projeto</span>{demo}</p>
-    </a>
-  </li>
+      <p class="result">{esc(p['resultado'])}</p>
+      {etiquetas(p['tecnologias'][:5])}
+      <p class="foot">{estados(p)}<span class="go">Ver projeto</span></p>
+    </div>
+  </a>
+</li>
+'''
+
+
+def cartao_compacto(p, raiz='', pasta='projetos/', nivel='h4'):
+    """Projetos complementares e, nas páginas, projetos relacionados."""
+    return f'''<li class="more" {dados_do_mapa(p) if not raiz else ''}>
+  <a class="card compact" href="{pasta}{p['slug']}.html">
+    {miniatura(p, raiz)}
+    <div class="card-body">
+      <p class="cat">{esc(categorias(p))}</p>
+      <{nivel}>{esc(p['nome'])}</{nivel}>
+      <p class="desc">{esc(p['cartao'])}</p>
+      <p class="foot">{estados(p)}</p>
+    </div>
+  </a>
+</li>
 '''
 
 
 # ---------- página inicial ----------
+def mapa_em_lista():
+    """A alternativa ao canvas: as mesmas relações, em texto e links."""
+    def links(ps):
+        return ', '.join(f'<a href="projetos/{p["slug"]}.html">{esc(p["curto"])}</a>' for p in ps)
+    por_tec = {}
+    for p in D['projetos']:
+        for t in p['tecnologias']:
+            por_tec.setdefault(t, []).append(p)
+    cats = ''.join(
+        f'<div><dt><a href="#projetos/{c["id"]}">{esc(c["nome"])}</a></dt>'
+        f'<dd>{links([p for p in D["projetos"] if c["id"] in p["categorias"]])}</dd></div>\n' for c in D['categorias'])
+    tecs = ''.join(
+        f'<div><dt><a href="#projetos/tec-{slug(t)}">{esc(t)}</a></dt><dd>{links(ps)}</dd></div>\n'
+        for t, ps in sorted(por_tec.items(), key=lambda x: (-len(x[1]), x[0].lower())))
+    return f'''<p>As mesmas relações do mapa interativo, em texto: cada categoria e cada tecnologia, com os projetos em que aparecem.</p>
+<h3>Categorias</h3>
+<dl class="index">
+{cats}</dl>
+<h3>Tecnologias</h3>
+<dl class="index">
+{tecs}</dl>
+'''
+
+
 def pagina_inicial():
-    f = D['formacao']
-    competencias = ''.join(f'<dt>{esc(c["grupo"])}</dt><dd>{esc(c["itens"])}</dd>\n' for c in D['competencias'])
-    sobre = f'''<p>{esc(D['resumo'])}</p>
-<div class="actions"><a class="btn primary" href="{PDF}" download>Baixar currículo em PDF</a><a class="btn" href="#projetos">Ver projetos</a></div>
-<h3>Competências</h3>
+    f, a = D['formacao'], D['abertura']
+    resumo = f'<p class="lead">{esc(D["apresentacao"][0])}</p>\n' + ''.join(f'<p>{esc(t)}</p>\n' for t in D['apresentacao'][1:])
+    areas = ''.join(
+        f'<li><a href="#projetos/{x["id"]}"><b>{esc(CATEGORIA[x["id"]])}</b><span>{esc(x["texto"])}</span></a></li>\n' for x in D['areas'])
+    competencias = ''.join(f'<div><dt>{esc(c["grupo"])}</dt><dd>{etiquetas(c["etiquetas"])}</dd></div>\n' for c in D['competencias'])
+    sobre = f'''{resumo}<div class="actions"><a class="btn primary" href="{PDF}" download>Baixar currículo em PDF</a><a class="btn" href="#experiencia">Ver experiência</a></div>
+<h3>Áreas de atuação</h3>
+<ul class="areas">
+{areas}</ul>
+<h3>Competências técnicas</h3>
 <dl class="skills">
 {competencias}</dl>
-<h3>Formação</h3>
-<p>{esc(f['curso'])}<br><span class="muted">{esc(f['onde'])}, {esc(f['periodo'])}</span></p>
-<h3>Idioma</h3>
-<p>{esc(D['idioma'])}</p>
+<div class="pair">
+<section><h3>Formação</h3>
+<p><b>{esc(f['curso'])}</b><br>{esc(f['onde'])}<br><span class="muted">{esc(f['periodo'])}</span></p></section>
+<section><h3>Idiomas</h3>
+<p>{esc(D['idioma'])}</p></section>
+</div>
 '''
     experiencia = (f'<h3>Experiência profissional</h3>\n{cargos(D["experiencia"])}'
                    f'<h3>Pesquisa e desenvolvimento</h3>\n{cargos(D["pesquisa"])}')
     filtros = '<button type="button" data-filter="todos" aria-pressed="true">Todos</button>' + ''.join(
         f'<button type="button" data-filter="{c["id"]}" aria-pressed="false">{esc(c["nome"])}</button>'
         for c in D['categorias'])
-    n = len(D['projetos'])
+    principais = [p for p in D['projetos'] if p.get('principal')]
+    outros = [p for p in D['projetos'] if not p.get('principal')]
     projetos = f'''<div class="filters" role="group" aria-label="Filtrar por categoria">{filtros}</div>
-<p class="count" role="status">{n} projetos</p>
+<p class="count"><span role="status">{len(D['projetos'])} projetos</span> <button type="button" class="clear" hidden>Limpar filtro</button></p>
+<section class="group">
+<h3>Principais</h3>
 <ul class="cards">
-{''.join(cartao(p) for p in D['projetos'])}</ul>
+{''.join(cartao_principal(p, i == 0) for i, p in enumerate(principais))}</ul>
+</section>
+<section class="group">
+<h3>Outros projetos</h3>
+<ul class="cards">
+{''.join(cartao_compacto(p) for p in outros)}</ul>
+</section>
 '''
-    contato = f'''<p>Procuro oportunidades em engenharia de dados, analytics e BI. Estou em Serra, ES.</p>
+    contato = f'''<p class="lead">Procuro oportunidades em engenharia de dados, analytics e BI. Estou em Serra, ES.</p>
 <dl class="contacts">
   <div><dt>E-mail</dt><dd><a href="mailto:{D['email']}">{D['email']}</a></dd></div>
   <div><dt>LinkedIn</dt><dd>{externo(D['linkedin'], 'linkedin.com/in/israel-magalhaes')}</dd></div>
   <div><dt>GitHub</dt><dd>{externo(D['github'], 'github.com/IsraelMdc')}</dd></div>
 </dl>
 '''
-    menu = ''.join(f'<a href="#{i}">{nome}</a>' for i, nome in SECOES)
     js = "<script>document.documentElement.className='js'</script>\n"
     gravar('index.html', cabeca('Israel Magalhães do Carmo, Analytics Engineer', DESCRICAO, '', D['site'], js) + f'''<body>
 {barra('')}<canvas id="grafo" aria-hidden="true"></canvas>
@@ -191,11 +295,12 @@ def pagina_inicial():
 <section class="hero" aria-label="Apresentação">
   <div class="hero-inner">
     <h1>Israel Magalhães do Carmo</h1>
-    <ul class="role"><li>Analytics Engineer</li><li>Engenharia de Dados</li><li>Business Intelligence</li></ul>
-    <p class="lead">Levo o dado da origem ao painel: pipelines em Python e PostgreSQL, modelagem e Power BI.</p>
-    <nav class="menu" aria-label="Seções">{menu}</nav>
-    <p class="hero-cv"><a class="btn primary" href="{PDF}" download>Baixar currículo</a></p>
-    <p class="hint">Cada ponto do fundo é um projeto, uma categoria ou uma tecnologia. Selecione um para explorar.</p>
+    <p class="role">{esc(a['cargo'])}</p>
+    <p class="focus">{esc(a['especialidades'])}</p>
+    <p class="lead">{esc(a['proposta'])}</p>
+    <div class="actions"><a class="btn primary" href="#projetos">Explorar projetos</a><a class="btn" href="{PDF}" download>Baixar currículo</a></div>
+    {indicadores(a['indicadores'], 'facts')}
+    <p class="legend"><span>Mapa dos projetos:</span> <span class="k k-cat">categoria</span> <span class="k k-proj">projeto</span> <span class="k k-tech">tecnologia</span> <a href="#mapa">Ver como lista</a></p>
   </div>
 </section>
 
@@ -203,47 +308,77 @@ def pagina_inicial():
 
 <main class="panels" id="conteudo">
 
-{painel('sobre', 'Sobre', sobre)}{painel('experiencia', 'Experiência', experiencia)}{painel('projetos', 'Projetos', projetos, ' wide')}{painel('contato', 'Contato', contato)}</main>
+{painel('sobre', 'Sobre', sobre, ' wide')}{painel('experiencia', 'Experiência', experiencia, ' wide')}{painel('projetos', 'Projetos', projetos, ' wide')}{painel('contato', 'Contato', contato)}{painel('mapa', 'Mapa em lista', mapa_em_lista(), ' wide')}</main>
 
-<script src="script.js"></script>
+<script src="{versao('script.js')}"></script>
 </body>
 </html>
 ''')
 
 
 # ---------- páginas de projeto ----------
+def secao(titulo, corpo, classe=''):
+    return f'<section{classe}>\n<h2>{esc(titulo)}</h2>\n{corpo}</section>\n' if corpo else ''
+
+
+def relacionados(p):
+    """Os três projetos com mais tecnologias e categorias em comum."""
+    def pontos(q):
+        return len(set(p['tecnologias']) & set(q['tecnologias'])) + 3 * len(set(p['categorias']) & set(q['categorias']))
+    outros = sorted((q for q in D['projetos'] if q is not p), key=lambda q: -pontos(q))
+    return [q for q in outros if pontos(q)][:3]
+
+
 def pagina_projeto(p):
-    acoes = externo(p['demo'], p['demo_rotulo'], 'btn primary') if p['demo'] else ''
-    acoes += ''.join(externo(l['url'], l['rotulo'], 'btn') for l in p['links'])
+    demo = externo(p['demo'], p['demo_rotulo'], 'btn primary') if p['demo'] else ''
+    acoes = demo + ''.join(externo(l['url'], l['rotulo'], 'btn') for l in p['links'])
     acoes = f'<div class="actions">{acoes}</div>\n' if acoes else ''
-    numeros = ''
-    if p['numeros']:
-        numeros = '<dl class="stats">\n' + ''.join(
-            f'<div><dt>{esc(x["rotulo"])}</dt><dd{"" if x["valor"][0].isdigit() else " class=" + chr(34) + "word" + chr(34)}>{esc(x["valor"])}</dd></div>\n'
-            for x in p['numeros']) + '</dl>\n'
+    capa, *resto = p['telas']
+
+    def figura(t, preguica=True):
+        return (f'<figure><a href="../assets/projetos/{t["arquivo"]}">{imagem("../", t["arquivo"], t["legenda"], preguicosa=preguica)}'
+                f'<span class="sr"> (abrir imagem ampliada)</span></a><figcaption>{esc(t["legenda"])}</figcaption></figure>\n')
+
     secoes = ''
     for s in p['secoes']:
         corpo = ''.join(f'<p>{esc(i)}</p>\n' for i in s['itens']) if s['tipo'] == 'p' else lista(s['itens'], s['tipo'])
-        secoes += f'<section>\n<h2>{esc(s["titulo"])}</h2>\n{corpo}</section>\n'
-    telas = ''
-    if p['telas']:
-        telas = '<section>\n<h2>Imagens</h2>\n<div class="shots">\n' + ''.join(
-            f'<figure><a href="../assets/projetos/{t["arquivo"]}">{imagem("../", t["arquivo"], t["legenda"])}</a>'
-            f'<figcaption>{esc(t["legenda"])}</figcaption></figure>\n' for t in p['telas']) + '</div>\n</section>\n'
+        secoes += secao(s['titulo'], corpo)
+    arquitetura = ''.join(f'<li><b>{esc(x["nome"])}</b><span>{esc(x["detalhe"])}</span></li>\n' for x in p.get('arquitetura', []))
+    arquitetura = f'<ol class="flow">\n{arquitetura}</ol>\n' if arquitetura else ''
+    decisoes = ''.join(
+        f'<div><dt>{esc(x["escolha"])}</dt><dd>{esc(x["motivo"])}</dd>'
+        + (f'<dd class="cost"><b>Custo:</b> {esc(x["custo"])}</dd>' if x.get('custo') else '') + '</div>\n'
+        for x in p.get('decisoes', []))
+    decisoes = f'<dl class="decisions">\n{decisoes}</dl>\n' if decisoes else ''
+    tecs = '<ul class="tags">' + ''.join(
+        f'<li><a href="../index.html#projetos/tec-{slug(t)}">{esc(t)}</a></li>' for t in p['tecnologias']) + '</ul>'
+    cats = ', '.join(f'<a href="../index.html#projetos/{c}">{esc(CATEGORIA[c])}</a>' for c in p['categorias'])
+    perto = ''.join(cartao_compacto(q, '../', '', 'h3') for q in relacionados(p))
     gravar(f'projetos/{p["slug"]}.html',
            cabeca(f'{p["nome"]} | Israel Magalhães', p['cartao'], '../', f'{D["site"]}projetos/{p["slug"]}.html') + f'''<body class="page">
 {barra('../', 'projetos')}<main class="panels" id="conteudo" tabindex="-1">
 <article class="panel wide project">
-  <p class="cat">{esc(categorias(p))}</p>
+<header class="intro">
+  <p class="cat">{estados(p)}</p>
   <h1>{esc(p['nome'])}</h1>
-  <p class="meta">{esc(p['subtitulo'])}. {esc(p['papel'])}</p>
+  <p class="sub">{esc(p['subtitulo'])}</p>
   <p class="lead">{esc(p['resumo'])}</p>
-  {acoes}<p class="note">{esc(p['nota'])}</p>
-  {numeros}{secoes}<section>
-<h2>Tecnologias</h2>
-{etiquetas(p['tecnologias'])}
-</section>
-{telas}  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+  {acoes}</header>
+<div class="cover">{figura(capa, False)}</div>
+<div class="columns">
+<div class="main-col">
+{secoes}</div>
+<aside class="sheet" aria-label="Ficha do projeto">
+<dl>
+<div><dt>Participação</dt><dd>{esc(p['papel'])}</dd></div>
+<div><dt>Categoria</dt><dd>{cats}</dd></div>
+<div><dt>Tecnologias</dt><dd>{tecs}</dd></div>
+<div><dt>Demonstração</dt><dd>{esc(p['nota'])}</dd></div>
+</dl>
+<p><a href="../index.html#no/{p['slug']}">Ver no mapa de projetos</a></p>
+</aside>
+</div>
+{secao('Arquitetura', arquitetura)}{secao('Decisões técnicas', decisoes)}{secao(p.get('numeros_titulo', 'Resultados'), indicadores(p['numeros']))}{secao('Mais imagens', '<div class="shots">' + ''.join(figura(t) for t in resto) + '</div>' if resto else '')}{secao('Projetos relacionados', f'<ul class="cards">{chr(10)}{perto}</ul>{chr(10)}')}<p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
 </article>
 </main>
 </body>

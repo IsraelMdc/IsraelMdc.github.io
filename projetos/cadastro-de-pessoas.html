@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=3596d33e">
 </head>
 <body class="page">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -27,19 +27,18 @@
 </header>
 <main class="panels" id="conteudo" tabindex="-1">
 <article class="panel wide project">
-  <p class="cat">Sistemas web</p>
+<header class="intro">
+  <p class="cat"><span class="status"><span class="st st-producao">Em produção</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
   <h1>Cadastro de Pessoas</h1>
-  <p class="meta">CRM de um gabinete parlamentar. Desenvolvedor único, mar. a out. 2026</p>
+  <p class="sub">CRM de um gabinete parlamentar</p>
   <p class="lead">Sistema web para um gabinete cadastrar contatos e acompanhar as demandas que recebe, com controle de acesso por papel, trilha de auditoria e mapa por bairro. Projetei e construí sozinho, do banco ao deploy, e ele entrou em produção.</p>
-  <p class="note">Sem demo pública: o sistema guarda dados pessoais protegidos pela LGPD e o código é privado. As telas abaixo usam dados de teste.</p>
-  <dl class="stats">
-<div><dt>testes automatizados</dt><dd class="word">cerca de 460</dd></div>
-<div><dt>versões com changelog</dt><dd>29</dd></div>
-<div><dt>endpoints</dt><dd>55</dd></div>
-<div><dt>permissões em 3 papéis</dt><dd>21</dd></div>
-</dl>
+  </header>
+<div class="cover"><figure><a href="../assets/projetos/cadastro-triagem-kanban.png"><img src="../assets/projetos/cadastro-triagem-kanban.png" alt="Triagem de demandas em kanban." width="1800" height="900"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Triagem de demandas em kanban.</figcaption></figure>
+</div>
+<div class="columns">
+<div class="main-col">
 <section>
-<h2>O problema</h2>
+<h2>Problema</h2>
 <ul>
   <li>Quem vê o quê importa: cada papel enxerga só o que pode, e isso precisa ser garantido pelo sistema.</li>
   <li>Dado pessoal é sensível: toda ação precisa ser rastreável e uma exportação não pode vazar campos internos.</li>
@@ -47,7 +46,7 @@
 </ul>
 </section>
 <section>
-<h2>O que fiz</h2>
+<h2>Solução</h2>
 <ul>
   <li>Cadastro com vários telefones por pessoa, endereço pelo CEP e autocomplete de 5.571 cidades e 10.751 bairros do IBGE.</li>
   <li>Busca no servidor com 6 filtros combináveis e paginação, executada em funções SQL.</li>
@@ -59,20 +58,86 @@
   <li>Imagem Docker multi-stage, deploy no Fly.io e migrações de produção com rollback.</li>
 </ul>
 </section>
-<section>
-<h2>Tecnologias</h2>
-<ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>JavaScript</li><li>Docker</li><li>Fly.io</li><li>pytest</li></ul>
-</section>
-<section>
-<h2>Imagens</h2>
-<div class="shots">
-<figure><a href="../assets/projetos/cadastro-triagem-kanban.png"><img src="../assets/projetos/cadastro-triagem-kanban.png" alt="Triagem de demandas em kanban." width="1800" height="900" loading="lazy"></a><figcaption>Triagem de demandas em kanban.</figcaption></figure>
-<figure><a href="../assets/projetos/cadastro-mapa-choropleth.png"><img src="../assets/projetos/cadastro-mapa-choropleth.jpg" alt="Mapa por bairro." width="1440" height="900" loading="lazy"></a><figcaption>Mapa por bairro.</figcaption></figure>
-<figure><a href="../assets/projetos/cadastro-admin-auditoria.png"><img src="../assets/projetos/cadastro-admin-auditoria.png" alt="Trilha de auditoria com filtros." width="1440" height="900" loading="lazy"></a><figcaption>Trilha de auditoria com filtros.</figcaption></figure>
-<figure><a href="../assets/projetos/cadastro-admin-permissoes.png"><img src="../assets/projetos/cadastro-admin-permissoes.png" alt="Permissões por papel." width="1440" height="900" loading="lazy"></a><figcaption>Permissões por papel.</figcaption></figure>
 </div>
+<aside class="sheet" aria-label="Ficha do projeto">
+<dl>
+<div><dt>Participação</dt><dd>Desenvolvedor único, mar. a out. 2026</dd></div>
+<div><dt>Categoria</dt><dd><a href="../index.html#projetos/web">Sistemas web</a></dd></div>
+<div><dt>Tecnologias</dt><dd><ul class="tags"><li><a href="../index.html#projetos/tec-python">Python</a></li><li><a href="../index.html#projetos/tec-fastapi">FastAPI</a></li><li><a href="../index.html#projetos/tec-postgresql">PostgreSQL</a></li><li><a href="../index.html#projetos/tec-javascript">JavaScript</a></li><li><a href="../index.html#projetos/tec-docker">Docker</a></li><li><a href="../index.html#projetos/tec-fly-io">Fly.io</a></li><li><a href="../index.html#projetos/tec-pytest">pytest</a></li></ul></dd></div>
+<div><dt>Demonstração</dt><dd>Sem demo pública: o sistema guarda dados pessoais protegidos pela LGPD e o código é privado. As telas abaixo usam dados de teste.</dd></div>
+</dl>
+<p><a href="../index.html#no/cadastro-de-pessoas">Ver no mapa de projetos</a></p>
+</aside>
+</div>
+<section>
+<h2>Arquitetura</h2>
+<ol class="flow">
+<li><b>Navegador</b><span>JavaScript puro, com token JWT</span></li>
+<li><b>Routers</b><span>HTTP e autenticação</span></li>
+<li><b>Services</b><span>regras, permissões e auditoria</span></li>
+<li><b>Repositories</b><span>acesso via PostgREST</span></li>
+<li><b>PostgreSQL</b><span>16 tabelas, funções SQL e Row-Level Security</span></li>
+</ol>
 </section>
-  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+<section>
+<h2>Decisões técnicas</h2>
+<dl class="decisions">
+<div><dt>PostgREST e funções SQL em vez de ORM</dt><dd>Busca sem acentos, paginação e contagem rodam no banco; o Python só passa parâmetros.</dd><dd class="cost"><b>Custo:</b> Consultas montadas por parâmetro, sem encadear chamadas de ORM.</dd></div>
+<div><dt>JWT em vez de sessão</dt><dd>Backend de processo único e frontend estático; sessão exigiria guardar estado.</dd><dd class="cost"><b>Custo:</b> Revogar um acesso na hora é mais difícil.</dd></div>
+<div><dt>JavaScript puro em vez de React</dt><dd>Sem etapa de build: o deploy é copiar arquivos.</dd><dd class="cost"><b>Custo:</b> Mais código manual nas telas complexas.</dd></div>
+<div><dt>Monólito em vez de microsserviços</dt><dd>Uma pessoa e um banco; dividir traria orquestração sem ganho de escala.</dd><dd class="cost"><b>Custo:</b> Tudo sobe junto, num único deploy.</dd></div>
+<div><dt>RBAC na aplicação e RLS no banco</dt><dd>Duas barreiras: um erro na API não expõe dados.</dd><dd class="cost"><b>Custo:</b> Regras mantidas em dois lugares, cobertas por testes.</dd></div>
+</dl>
+</section>
+<section>
+<h2>Resultados</h2>
+<dl class="stats"><div><dt>testes automatizados</dt><dd class="word">cerca de 460</dd></div><div><dt>versões com changelog</dt><dd>29</dd></div><div><dt>endpoints</dt><dd>55</dd></div><div><dt>permissões em 3 papéis</dt><dd>21</dd></div></dl>
+</section>
+<section>
+<h2>Mais imagens</h2>
+<div class="shots"><figure><a href="../assets/projetos/cadastro-mapa-choropleth.png"><img src="../assets/projetos/cadastro-mapa-choropleth.jpg" alt="Mapa por bairro." width="1440" height="900" loading="lazy"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Mapa por bairro.</figcaption></figure>
+<figure><a href="../assets/projetos/cadastro-admin-auditoria.png"><img src="../assets/projetos/cadastro-admin-auditoria.png" alt="Trilha de auditoria com filtros." width="1440" height="900" loading="lazy"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Trilha de auditoria com filtros.</figcaption></figure>
+<figure><a href="../assets/projetos/cadastro-admin-permissoes.png"><img src="../assets/projetos/cadastro-admin-permissoes.png" alt="Permissões por papel." width="1440" height="900" loading="lazy"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Permissões por papel.</figcaption></figure>
+</div></section>
+<section>
+<h2>Projetos relacionados</h2>
+<ul class="cards">
+<li class="more" >
+  <a class="card compact" href="gabinete-digital.html">
+    <span class="thumb"><img src="../assets/projetos/gabinete-painel-mini.jpg" alt="" width="880" height="550" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Engenharia de dados, Sistemas web</p>
+      <h3>Gabinete Digital</h3>
+      <p class="desc">Pipeline diário que coleta, guarda e torna consultáveis 28 mil processos legislativos e 179 mil PDFs.</p>
+      <p class="foot"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="recuperadora-3d.html">
+    <span class="thumb"><img src="../assets/projetos/recuperadora-3d-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">BI e Analytics, Sistemas web</p>
+      <h3>Recuperadora U00-09RC em 3D</h3>
+      <p class="desc">Modelo 3D interativo de uma máquina recuperadora, com as ordens de manutenção de cada peça e mapa de criticidade.</p>
+      <p class="foot"><span class="status"><span class="st st-mvp">MVP</span><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="homologacao-ramal.html">
+    <span class="thumb"><img src="../assets/projetos/homologacao-ramal-mini.jpg" alt="" width="640" height="336" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Sistemas web</p>
+      <h3>Caderno de testes de homologação de ramal</h3>
+      <p class="desc">Checklist interativo que organiza 38 testes de telefonia em um fluxo guiado, com progresso e exportação em CSV.</p>
+      <p class="foot"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+</ul>
+</section>
+<p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
 </article>
 </main>
 </body>

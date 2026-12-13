@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=3596d33e">
 </head>
 <body class="page">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -27,13 +27,18 @@
 </header>
 <main class="panels" id="conteudo" tabindex="-1">
 <article class="panel wide project">
-  <p class="cat">IA aplicada</p>
+<header class="intro">
+  <p class="cat"><span class="status"><span class="st st-semdemo">Sem demonstração pública</span></span></p>
   <h1>Assistente RAG e automações com IA</h1>
-  <p class="meta">Consulta a documentos legislativos com IA local. Desenvolvedor, set. 2026</p>
+  <p class="sub">Consulta a documentos legislativos com IA local</p>
   <p class="lead">Assistente que responde perguntas sobre os documentos legislativos, evoluído em quatro versões até rodar inteiro em máquina local, e uma automação que transcreve e resume vídeos.</p>
-  <p class="note">Sem demo pública: os fluxos rodavam em ambiente interno.</p>
-  <section>
-<h2>A evolução do assistente</h2>
+  </header>
+<div class="cover"><figure><a href="../assets/projetos/assistente-rag.jpg"><img src="../assets/projetos/assistente-rag.jpg" alt="Diagrama da quarta versão, toda em máquina local." width="1440" height="806"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Diagrama da quarta versão, toda em máquina local.</figcaption></figure>
+</div>
+<div class="columns">
+<div class="main-col">
+<section>
+<h2>Evolução em quatro versões</h2>
 <ol>
   <li>Pinecone com embeddings e chat do Gemini, alimentado por gatilhos do Google Drive, um para cada tipo de proposição.</li>
   <li>Varredura em lote, deduplicação e pausas para respeitar o limite da API.</li>
@@ -49,17 +54,56 @@
   <li>Registro numa planilha de controle, que evita processar o mesmo vídeo duas vezes.</li>
 </ul>
 </section>
-<section>
-<h2>Tecnologias</h2>
-<ul class="tags"><li>n8n</li><li>Qdrant</li><li>Pinecone</li><li>LM Studio</li><li>Gemini</li><li>Whisper</li></ul>
-</section>
-<section>
-<h2>Imagens</h2>
-<div class="shots">
-<figure><a href="../assets/projetos/assistente-rag.jpg"><img src="../assets/projetos/assistente-rag.jpg" alt="Diagrama da quarta versão, toda em máquina local." width="1440" height="806" loading="lazy"></a><figcaption>Diagrama da quarta versão, toda em máquina local.</figcaption></figure>
 </div>
+<aside class="sheet" aria-label="Ficha do projeto">
+<dl>
+<div><dt>Participação</dt><dd>Desenvolvedor, set. 2026</dd></div>
+<div><dt>Categoria</dt><dd><a href="../index.html#projetos/ia">IA aplicada</a></dd></div>
+<div><dt>Tecnologias</dt><dd><ul class="tags"><li><a href="../index.html#projetos/tec-n8n">n8n</a></li><li><a href="../index.html#projetos/tec-qdrant">Qdrant</a></li><li><a href="../index.html#projetos/tec-pinecone">Pinecone</a></li><li><a href="../index.html#projetos/tec-lm-studio">LM Studio</a></li><li><a href="../index.html#projetos/tec-gemini">Gemini</a></li><li><a href="../index.html#projetos/tec-whisper">Whisper</a></li></ul></dd></div>
+<div><dt>Demonstração</dt><dd>Sem demo pública: os fluxos rodavam em ambiente interno.</dd></div>
+</dl>
+<p><a href="../index.html#no/rag-automacoes-ia">Ver no mapa de projetos</a></p>
+</aside>
+</div>
+<section>
+<h2>Projetos relacionados</h2>
+<ul class="cards">
+<li class="more" >
+  <a class="card compact" href="secretaria-virtual.html">
+    <span class="thumb"><img src="../assets/projetos/secretaria-virtual-mini.jpg" alt="" width="640" height="358" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">IA aplicada</p>
+      <h3>Secretária Virtual</h3>
+      <p class="desc">Bot de WhatsApp que responde &quot;o que temos na sexta?&quot; consultando Google Calendar e Outlook.</p>
+      <p class="foot"><span class="status"><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="dark-channel.html">
+    <span class="thumb"><img src="../assets/projetos/dark-channel-mini.jpg" alt="" width="640" height="359" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">IA aplicada</p>
+      <h3>Dark Channel</h3>
+      <p class="desc">Pipeline local que produz vídeos curtos em 3D: agentes de IA por etapa, voz sintetizada e render na GPU, tudo em Docker.</p>
+      <p class="foot"><span class="status"><span class="st st-andamento">Em desenvolvimento</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="tcc-bot-saude-emocional.html">
+    <span class="thumb"><img src="../assets/projetos/tcc-painel-mini.jpg" alt="" width="640" height="410" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">IA aplicada, Pesquisa</p>
+      <h3>Chatbot de WhatsApp para pesquisa em saúde emocional</h3>
+      <p class="desc">TCC: bot que aplica o questionário PHQ-9 numa conversa de WhatsApp, com consentimento LGPD.</p>
+      <p class="foot"><span class="status"><span class="st st-pesquisa">Pesquisa</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+</ul>
 </section>
-  <p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+<p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
 </article>
 </main>
 </body>

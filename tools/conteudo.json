@@ -38,7 +38,23 @@
       "itens": [
         "Ministrei treinamento corporativo de 40 horas, em cinco dias, para profissionais de manutenção da Samarco; cada participante desenvolveu seu próprio painel de manutenção.",
         "Abordei Power Query, modelagem dimensional (esquema estrela), relacionamentos e DAX, incluindo CALCULATE, contexto de filtro, SUMX, inteligência de tempo e RANKX, aplicados a MTBF, MTTR, backlog e Pareto de falhas."
-      ]
+      ],
+      "destaques": [
+        {
+          "valor": "40 h",
+          "rotulo": "em cinco dias"
+        },
+        {
+          "valor": "1 painel",
+          "rotulo": "construído por participante"
+        }
+      ],
+      "tecnologias": [
+        "Power BI",
+        "DAX",
+        "Power Query"
+      ],
+      "recente": true
     },
     {
       "cargo": "Desenvolvedor de Dados e Sistemas",
@@ -51,7 +67,33 @@
         "Implementei validações de qualidade, upsert idempotente, detecção de alterações e rastreabilidade da origem dos registros; solução validada por 112 testes em CI (GitHub Actions).",
         "Implementei controles de acesso por papel (RBAC), Row-Level Security no cadastro, restrição de exportações e trilha de auditoria, considerando requisitos de proteção de dados.",
         "Integrei automações com n8n para indexação documental e consulta com IA local (RAG, embeddings e banco vetorial), além de transcrição e resumo de vídeos com LLM."
-      ]
+      ],
+      "destaques": [
+        {
+          "valor": "28.436",
+          "rotulo": "processos na base"
+        },
+        {
+          "valor": "179.117",
+          "rotulo": "documentos PDF"
+        },
+        {
+          "valor": "140 ms",
+          "rotulo": "para abrir o painel (antes, 3,5 s)"
+        },
+        {
+          "valor": "112",
+          "rotulo": "testes em CI"
+        }
+      ],
+      "tecnologias": [
+        "Python",
+        "PostgreSQL",
+        "Redis",
+        "GitHub Actions",
+        "n8n"
+      ],
+      "recente": true
     },
     {
       "cargo": "Instrutor de Informática",
@@ -59,6 +101,10 @@
       "periodo": "fev. 2022 a ago. 2022",
       "itens": [
         "Ministrei aulas de informática, pacote Office e Excel básico e avançado para alunos de diferentes faixas etárias."
+      ],
+      "tecnologias": [
+        "Excel",
+        "Pacote Office"
       ]
     }
   ],
@@ -70,6 +116,11 @@
       "itens": [
         "Projeto BPM Pós-Gestão, de automação inteligente para programas de pós-graduação; atuei na arquitetura computacional para automação inteligente de processos de negócio.",
         "Trabalhei com infraestrutura Linux (RHEL), plataforma Camunda BPM e PostgreSQL, incluindo implantação de banco de dados e estrutura para acompanhamento de processos."
+      ],
+      "tecnologias": [
+        "Linux (RHEL)",
+        "Camunda BPM",
+        "PostgreSQL"
       ]
     },
     {
@@ -79,6 +130,21 @@
       "itens": [
         "Projeto AW-Board: desenvolvimento de solução de Air Writing baseada em visão computacional, utilizando Python, OpenCV e MediaPipe.",
         "Pesquisa com datasets de 18 participantes; o trabalho recebeu Menção Honrosa na FECINC 2024 e teve artigo aceito no ERI-ES 2024 (coautor)."
+      ],
+      "destaques": [
+        {
+          "valor": "Menção Honrosa",
+          "rotulo": "FECINC 2024"
+        },
+        {
+          "valor": "Artigo aceito",
+          "rotulo": "ERI-ES 2024, como coautor"
+        }
+      ],
+      "tecnologias": [
+        "Python",
+        "OpenCV",
+        "MediaPipe"
       ]
     },
     {
@@ -87,29 +153,80 @@
       "periodo": "set. 2022 a set. 2023",
       "itens": [
         "Coleta de dados e desenvolvimento de algoritmo de inteligência artificial para reconhecimento de gestos em tempo real, utilizando Python e OpenCV."
+      ],
+      "tecnologias": [
+        "Python",
+        "OpenCV"
       ]
     }
   ],
   "competencias": [
     {
       "grupo": "Engenharia de dados",
-      "itens": "SQL (PostgreSQL), ETL/ELT, modelagem relacional e dimensional, cargas incrementais, otimização de consultas, Data Quality e Data Lineage."
+      "itens": "SQL (PostgreSQL), ETL/ELT, modelagem relacional e dimensional, cargas incrementais, otimização de consultas, Data Quality e Data Lineage.",
+      "etiquetas": [
+        "SQL (PostgreSQL)",
+        "ETL/ELT",
+        "Modelagem relacional",
+        "Modelagem dimensional",
+        "Cargas incrementais",
+        "Otimização de consultas",
+        "Data Quality",
+        "Data Lineage"
+      ]
     },
     {
       "grupo": "BI e Analytics",
-      "itens": "Power BI, DAX, Power Query, esquema estrela, Excel avançado e Google Sheets/API."
+      "itens": "Power BI, DAX, Power Query, esquema estrela, Excel avançado e Google Sheets/API.",
+      "etiquetas": [
+        "Power BI",
+        "DAX",
+        "Power Query",
+        "Esquema estrela",
+        "Excel avançado",
+        "Google Sheets/API"
+      ]
     },
     {
       "grupo": "Desenvolvimento e infraestrutura",
-      "itens": "Python, Pandas, APIs, Flask, FastAPI, Playwright, Git/GitHub, Docker, Redis, n8n e GitHub Actions."
+      "itens": "Python, Pandas, APIs, Flask, FastAPI, Playwright, Git/GitHub, Docker, Redis, n8n e GitHub Actions.",
+      "etiquetas": [
+        "Python",
+        "Pandas",
+        "APIs",
+        "Flask",
+        "FastAPI",
+        "Playwright",
+        "Git/GitHub",
+        "Docker",
+        "Redis",
+        "n8n",
+        "GitHub Actions"
+      ]
     },
     {
       "grupo": "IA aplicada",
-      "itens": "RAG, embeddings, bancos vetoriais, LLMs via API e locais, engenharia de prompts, visão computacional e Machine Learning."
+      "itens": "RAG, embeddings, bancos vetoriais, LLMs via API e locais, engenharia de prompts, visão computacional e Machine Learning.",
+      "etiquetas": [
+        "RAG",
+        "Embeddings",
+        "Bancos vetoriais",
+        "LLMs via API e locais",
+        "Engenharia de prompts",
+        "Visão computacional",
+        "Machine Learning"
+      ]
     },
     {
       "grupo": "Governança e qualidade",
-      "itens": "LGPD, RBAC, Row-Level Security, auditoria e testes automatizados."
+      "itens": "LGPD, RBAC, Row-Level Security, auditoria e testes automatizados.",
+      "etiquetas": [
+        "LGPD",
+        "RBAC",
+        "Row-Level Security",
+        "Auditoria",
+        "Testes automatizados"
+      ]
     }
   ],
   "formacao": {
@@ -160,14 +277,14 @@
       ],
       "secoes": [
         {
-          "titulo": "O problema",
+          "titulo": "Problema",
           "tipo": "p",
           "itens": [
             "O portal da Câmara não avisa quando um processo anda. Para acompanhar a tramitação, a assessoria jurídica precisava consultar o site manualmente, processo por processo."
           ]
         },
         {
-          "titulo": "O que fiz",
+          "titulo": "Solução",
           "tipo": "ul",
           "itens": [
             "Coleta automatizada com Playwright, em paralelo e incremental: só entra o que mudou desde a última execução.",
@@ -199,7 +316,52 @@
           "legenda": "Ficha de um processo: setor atual, rota percorrida e documentos baixados."
         }
       ],
-      "resultado": "Painel de 3,5 s para 140 ms"
+      "resultado": "Painel de 3,5 s para 140 ms",
+      "estado": [
+        "demo"
+      ],
+      "principal": true,
+      "arquitetura": [
+        {
+          "nome": "Portal da Câmara",
+          "detalhe": "páginas e PDFs públicos"
+        },
+        {
+          "nome": "Coletor",
+          "detalhe": "Playwright, em paralelo e incremental"
+        },
+        {
+          "nome": "PostgreSQL",
+          "detalhe": "upsert e base consolidada"
+        },
+        {
+          "nome": "Painel",
+          "detalhe": "Flask, filtros em SQL e cache Redis"
+        },
+        {
+          "nome": "Boletim e dossiês",
+          "detalhe": "e-mail diário e PDF"
+        }
+      ],
+      "decisoes": [
+        {
+          "escolha": "Navegador real para coletar",
+          "motivo": "O portal exige sessão e monta as páginas com JavaScript; uma requisição simples não basta."
+        },
+        {
+          "escolha": "Filtros e paginação no SQL",
+          "motivo": "O banco devolve só a página pedida, em vez de carregar tudo na aplicação."
+        },
+        {
+          "escolha": "Uma base consolidada e tabelas por vereador",
+          "motivo": "A base atende às buscas em toda a Câmara; as tabelas separadas permitem backup e exportação por gabinete.",
+          "custo": "Cada carga é gravada duas vezes, e o banco passa de 81 tabelas."
+        },
+        {
+          "escolha": "Número do processo como chave única",
+          "motivo": "Repetir a coleta atualiza o registro em vez de duplicá-lo."
+        }
+      ]
     },
     {
       "slug": "cadastro-de-pessoas",
@@ -236,7 +398,7 @@
       ],
       "secoes": [
         {
-          "titulo": "O problema",
+          "titulo": "Problema",
           "tipo": "ul",
           "itens": [
             "Quem vê o quê importa: cada papel enxerga só o que pode, e isso precisa ser garantido pelo sistema.",
@@ -245,7 +407,7 @@
           ]
         },
         {
-          "titulo": "O que fiz",
+          "titulo": "Solução",
           "tipo": "ul",
           "itens": [
             "Cadastro com vários telefones por pessoa, endereço pelo CEP e autocomplete de 5.571 cidades e 10.751 bairros do IBGE.",
@@ -286,7 +448,61 @@
           "legenda": "Permissões por papel."
         }
       ],
-      "resultado": "Cerca de 460 testes e 29 versões"
+      "resultado": "Cerca de 460 testes e 29 versões",
+      "estado": [
+        "producao",
+        "semdemo"
+      ],
+      "principal": true,
+      "arquitetura": [
+        {
+          "nome": "Navegador",
+          "detalhe": "JavaScript puro, com token JWT"
+        },
+        {
+          "nome": "Routers",
+          "detalhe": "HTTP e autenticação"
+        },
+        {
+          "nome": "Services",
+          "detalhe": "regras, permissões e auditoria"
+        },
+        {
+          "nome": "Repositories",
+          "detalhe": "acesso via PostgREST"
+        },
+        {
+          "nome": "PostgreSQL",
+          "detalhe": "16 tabelas, funções SQL e Row-Level Security"
+        }
+      ],
+      "decisoes": [
+        {
+          "escolha": "PostgREST e funções SQL em vez de ORM",
+          "motivo": "Busca sem acentos, paginação e contagem rodam no banco; o Python só passa parâmetros.",
+          "custo": "Consultas montadas por parâmetro, sem encadear chamadas de ORM."
+        },
+        {
+          "escolha": "JWT em vez de sessão",
+          "motivo": "Backend de processo único e frontend estático; sessão exigiria guardar estado.",
+          "custo": "Revogar um acesso na hora é mais difícil."
+        },
+        {
+          "escolha": "JavaScript puro em vez de React",
+          "motivo": "Sem etapa de build: o deploy é copiar arquivos.",
+          "custo": "Mais código manual nas telas complexas."
+        },
+        {
+          "escolha": "Monólito em vez de microsserviços",
+          "motivo": "Uma pessoa e um banco; dividir traria orquestração sem ganho de escala.",
+          "custo": "Tudo sobe junto, num único deploy."
+        },
+        {
+          "escolha": "RBAC na aplicação e RLS no banco",
+          "motivo": "Duas barreiras: um erro na API não expõe dados.",
+          "custo": "Regras mantidas em dois lugares, cobertas por testes."
+        }
+      ]
     },
     {
       "slug": "recuperadora-3d",
@@ -320,7 +536,7 @@
       ],
       "secoes": [
         {
-          "titulo": "O que fiz",
+          "titulo": "Solução",
           "tipo": "ul",
           "itens": [
             "Modelo da máquina feito no Blender e exportado em glTF, com histórico de versões.",
@@ -345,6 +561,53 @@
         {
           "arquivo": "recuperadora-3d.jpg",
           "legenda": "Visualizador 3D, com a árvore de componentes ao lado."
+        }
+      ],
+      "estado": [
+        "mvp",
+        "demo"
+      ],
+      "principal": true,
+      "resultado": "236 peças ligadas às suas ordens",
+      "numeros_titulo": "Em números",
+      "arquitetura": [
+        {
+          "nome": "Planilha de OMs",
+          "detalhe": "ordens de manutenção"
+        },
+        {
+          "nome": "Scripts em Python",
+          "detalhe": "catálogo de peças e dados"
+        },
+        {
+          "nome": "Blender",
+          "detalhe": "modelo 3D exportado em glTF"
+        },
+        {
+          "nome": "Visualizador",
+          "detalhe": "Three.js, no navegador"
+        },
+        {
+          "nome": "Power BI",
+          "detalhe": "o mesmo visualizador, como visual próprio"
+        }
+      ],
+      "decisoes": [
+        {
+          "escolha": "Visual próprio no Power BI, sem iframe",
+          "motivo": "Leva ao relatório a mesma experiência do site, com os dados do próprio modelo."
+        },
+        {
+          "escolha": "Lista de peças como âncora fixa",
+          "motivo": "Um local novo na planilha não desloca os identificadores gravados no modelo 3D."
+        },
+        {
+          "escolha": "Origem do modelo 3D por parâmetro",
+          "motivo": "Dá para trocar o GitHub por SharePoint ou outro endereço sem mexer em código."
+        },
+        {
+          "escolha": "Dados fictícios na demo",
+          "motivo": "O MVP pode ser mostrado sem expor ordens reais."
         }
       ]
     },
@@ -384,20 +647,19 @@
       ],
       "secoes": [
         {
-          "titulo": "O problema",
+          "titulo": "Problema",
           "tipo": "p",
           "itens": [
             "Os dados eram consultados manualmente em um site que passou a exigir login. A CVM, fonte primária dos demonstrativos, publica os mesmos dados em arquivos abertos."
           ]
         },
         {
-          "titulo": "O que fiz",
+          "titulo": "Solução",
           "tipo": "ul",
           "itens": [
             "Mapeamento dos tickers da B3 para os códigos de registro da CVM, com os casos de empresas que mudaram de registro.",
-            "Download dos arquivos anuais com cache local, para não baixar de novo o que já existe.",
-            "Extração das contas pelo plano padronizado, com prioridade para o demonstrativo consolidado e recurso ao individual.",
-            "Preenchimento da planilha com openpyxl, preservando a formatação e criando um backup antes de alterar.",
+            "Extração das contas pelo plano padronizado, com tratamento das exceções.",
+            "Preenchimento da planilha com openpyxl, preservando a formatação.",
             "Uma aba com os dados em formato longo, pronta para análise estatística.",
             "Notebook didático que explica o processo passo a passo."
           ]
@@ -413,6 +675,52 @@
         {
           "arquivo": "extracao-cvm.jpg",
           "legenda": "Notebook que explica a extração passo a passo."
+        }
+      ],
+      "estado": [
+        "semdemo"
+      ],
+      "principal": true,
+      "resultado": "30 companhias e 150 observações anuais",
+      "numeros_titulo": "Em números",
+      "arquitetura": [
+        {
+          "nome": "Dados abertos da CVM",
+          "detalhe": "demonstrativos de 2019 a 2023"
+        },
+        {
+          "nome": "Cache local",
+          "detalhe": "um arquivo por ano"
+        },
+        {
+          "nome": "Índice em memória",
+          "detalhe": "por demonstrativo, empresa e exercício"
+        },
+        {
+          "nome": "Extração",
+          "detalhe": "cinco variáveis contábeis"
+        },
+        {
+          "nome": "Planilha",
+          "detalhe": "150 observações, em dois formatos"
+        }
+      ],
+      "decisoes": [
+        {
+          "escolha": "CVM em vez do site de consulta",
+          "motivo": "É a fonte primária, e o site usado antes passou a exigir login."
+        },
+        {
+          "escolha": "Consolidado primeiro, individual como reserva",
+          "motivo": "O individual cobre os casos em que a empresa não publicou o consolidado."
+        },
+        {
+          "escolha": "Índice em memória",
+          "motivo": "Os cinco anos são lidos uma vez e consultados direto, sem reabrir os arquivos a cada empresa."
+        },
+        {
+          "escolha": "Backup antes de escrever",
+          "motivo": "A planilha da pesquisa é preservada se algo der errado."
         }
       ]
     },
@@ -478,7 +786,11 @@
           "arquivo": "curso-power-bi.jpg",
           "legenda": "Página do curso, com o cronograma de cada dia."
         }
-      ]
+      ],
+      "estado": [
+        "demo"
+      ],
+      "numeros_titulo": "Em números"
     },
     {
       "slug": "curso-excel-power-query",
@@ -542,6 +854,28 @@
           "arquivo": "curso-excel.jpg",
           "legenda": "Início do site do curso, com os cinco dias."
         }
+      ],
+      "estado": [
+        "demo"
+      ],
+      "numeros_titulo": "Em números",
+      "arquitetura": [
+        {
+          "nome": "Conteúdo",
+          "detalhe": "aulas e roteiros em Markdown"
+        },
+        {
+          "nome": "Gerador",
+          "detalhe": "Node.js"
+        },
+        {
+          "nome": "Verificação",
+          "detalhe": "quizzes, figuras e links"
+        },
+        {
+          "nome": "Site estático",
+          "detalhe": "GitHub Pages"
+        }
       ]
     },
     {
@@ -562,7 +896,7 @@
       "numeros": [],
       "secoes": [
         {
-          "titulo": "A evolução do assistente",
+          "titulo": "Evolução em quatro versões",
           "tipo": "ol",
           "itens": [
             "Pinecone com embeddings e chat do Gemini, alimentado por gatilhos do Google Drive, um para cada tipo de proposição.",
@@ -594,6 +928,9 @@
           "arquivo": "assistente-rag.jpg",
           "legenda": "Diagrama da quarta versão, toda em máquina local."
         }
+      ],
+      "estado": [
+        "semdemo"
       ]
     },
     {
@@ -614,13 +951,12 @@
       "numeros": [],
       "secoes": [
         {
-          "titulo": "Decisões",
+          "titulo": "Solução",
           "tipo": "ul",
           "itens": [
-            "As datas (\"amanhã\", \"sexta que vem\", \"daqui a 3 dias\") são interpretadas em código, sem LLM: não gasta cota e não inventa datas.",
-            "O LLM só redige a resposta final.",
-            "Filtros descartam mensagens do próprio bot, de grupos e vazias; cada descarte registra o motivo, o que facilita a depuração.",
-            "Os eventos dos dois calendários saem em uma única visão cronológica."
+            "Entende pedidos como \"hoje\", \"sexta que vem\", \"15/03\" ou \"daqui a 3 dias\".",
+            "Consulta Google Calendar e Outlook em paralelo e junta os eventos em uma única visão cronológica.",
+            "Descarta mensagens do próprio bot, de grupos e vazias; cada descarte registra o motivo, o que facilita a depuração."
           ]
         }
       ],
@@ -635,6 +971,45 @@
         {
           "arquivo": "secretaria-virtual.jpg",
           "legenda": "Página de apresentação, com um exemplo de conversa."
+        }
+      ],
+      "estado": [
+        "semdemo"
+      ],
+      "arquitetura": [
+        {
+          "nome": "WhatsApp",
+          "detalhe": "mensagem recebida"
+        },
+        {
+          "nome": "Interpretação",
+          "detalhe": "data e intenção, em código"
+        },
+        {
+          "nome": "Calendários",
+          "detalhe": "Google e Outlook em paralelo"
+        },
+        {
+          "nome": "Resumo do dia",
+          "detalhe": "eventos em ordem"
+        },
+        {
+          "nome": "Redação",
+          "detalhe": "Gemini, o único passo com IA"
+        }
+      ],
+      "decisoes": [
+        {
+          "escolha": "Datas interpretadas em código, sem LLM",
+          "motivo": "Não gasta cota e não inventa datas."
+        },
+        {
+          "escolha": "LLM só para redigir",
+          "motivo": "Dos 14 nós do fluxo, apenas um usa IA."
+        },
+        {
+          "escolha": "Silêncio quando não é sobre agenda",
+          "motivo": "Um \"bom dia\" não dispara resposta nem consulta."
         }
       ]
     },
@@ -669,15 +1044,13 @@
       ],
       "secoes": [
         {
-          "titulo": "O que fiz",
+          "titulo": "Solução",
           "tipo": "ul",
           "itens": [
             "Comando de linha em Python que conduz as etapas: diagnóstico do ambiente, mídia, narração, composição e painel do canal.",
-            "Ambiente inteiro em Docker, com um container para o pipeline e outro, com GPU, para a voz.",
-            "Escolha do sintetizador de voz por teste cego entre três modelos, em quatro rodadas, medindo tempo e uso de memória.",
             "Render das animações na GPU dentro do container: uma prévia de 121 s caiu de 24 min 36 s para 2 min 42 s.",
+            "Busca de mídia só com licenças aceitas, em Wikimedia Commons e Openverse, com registro de autor e origem.",
             "Áudio normalizado em -14 LUFS na composição final.",
-            "Busca de mídia só com licenças aceitas, em Wikimedia Commons e Openverse, com registro da origem.",
             "Calendário de conteúdo, painel do canal e notas sincronizadas com o Obsidian."
           ]
         }
@@ -696,7 +1069,53 @@
           "legenda": "Arte do canal, com os personagens em 3D."
         }
       ],
-      "resultado": "Render de 24 min para 2 min 42 s"
+      "resultado": "Render de 24 min para 2 min 42 s",
+      "estado": [
+        "andamento",
+        "semdemo"
+      ],
+      "arquitetura": [
+        {
+          "nome": "Ideia e roteiro",
+          "detalhe": "aprovados por mim"
+        },
+        {
+          "nome": "Narração",
+          "detalhe": "voz sintetizada, na GPU"
+        },
+        {
+          "nome": "Animação 3D",
+          "detalhe": "Three.js, por código"
+        },
+        {
+          "nome": "Composição",
+          "detalhe": "fotos, textos e áudio"
+        },
+        {
+          "nome": "Revisão",
+          "detalhe": "conferência antes de publicar"
+        }
+      ],
+      "decisoes": [
+        {
+          "escolha": "Dois containers, um com GPU",
+          "motivo": "Os motores de voz pedem versões conflitantes das mesmas bibliotecas; separados, o ambiente é reproduzível.",
+          "custo": "O Docker disputa memória com os programas de 3D e imagem."
+        },
+        {
+          "escolha": "Voz escolhida por teste cego",
+          "motivo": "A primeira escolha tinha sido feita sem teste; quatro rodadas com nomes embaralhados mudaram a decisão."
+        },
+        {
+          "escolha": "Narração gerada de uma vez só",
+          "motivo": "Frase a frase, a entonação recomeça a cada corte."
+        },
+        {
+          "escolha": "Fotos aplicadas depois do render",
+          "motivo": "O motor de animação é de terceiros e não é alterado.",
+          "custo": "Mais uma etapa no processo, e alguns recortes pedem ajuste manual."
+        }
+      ]
     },
     {
       "slug": "tcc-bot-saude-emocional",
@@ -730,21 +1149,19 @@
       ],
       "secoes": [
         {
-          "titulo": "O problema",
+          "titulo": "Problema",
           "tipo": "p",
           "itens": [
             "Coletar dados de pesquisa em saúde mental é caro, e exigir a instalação de um aplicativo reduz a adesão dos participantes."
           ]
         },
         {
-          "titulo": "O que fiz",
+          "titulo": "Solução",
           "tipo": "ul",
           "itens": [
-            "Workflow do n8n gerado por código em Node.js e publicado pela API, o que permite versionar e revisar por diff.",
-            "Máquina de estados da conversa: consentimento, nove perguntas, vídeo, resumo e confirmação, com \"voltar\", \"cancelar\" e retomada.",
-            "Correção de uma condição de corrida na deduplicação de mensagens com INCR atômico no Redis.",
-            "Privacidade desde o desenho: telefone separado dos dados, nada gravado antes do aceite e painel com acesso somente de leitura.",
-            "Painel do pesquisador em Django, com gráficos e exportação CSV."
+            "Conversa em etapas: consentimento, nove perguntas, vídeo, resumo e confirmação, com \"voltar\", \"cancelar\" e retomada.",
+            "Nada é gravado antes do aceite, e sessões incompletas expiram em 7 dias.",
+            "Painel do pesquisador com gráficos, funil de abandono e exportação CSV."
           ]
         }
       ],
@@ -760,6 +1177,51 @@
         {
           "arquivo": "tcc-painel.jpg",
           "legenda": "Painel do pesquisador, com dados de teste."
+        }
+      ],
+      "estado": [
+        "pesquisa",
+        "semdemo"
+      ],
+      "numeros_titulo": "Em números",
+      "arquitetura": [
+        {
+          "nome": "WhatsApp",
+          "detalhe": "conversa com o participante"
+        },
+        {
+          "nome": "n8n",
+          "detalhe": "máquina de estados"
+        },
+        {
+          "nome": "Redis",
+          "detalhe": "sessão e deduplicação"
+        },
+        {
+          "nome": "PostgreSQL",
+          "detalhe": "respostas pseudonimizadas"
+        },
+        {
+          "nome": "Painel",
+          "detalhe": "Django, somente leitura"
+        }
+      ],
+      "decisoes": [
+        {
+          "escolha": "Workflow gerado por código",
+          "motivo": "Os 59 nós saem de um script em Node.js, o que permite versionar e revisar por diff."
+        },
+        {
+          "escolha": "INCR atômico para deduplicar",
+          "motivo": "O mesmo evento chegava duas vezes com cerca de 2 ms de diferença; ler e depois gravar deixava passar os dois."
+        },
+        {
+          "escolha": "Telefone em tabela separada, sem chave estrangeira",
+          "motivo": "Pode ser apagado ao fim da coleta sem afetar as respostas."
+        },
+        {
+          "escolha": "Painel com acesso somente de leitura",
+          "motivo": "Não enxerga a tabela de telefones, o que foi comprovado por teste negativo."
         }
       ]
     },
@@ -800,15 +1262,12 @@
       ],
       "secoes": [
         {
-          "titulo": "O que fiz",
+          "titulo": "Solução",
           "tipo": "ul",
           "itens": [
             "Detecção de mãos com MediaPipe como base do reconhecimento de gestos.",
             "Dois datasets, de gestos estáticos e dinâmicos, gravados com 18 participantes em condições padronizadas.",
-            "Tratamento da perda de rastreamento, que eliminou os traços desconexos.",
-            "Comparação com o OpenPose, descartado depois de teste por rastrear pior.",
-            "Lousa em OpenCV: desenhar, escrever, apagar, salvar e passar slides com gestos.",
-            "Interface em Unity (C#), integrada aos módulos em Python por uma API em Flask."
+            "Lousa em OpenCV: desenhar, escrever, apagar, salvar e passar slides com gestos."
           ]
         }
       ],
@@ -825,7 +1284,48 @@
           "legenda": "Texto escrito no ar, com gestos, na lousa do AW-Board."
         }
       ],
-      "resultado": "Menção Honrosa na FECINC 2024"
+      "resultado": "Menção Honrosa na FECINC 2024",
+      "estado": [
+        "pesquisa",
+        "semdemo"
+      ],
+      "arquitetura": [
+        {
+          "nome": "Câmera comum",
+          "detalhe": "sem sensor especial"
+        },
+        {
+          "nome": "MediaPipe",
+          "detalhe": "pontos da mão"
+        },
+        {
+          "nome": "Gestos",
+          "detalhe": "reconhecimento em Python"
+        },
+        {
+          "nome": "API",
+          "detalhe": "Flask, em JSON"
+        },
+        {
+          "nome": "Interface",
+          "detalhe": "Unity (C#)"
+        }
+      ],
+      "decisoes": [
+        {
+          "escolha": "MediaPipe em vez de OpenPose",
+          "motivo": "O OpenPose era mais leve, mas rastreou pior no teste."
+        },
+        {
+          "escolha": "Unity em vez de Kivy",
+          "motivo": "A interface em Kivy ficou difícil de manter.",
+          "custo": "Foi preciso criar uma API para ligar o Python à interface."
+        },
+        {
+          "escolha": "Interromper o traço quando o rastreamento cai",
+          "motivo": "Elimina riscos desconexos na lousa."
+        }
+      ]
     },
     {
       "slug": "homologacao-ramal",
@@ -858,7 +1358,7 @@
       ],
       "secoes": [
         {
-          "titulo": "O que fiz",
+          "titulo": "Solução",
           "tipo": "ul",
           "itens": [
             "Fluxo passo a passo, com marcação de aprovado ou reprovado em cada item.",
@@ -879,7 +1379,11 @@
           "arquivo": "homologacao-ramal.jpg",
           "legenda": "Caderno de testes, com progresso e fluxo guiado."
         }
-      ]
+      ],
+      "estado": [
+        "demo"
+      ],
+      "numeros_titulo": "Em números"
     },
     {
       "slug": "galeria-3d-esp32",
@@ -904,12 +1408,12 @@
       "numeros": [],
       "secoes": [
         {
-          "titulo": "O que fiz",
+          "titulo": "Solução",
           "tipo": "ul",
           "itens": [
-            "Cena em Three.js com materiais PBR, modelos GLTF, InstancedMesh e colisão.",
-            "Controles para computador e celular e áudio procedural com a Web Audio API.",
-            "Firmware em C++ que entrega os arquivos compactados direto da flash, com a partição LittleFS ampliada para 2,62 MB.",
+            "Cena em Three.js com materiais PBR, modelos GLTF e colisão.",
+            "Controles para computador e celular.",
+            "Firmware em C++ com a partição LittleFS ampliada para 2,62 MB.",
             "O botão físico da placa dispara efeitos na página."
           ]
         }
@@ -926,7 +1430,84 @@
           "arquivo": "galeria-3d.jpg",
           "legenda": "Tela de entrada da galeria."
         }
+      ],
+      "estado": [
+        "demo"
+      ],
+      "arquitetura": [
+        {
+          "nome": "Memória flash",
+          "detalhe": "LittleFS, 2,62 MB"
+        },
+        {
+          "nome": "ESP32",
+          "detalhe": "servidor HTTP em C++"
+        },
+        {
+          "nome": "Navegador",
+          "detalhe": "Three.js"
+        },
+        {
+          "nome": "Botão da placa",
+          "detalhe": "efeitos na cena"
+        }
+      ],
+      "decisoes": [
+        {
+          "escolha": "Arquivos já compactados na flash",
+          "motivo": "O navegador descompacta, e a placa poupa seus 320 KB de memória."
+        },
+        {
+          "escolha": "Geometria instanciada",
+          "motivo": "Centenas de elementos repetidos são desenhados em uma chamada só."
+        },
+        {
+          "escolha": "Áudio gerado por código",
+          "motivo": "Dispensa arquivos de música."
+        }
       ]
+    }
+  ],
+  "abertura": {
+    "cargo": "Analytics Engineer",
+    "especialidades": "Engenharia de Dados e Business Intelligence",
+    "proposta": "Levo o dado da origem ao painel: pipelines em Python e PostgreSQL, modelagem e Power BI.",
+    "indicadores": [
+      {
+        "valor": "179 mil",
+        "rotulo": "documentos mantidos por um pipeline diário"
+      },
+      {
+        "valor": "96%",
+        "rotulo": "menos espera para abrir o painel"
+      },
+      {
+        "valor": "40 h",
+        "rotulo": "de treinamento em Power BI e DAX"
+      }
+    ]
+  },
+  "apresentacao": [
+    "Estudante de Sistemas de Informação no IFES e profissional em desenvolvimento de soluções de engenharia de dados e software para problemas operacionais reais.",
+    "Atuo da ingestão e modelagem à disponibilização, governança e análise da informação. Meus pipelines em Python e PostgreSQL processaram mais de 28 mil processos e 179 mil documentos, e reduzi em cerca de 96% o tempo de carregamento de uma aplicação.",
+    "Complemento essa atuação com automação de processos, capacitação em Power BI e IA aplicada a dados."
+  ],
+  "areas": [
+    {
+      "id": "dados",
+      "texto": "Pipelines, modelagem e cargas incrementais em PostgreSQL."
+    },
+    {
+      "id": "bi",
+      "texto": "Modelagem dimensional, DAX e capacitação em Power BI."
+    },
+    {
+      "id": "web",
+      "texto": "Sistemas internos com controle de acesso e auditoria."
+    },
+    {
+      "id": "ia",
+      "texto": "RAG em máquina local, automações com n8n e visão computacional."
     }
   ]
 }
