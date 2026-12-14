@@ -39,16 +39,6 @@
         "Ministrei treinamento corporativo de 40 horas, em cinco dias, para profissionais de manutenção da Samarco; cada participante desenvolveu seu próprio painel de manutenção.",
         "Abordei Power Query, modelagem dimensional (esquema estrela), relacionamentos e DAX, incluindo CALCULATE, contexto de filtro, SUMX, inteligência de tempo e RANKX, aplicados a MTBF, MTTR, backlog e Pareto de falhas."
       ],
-      "destaques": [
-        {
-          "valor": "40 h",
-          "rotulo": "em cinco dias"
-        },
-        {
-          "valor": "1 painel",
-          "rotulo": "construído por participante"
-        }
-      ],
       "tecnologias": [
         "Power BI",
         "DAX",
@@ -501,113 +491,6 @@
           "escolha": "RBAC na aplicação e RLS no banco",
           "motivo": "Duas barreiras: um erro na API não expõe dados.",
           "custo": "Regras mantidas em dois lugares, cobertas por testes."
-        }
-      ]
-    },
-    {
-      "slug": "recuperadora-3d",
-      "nome": "Recuperadora U00-09RC em 3D",
-      "curto": "Recuperadora 3D",
-      "subtitulo": "Ordens de manutenção sobre o modelo 3D da máquina",
-      "categorias": [
-        "bi",
-        "web"
-      ],
-      "papel": "Projeto de demonstração (MVP), nov. 2026",
-      "cartao": "Modelo 3D interativo de uma máquina recuperadora, com as ordens de manutenção de cada peça e mapa de criticidade.",
-      "resumo": "Modelo 3D interativo de uma recuperadora em que cada peça mostra as suas ordens de manutenção (OMs). Um mapa de calor pinta a máquina pela criticidade das OMs abertas, e o mesmo visualizador roda dentro do Power BI como visual personalizado.",
-      "demo": "https://israelmdc.github.io/MVP_Recuperadora/",
-      "demo_rotulo": "Demo gratuita",
-      "links": [],
-      "nota": "A demo usa 377 ordens de manutenção fictícias, geradas para demonstração; nenhuma OM real é publicada.",
-      "numeros": [
-        {
-          "valor": "236",
-          "rotulo": "peças no modelo"
-        },
-        {
-          "valor": "377",
-          "rotulo": "OMs fictícias na demo"
-        },
-        {
-          "valor": "2",
-          "rotulo": "máquinas, RC001 e RC002"
-        }
-      ],
-      "secoes": [
-        {
-          "titulo": "Solução",
-          "tipo": "ul",
-          "itens": [
-            "Modelo da máquina feito no Blender e exportado em glTF, com histórico de versões.",
-            "Visualizador em Three.js: seleção de peça, árvore de componentes, corte, vista explodida, raio-X e cubo de navegação.",
-            "OMs ligadas a cada peça, com filtros por situação e por período e ranking das dez peças com mais OMs.",
-            "Mapa de criticidade que combina prioridade, risco da nota e código ABC; cada peça assume a cor da sua pior OM aberta.",
-            "Importação de dados por arquivo, link ou texto colado, e etiqueta com QR Code por peça.",
-            "Projeto Power BI (PBIP) com um visual personalizado que leva o visualizador para dentro do relatório.",
-            "Scripts em Python para extrair o catálogo de peças e gerar os dados de teste."
-          ]
-        }
-      ],
-      "tecnologias": [
-        "Three.js",
-        "Blender",
-        "Power BI",
-        "TypeScript",
-        "Python",
-        "JavaScript"
-      ],
-      "telas": [
-        {
-          "arquivo": "recuperadora-3d.jpg",
-          "legenda": "Visualizador 3D, com a árvore de componentes ao lado."
-        }
-      ],
-      "estado": [
-        "mvp",
-        "demo"
-      ],
-      "principal": true,
-      "resultado": "236 peças ligadas às suas ordens",
-      "numeros_titulo": "Em números",
-      "arquitetura": [
-        {
-          "nome": "Planilha de OMs",
-          "detalhe": "ordens de manutenção"
-        },
-        {
-          "nome": "Scripts em Python",
-          "detalhe": "catálogo de peças e dados"
-        },
-        {
-          "nome": "Blender",
-          "detalhe": "modelo 3D exportado em glTF"
-        },
-        {
-          "nome": "Visualizador",
-          "detalhe": "Three.js, no navegador"
-        },
-        {
-          "nome": "Power BI",
-          "detalhe": "o mesmo visualizador, como visual próprio"
-        }
-      ],
-      "decisoes": [
-        {
-          "escolha": "Visual próprio no Power BI, sem iframe",
-          "motivo": "Leva ao relatório a mesma experiência do site, com os dados do próprio modelo."
-        },
-        {
-          "escolha": "Lista de peças como âncora fixa",
-          "motivo": "Um local novo na planilha não desloca os identificadores gravados no modelo 3D."
-        },
-        {
-          "escolha": "Origem do modelo 3D por parâmetro",
-          "motivo": "Dá para trocar o GitHub por SharePoint ou outro endereço sem mexer em código."
-        },
-        {
-          "escolha": "Dados fictícios na demo",
-          "motivo": "O MVP pode ser mostrado sem expor ordens reais."
         }
       ]
     },
@@ -1472,20 +1355,7 @@
     "cargo": "Analytics Engineer",
     "especialidades": "Engenharia de Dados e Business Intelligence",
     "proposta": "Levo o dado da origem ao painel: pipelines em Python e PostgreSQL, modelagem e Power BI.",
-    "indicadores": [
-      {
-        "valor": "179 mil",
-        "rotulo": "documentos mantidos por um pipeline diário"
-      },
-      {
-        "valor": "96%",
-        "rotulo": "menos espera para abrir o painel"
-      },
-      {
-        "valor": "40 h",
-        "rotulo": "de treinamento em Power BI e DAX"
-      }
-    ]
+    "indicadores": []
   },
   "apresentacao": [
     "Estudante de Sistemas de Informação no IFES e profissional em desenvolvimento de soluções de engenharia de dados e software para problemas operacionais reais.",
