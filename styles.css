@@ -32,7 +32,7 @@
   --fs-h2: 1.75rem;                             /* seções e indicadores */
   --fs-h1: clamp(1.75rem, 4.5vw, 2.5rem);       /* título de projeto */
   --fs-hero: clamp(2.25rem, 5vw, 3.5rem);       /* nome */
-  --measure: 62ch;
+  --measure: 44rem;                             /* uma só margem direita para todo texto corrido */
 
   --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s5: 1.25rem;
   --s6: 1.5rem; --s8: 2rem; --s12: 3rem; --s16: 4rem;
