@@ -36,7 +36,7 @@
       "onde": "CEDTEC",
       "periodo": "dez. 2026",
       "itens": [
-        "Ministrei curso corporativo de 40 horas, em cinco dias, para profissionais de manutenção da Samarco; cada participante montou a própria pasta de trabalho de manutenção, com prova inicial e prova final.",
+        "Ministrei curso corporativo de 40 horas, em cinco dias, para programadores de manutenção da Samarco de diversas gerências e áreas; cada participante montou a própria pasta de trabalho de manutenção, com prova inicial e prova final.",
         "Abordei Tabelas e qualidade do dado, SOMASES, PROCX, ÍNDICE e CORRESP, matrizes dinâmicas (FILTRO, ÚNICO, LET e LAMBDA), tabela dinâmica e consultas do Power Query.",
         "Criei o material do curso: site com roteiros práticos, 36 aulas com quiz e planilhas de prática com dados de manutenção."
       ],
@@ -51,7 +51,7 @@
       "onde": "CEDTEC",
       "periodo": "nov. 2026",
       "itens": [
-        "Ministrei treinamento corporativo de 40 horas, em cinco dias, para profissionais de manutenção da Samarco; cada participante desenvolveu seu próprio painel de manutenção.",
+        "Ministrei treinamento corporativo de 40 horas, em cinco dias, para programadores de manutenção da Samarco de diversas gerências e áreas; cada participante desenvolveu seu próprio painel de manutenção.",
         "Abordei Power Query, modelagem dimensional (esquema estrela), relacionamentos e DAX, incluindo CALCULATE, contexto de filtro, SUMX, inteligência de tempo e RANKX, aplicados a MTBF, MTTR, backlog e Pareto de falhas."
       ],
       "tecnologias": [
@@ -632,7 +632,7 @@
       ],
       "papel": "Instrutor, 9 a 13 de novembro de 2026",
       "cartao": "Treinamento de 40 horas em que cada profissional de manutenção construiu o próprio painel.",
-      "resumo": "Treinamento corporativo de 40 horas, em cinco dias, para profissionais de manutenção da Samarco. Cada participante desenvolveu o próprio painel de manutenção, que crescia a cada dia.",
+      "resumo": "Treinamento corporativo de 40 horas, em cinco dias, para programadores de manutenção da Samarco de diversas gerências e áreas. Cada participante desenvolveu o próprio painel de manutenção, que crescia a cada dia.",
       "demo": "https://israelmdc.github.io/Curso_PowerBI_Dax/",
       "demo_rotulo": "Demo gratuita",
       "links": [],
