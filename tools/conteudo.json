@@ -32,6 +32,21 @@
   "resumo": "Estudante de Sistemas de Informação no IFES e profissional em desenvolvimento de soluções de engenharia de dados e software para problemas operacionais reais. Atuo da ingestão e modelagem à disponibilização, governança e análise da informação, com experiência em pipelines Python e PostgreSQL que processaram mais de 28 mil processos e 179 mil documentos, otimização de aplicações com redução de aproximadamente 96% no tempo de carregamento e construção de soluções de Business Intelligence. Complemento essa atuação com automação de processos, capacitação em Power BI e IA aplicada a dados.",
   "experiencia": [
     {
+      "cargo": "Professor de Excel Avançado e Power Query",
+      "onde": "CEDTEC",
+      "periodo": "dez. 2026",
+      "itens": [
+        "Curso corporativo de 40 horas, em cinco dias, para profissionais de manutenção da Samarco; cada participante monta a própria pasta de trabalho de manutenção, com prova inicial e prova final.",
+        "Abordo Tabelas e qualidade do dado, SOMASES, PROCX, ÍNDICE e CORRESP, matrizes dinâmicas (FILTRO, ÚNICO, LET e LAMBDA), tabela dinâmica e consultas do Power Query.",
+        "Sou autor do material: site do curso com roteiros práticos, 36 aulas com quiz e planilhas de prática com dados de manutenção."
+      ],
+      "tecnologias": [
+        "Excel",
+        "Power Query"
+      ],
+      "recente": true
+    },
+    {
       "cargo": "Instrutor de Power BI e DAX",
       "onde": "CEDTEC",
       "periodo": "nov. 2026",
