@@ -32,11 +32,26 @@
   "resumo": "Estudante de Sistemas de Informação no IFES e profissional em desenvolvimento de soluções de engenharia de dados e software para problemas operacionais reais. Atuo da ingestão e modelagem à disponibilização, governança e análise da informação, com experiência em pipelines Python e PostgreSQL que processaram mais de 28 mil processos e 179 mil documentos, otimização de aplicações com redução de aproximadamente 96% no tempo de carregamento e construção de soluções de Business Intelligence. Complemento essa atuação com automação de processos, capacitação em Power BI e IA aplicada a dados.",
   "experiencia": [
     {
+      "cargo": "Professor de Excel Avançado e Power Query",
+      "onde": "CEDTEC",
+      "periodo": "dez. 2026",
+      "itens": [
+        "Ministrei curso corporativo de 40 horas, em cinco dias, para programadores de manutenção da Samarco de diversas gerências e áreas; cada participante montou a própria pasta de trabalho de manutenção, com prova inicial e prova final.",
+        "Abordei Tabelas e qualidade do dado, SOMASES, PROCX, ÍNDICE e CORRESP, matrizes dinâmicas (FILTRO, ÚNICO, LET e LAMBDA), tabela dinâmica e consultas do Power Query.",
+        "Criei o material do curso: site com roteiros práticos, 36 aulas com quiz e planilhas de prática com dados de manutenção."
+      ],
+      "tecnologias": [
+        "Excel",
+        "Power Query"
+      ],
+      "recente": true
+    },
+    {
       "cargo": "Instrutor de Power BI e DAX",
       "onde": "CEDTEC",
       "periodo": "nov. 2026",
       "itens": [
-        "Ministrei treinamento corporativo de 40 horas, em cinco dias, para profissionais de manutenção da Samarco; cada participante desenvolveu seu próprio painel de manutenção.",
+        "Ministrei treinamento corporativo de 40 horas, em cinco dias, para programadores de manutenção da Samarco de diversas gerências e áreas; cada participante desenvolveu seu próprio painel de manutenção.",
         "Abordei Power Query, modelagem dimensional (esquema estrela), relacionamentos e DAX, incluindo CALCULATE, contexto de filtro, SUMX, inteligência de tempo e RANKX, aplicados a MTBF, MTTR, backlog e Pareto de falhas."
       ],
       "tecnologias": [
@@ -617,7 +632,7 @@
       ],
       "papel": "Instrutor, 9 a 13 de novembro de 2026",
       "cartao": "Treinamento de 40 horas em que cada profissional de manutenção construiu o próprio painel.",
-      "resumo": "Treinamento corporativo de 40 horas, em cinco dias, para profissionais de manutenção da Samarco. Cada participante desenvolveu o próprio painel de manutenção, que crescia a cada dia.",
+      "resumo": "Treinamento corporativo de 40 horas, em cinco dias, para programadores de manutenção da Samarco de diversas gerências e áreas. Cada participante desenvolveu o próprio painel de manutenção, que crescia a cada dia.",
       "demo": "https://israelmdc.github.io/Curso_PowerBI_Dax/",
       "demo_rotulo": "Demo gratuita",
       "links": [],
@@ -1358,9 +1373,9 @@
     "indicadores": []
   },
   "apresentacao": [
-    "Estudante de Sistemas de Informação no IFES e profissional em desenvolvimento de soluções de engenharia de dados e software para problemas operacionais reais.",
-    "Atuo da ingestão e modelagem à disponibilização, governança e análise da informação. Meus pipelines em Python e PostgreSQL processaram mais de 28 mil processos e 179 mil documentos, e reduzi em cerca de 96% o tempo de carregamento de uma aplicação.",
-    "Complemento essa atuação com automação de processos, capacitação em Power BI e IA aplicada a dados."
+    "Sou Analytics Engineer e estudo Sistemas de Informação no IFES. Levo o dado da origem até o painel e crio soluções de engenharia de dados e software para problemas operacionais reais.",
+    "Cuido de cada etapa: extração, tratamento, modelagem, validação de qualidade e controle de acesso, para que o painel mostre números confiáveis. Na Câmara Municipal da Serra, isso significou uma base com 179 mil documentos e um painel que passou de 3,5 s para 140 ms no tempo de execução de algumas tarefas. Quando a tarefa se repete, automatizo com n8n e IA rodando em máquina local quando necessário.",
+    "Além de construir, ensino: criei materiais de estudo e ministrei cursos de 40 horas de Power BI e de Excel com Power Query para profissionais de manutenção industrial, com exercícios que simulam a rotina deles."
   ],
   "areas": [
     {
