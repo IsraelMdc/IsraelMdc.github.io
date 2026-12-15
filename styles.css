@@ -188,6 +188,7 @@ html:not(.js) .legend { display: none; }
 .close { display: none; }
 .js .panel-head .close { display: inline-flex; }
 .panel p:not(.foot) { max-width: var(--measure); }
+#sobre p:not(.foot) { max-width: none; }   /* apresentação ocupa a largura do painel, alinhada aos cartões */
 .panel-body > h3 { margin: var(--s12) 0 var(--s4); }
 .panel-body > h3:first-child { margin-top: 0; }
 
