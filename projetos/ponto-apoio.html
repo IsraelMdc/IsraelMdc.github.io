@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PontoApoio, mapa comunitário | Israel Magalhães</title>
+<meta name="description" content="Liderei o planejamento, a equipe e o código de um mapa público de pontos de doação, da baseline aprovada ao deploy em produção.">
+<meta name="theme-color" content="#0F1830">
+<meta property="og:title" content="PontoApoio, mapa comunitário | Israel Magalhães">
+<meta property="og:description" content="Liderei o planejamento, a equipe e o código de um mapa público de pontos de doação, da baseline aprovada ao deploy em produção.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://israelmdc.github.io/projetos/ponto-apoio.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=cd8d8803">
+</head>
+<body class="page">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="28" height="28"><span>Israel Magalhães</span><span class="sr">, voltar ao início</span></a>
+    <nav class="bar-nav" aria-label="Seções"><a href="../index.html#sobre">Sobre</a><a href="../index.html#experiencia">Experiência</a><a href="../index.html#projetos" aria-current="true">Projetos</a><a href="../index.html#contato">Contato</a></nav>
+    <a class="btn bar-cv" href="../assets/Curriculo_Israel_Magalhaes.pdf" download>Baixar currículo</a>
+  </div>
+</header>
+<main class="panels" id="conteudo" tabindex="-1">
+<article class="panel wide project">
+<header class="intro">
+  <p class="cat"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
+  <h1>PontoApoio, mapa comunitário</h1>
+  <p class="sub">Pontos de doação e apoio na Grande Vitória</p>
+  <p class="lead">Sistema web que reúne num mapa os pontos de coleta, doação e apoio da Grande Vitória. Fui o gerente do projeto: planejei escopo, cronograma, custos e riscos, conduzi o quadro Kanban e medi o fluxo. Também respondi pela arquitetura e pela maior parte do código, até a publicação em produção.</p>
+  <div class="actions"><a class="btn primary" href="https://pontoapoio.fly.dev" target="_blank" rel="noopener">Demo gratuita<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (abre em nova aba)</span></a></div>
+</header>
+<div class="cover"><figure><a href="../assets/projetos/ponto-apoio-mapa-desktop.jpg"><img src="../assets/projetos/ponto-apoio-mapa-desktop.jpg" alt="Mapa dos pontos, com filtros por tipo e recurso." width="1440" height="810"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Mapa dos pontos, com filtros por tipo e recurso.</figcaption></figure>
+</div>
+<div class="columns">
+<div class="main-col">
+<section>
+<h2>Problema</h2>
+<p>Quem quer doar ou precisa de ajuda não encontra num só lugar onde ficam os pontos de coleta e de apoio, nem o que cada um recebe.</p>
+</section>
+<section>
+<h2>Gestão do projeto</h2>
+<ul>
+  <li>Escrevi o mini-charter e o projeto detalhado aprovados pelo professor-patrocinador: escopo priorizado em MoSCoW, WBS com 31 pacotes, cronograma de 12 semanas com 7 marcos, orçamento de R$ 18.916, 15 critérios de qualidade e 13 riscos avaliados.</li>
+  <li>Defini 8 critérios de aceite mensuráveis, ligados ao objetivo: 20 pontos, 100% georreferenciados, ponto encontrado em até 3 interações.</li>
+  <li>Diante de 5 semanas de atraso, replanejei cortando itens Could e Should para preservar os marcos de entrega e de produção.</li>
+  <li>Conduzi o quadro Kanban com limites de WIP e escrevi um script que reconstrói WIP e cycle time pelo histórico do Trello.</li>
+  <li>Pelas métricas, vi que 94% do cycle time era espera por revisão; com um roteiro de revisão e revisora nomeada, a espera caiu de 3,2 dias para cerca de 1 dia, e para 4 horas nos cartões seguintes.</li>
+  <li>Registrei 9 decisões gerenciais, com os desvios assumidos abertamente, e o relatório final com guia de continuidade.</li>
+</ul>
+</section>
+<section>
+<h2>Arquitetura e código</h2>
+<ul>
+  <li>Arquitetura registrada em ADR, Docker multi-stage e CI com testes, lint e gitleaks a cada push.</li>
+  <li>Autenticação com Argon2id e bloqueio após 5 tentativas; limite de 60 requisições por minuto nas páginas públicas.</li>
+  <li>Consulta pública, filtros, página de detalhe e mapa com Leaflet; geocodificação pelo Nominatim no painel.</li>
+  <li>Comando que confere os critérios de aceite CA1 a CA4 direto no banco, rodado em homologação e em produção.</li>
+  <li>Deploy no fly.io com banco no Supabase, HTTPS com HSTS e Dependabot.</li>
+</ul>
+</section>
+</div>
+<aside class="sheet" aria-label="Ficha do projeto">
+<dl>
+<div><dt>Participação</dt><dd>Gerente de projeto e responsável por arquitetura e back-end, equipe de 3, IFES, ago. a nov. 2026</dd></div>
+<div><dt>Categoria</dt><dd><a href="../index.html#projetos/web">Sistemas web</a></dd></div>
+<div><dt>Tecnologias</dt><dd><ul class="tags"><li><a href="../index.html#projetos/tec-python">Python</a></li><li><a href="../index.html#projetos/tec-django">Django</a></li><li><a href="../index.html#projetos/tec-postgresql">PostgreSQL</a></li><li><a href="../index.html#projetos/tec-leaflet">Leaflet</a></li><li><a href="../index.html#projetos/tec-docker">Docker</a></li><li><a href="../index.html#projetos/tec-fly-io">Fly.io</a></li><li><a href="../index.html#projetos/tec-supabase">Supabase</a></li><li><a href="../index.html#projetos/tec-github-actions">GitHub Actions</a></li><li><a href="../index.html#projetos/tec-trello">Trello</a></li></ul></dd></div>
+<div><dt>Demonstração</dt><dd>Equipe com Sofia Nascimento (dados e revisão) e Larissa Santos (protótipo e revisão). O código fica no repositório privado da equipe. O site pode levar alguns segundos para abrir na primeira visita.</dd></div>
+</dl>
+<p><a href="../index.html#no/ponto-apoio">Ver no mapa de projetos</a></p>
+</aside>
+</div>
+<section>
+<h2>Arquitetura</h2>
+<ol class="flow">
+<li><b>Navegador</b><span>Leaflet com mapas do OSM</span></li>
+<li><b>Django</b><span>páginas renderizadas no servidor</span></li>
+<li><b>Django Admin</b><span>painel dos administradores</span></li>
+<li><b>PostgreSQL</b><span>regras também como restrições</span></li>
+<li><b>Produção</b><span>fly.io e Supabase</span></li>
+</ol>
+</section>
+<section>
+<h2>Decisões técnicas</h2>
+<dl class="decisions">
+<div><dt>Replanejar cortando Could e Should</dt><dd>Com 5 semanas de atraso, preservou os marcos de homologação e de produção sem refazer a baseline.</dd><dd class="cost"><b>Custo:</b> Quantidades de recursos e outros itens opcionais ficaram para depois.</dd></div>
+<div><dt>Medir o fluxo pelo histórico do Trello</dt><dd>As métricas não dependem de anotação manual e mostraram onde o tempo era perdido.</dd></div>
+<div><dt>Monólito Django em vez de API e SPA</dt><dd>Uma única implantação e nenhum contrato de API para manter; as páginas públicas são simples.</dd></div>
+<div><dt>Django Admin como painel</dt><dd>Login, permissões, cadastro e histórico já vêm prontos; o esforço vai para o que o cidadão vê.</dd><dd class="cost"><b>Custo:</b> O visual do painel é o padrão do Django.</dd></div>
+<div><dt>Leaflet via CDN</dt><dd>Dispensa uma etapa de build no front-end só por causa de uma biblioteca.</dd></div>
+<div><dt>Regras também no banco</dt><dd>Dados carregados por script não escapam das regras de integridade.</dd></div>
+<div><dt>Critérios de aceite conferidos por comando</dt><dd>O mesmo teste roda em homologação e em produção e falha se algum critério não for atendido.</dd></div>
+</dl>
+</section>
+<section>
+<h2>Resultados</h2>
+<dl class="stats"><div><dt>de atraso recuperadas com replanejamento</dt><dd>5 semanas</dd></div><div><dt>de espera por revisão, após o ciclo de melhoria</dt><dd>3,2 d → 1 d</dd></div><div><dt>itens do backlog entregues</dt><dd>32</dd></div><div><dt>testes automatizados</dt><dd>169</dd></div></dl>
+</section>
+<section>
+<h2>Mais imagens</h2>
+<div class="shots"><figure><a href="../assets/projetos/ponto-apoio-detalhe-390.jpg"><img src="../assets/projetos/ponto-apoio-detalhe-390.jpg" alt="Detalhe de um ponto no celular." width="780" height="1688" loading="lazy"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Detalhe de um ponto no celular.</figcaption></figure>
+<figure><a href="../assets/projetos/ponto-apoio-dashboard-desktop.jpg"><img src="../assets/projetos/ponto-apoio-dashboard-desktop.jpg" alt="Painel consolidado dos administradores." width="1440" height="810" loading="lazy"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Painel consolidado dos administradores.</figcaption></figure>
+<figure><a href="../assets/projetos/ponto-apoio-trello-quadro.jpg"><img src="../assets/projetos/ponto-apoio-trello-quadro.jpg" alt="Quadro do Trello, com limites de WIP por coluna." width="1440" height="782" loading="lazy"><span class="sr"> (abrir imagem ampliada)</span></a><figcaption>Quadro do Trello, com limites de WIP por coluna.</figcaption></figure>
+</div></section>
+<section>
+<h2>Projetos relacionados</h2>
+<ul class="cards">
+<li class="more" >
+  <a class="card compact" href="gabinete-digital.html">
+    <span class="thumb"><img src="../assets/projetos/gabinete-painel-mini.jpg" alt="" width="880" height="550" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Engenharia de dados, Sistemas web</p>
+      <h3>Gabinete Digital</h3>
+      <p class="desc">Pipeline diário que coleta, guarda e torna consultáveis 28 mil processos legislativos e 179 mil PDFs.</p>
+      <p class="foot"><span class="status"><span class="st st-demo">Demonstração disponível</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="cadastro-de-pessoas.html">
+    <span class="thumb"><img src="../assets/projetos/cadastro-triagem-kanban-mini.jpg" alt="" width="880" height="440" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">Sistemas web</p>
+      <h3>Cadastro de Pessoas</h3>
+      <p class="desc">Sistema em produção para cadastrar contatos e acompanhar demandas, com RBAC, Row-Level Security e auditoria.</p>
+      <p class="foot"><span class="status"><span class="st st-producao">Em produção</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+<li class="more" >
+  <a class="card compact" href="tcc-bot-saude-emocional.html">
+    <span class="thumb"><img src="../assets/projetos/tcc-painel-mini.jpg" alt="" width="640" height="410" loading="lazy"></span>
+    <div class="card-body">
+      <p class="cat">IA aplicada, Pesquisa</p>
+      <h3>Chatbot de WhatsApp para pesquisa em saúde emocional</h3>
+      <p class="desc">TCC: bot que aplica o questionário PHQ-9 numa conversa de WhatsApp, com consentimento LGPD.</p>
+      <p class="foot"><span class="status"><span class="st st-pesquisa">Pesquisa</span><span class="st st-semdemo">Sem demonstração pública</span></span></p>
+    </div>
+  </a>
+</li>
+</ul>
+</section>
+<p class="back"><a class="btn" href="../index.html#projetos">Voltar aos projetos</a></p>
+</article>
+</main>
+</body>
+</html>
