@@ -32,7 +32,7 @@
   "resumo": "Estudante de Sistemas de Informação no IFES e profissional em desenvolvimento de soluções de engenharia de dados e software para problemas operacionais reais. Atuo da ingestão e modelagem à disponibilização, governança e análise da informação, com experiência em pipelines Python e PostgreSQL que processaram mais de 28 mil processos e 179 mil documentos, otimização de aplicações com redução de aproximadamente 96% no tempo de carregamento e construção de soluções de Business Intelligence. Complemento essa atuação com automação de processos, capacitação em Power BI e IA aplicada a dados.",
   "experiencia": [
     {
-      "cargo": "Professor de Excel Avançado e Power Query",
+      "cargo": "Instrutor de Excel Avançado e Power Query",
       "onde": "CEDTEC",
       "periodo": "dez. 2026",
       "itens": [
@@ -114,6 +114,23 @@
     }
   ],
   "pesquisa": [
+    {
+      "cargo": "Gerente de projeto e desenvolvedor back-end",
+      "onde": "IFES, projeto PontoApoio (Gerência de Projetos de Software)",
+      "periodo": "ago. 2026 a nov. 2026",
+      "itens": [
+        "Liderei equipe de 3 pessoas: escopo em MoSCoW, WBS com 31 pacotes, cronograma, orçamento de R$ 18.916 e 13 riscos, aprovados pelo patrocinador.",
+        "Recuperei 5 semanas de atraso com replanejamento e reduzi a espera por revisão de 3,2 dias para cerca de 1 dia, medindo WIP e cycle time no Kanban.",
+        "Respondi pela arquitetura e pela maior parte do código: sistema Django em produção no fly.io, com 169 testes, CI e critérios de aceite verificados por comando."
+      ],
+      "tecnologias": [
+        "Django",
+        "PostgreSQL",
+        "Docker",
+        "GitHub Actions",
+        "Trello"
+      ]
+    },
     {
       "cargo": "Bolsista de Pesquisa Aplicada",
       "onde": "IFES, Instituto Federal do Espírito Santo",
@@ -506,6 +523,160 @@
           "escolha": "RBAC na aplicação e RLS no banco",
           "motivo": "Duas barreiras: um erro na API não expõe dados.",
           "custo": "Regras mantidas em dois lugares, cobertas por testes."
+        }
+      ]
+    },
+    {
+      "slug": "ponto-apoio",
+      "nome": "PontoApoio, mapa comunitário",
+      "curto": "PontoApoio",
+      "subtitulo": "Pontos de doação e apoio na Grande Vitória",
+      "categorias": [
+        "web"
+      ],
+      "papel": "Gerente de projeto e responsável por arquitetura e back-end, equipe de 3, IFES, ago. a nov. 2026",
+      "cartao": "Liderei o planejamento, a equipe e o código de um mapa público de pontos de doação, da baseline aprovada ao deploy em produção.",
+      "resumo": "Sistema web que reúne num mapa os pontos de coleta, doação e apoio da Grande Vitória. Fui o gerente do projeto: planejei escopo, cronograma, custos e riscos, conduzi o quadro Kanban e medi o fluxo. Também respondi pela arquitetura e pela maior parte do código, até a publicação em produção.",
+      "demo": "https://pontoapoio.fly.dev",
+      "demo_rotulo": "Demo gratuita",
+      "links": [],
+      "nota": "Equipe com Sofia Nascimento (dados e revisão) e Larissa Santos (protótipo e revisão). O código fica no repositório privado da equipe. O site pode levar alguns segundos para abrir na primeira visita.",
+      "numeros": [
+        {
+          "valor": "5 semanas",
+          "rotulo": "de atraso recuperadas com replanejamento"
+        },
+        {
+          "valor": "3,2 d → 1 d",
+          "rotulo": "de espera por revisão, após o ciclo de melhoria"
+        },
+        {
+          "valor": "32",
+          "rotulo": "itens do backlog entregues"
+        },
+        {
+          "valor": "169",
+          "rotulo": "testes automatizados"
+        }
+      ],
+      "secoes": [
+        {
+          "titulo": "Problema",
+          "tipo": "p",
+          "itens": [
+            "Quem quer doar ou precisa de ajuda não encontra num só lugar onde ficam os pontos de coleta e de apoio, nem o que cada um recebe."
+          ]
+        },
+        {
+          "titulo": "Gestão do projeto",
+          "tipo": "ul",
+          "itens": [
+            "Escrevi o mini-charter e o projeto detalhado aprovados pelo professor-patrocinador: escopo priorizado em MoSCoW, WBS com 31 pacotes, cronograma de 12 semanas com 7 marcos, orçamento de R$ 18.916, 15 critérios de qualidade e 13 riscos avaliados.",
+            "Defini 8 critérios de aceite mensuráveis, ligados ao objetivo: 20 pontos, 100% georreferenciados, ponto encontrado em até 3 interações.",
+            "Diante de 5 semanas de atraso, replanejei cortando itens Could e Should para preservar os marcos de entrega e de produção.",
+            "Conduzi o quadro Kanban com limites de WIP e escrevi um script que reconstrói WIP e cycle time pelo histórico do Trello.",
+            "Pelas métricas, vi que 94% do cycle time era espera por revisão; com um roteiro de revisão e revisora nomeada, a espera caiu de 3,2 dias para cerca de 1 dia, e para 4 horas nos cartões seguintes.",
+            "Registrei 9 decisões gerenciais, com os desvios assumidos abertamente, e o relatório final com guia de continuidade."
+          ]
+        },
+        {
+          "titulo": "Arquitetura e código",
+          "tipo": "ul",
+          "itens": [
+            "Arquitetura registrada em ADR, Docker multi-stage e CI com testes, lint e gitleaks a cada push.",
+            "Autenticação com Argon2id e bloqueio após 5 tentativas; limite de 60 requisições por minuto nas páginas públicas.",
+            "Consulta pública, filtros, página de detalhe e mapa com Leaflet; geocodificação pelo Nominatim no painel.",
+            "Comando que confere os critérios de aceite CA1 a CA4 direto no banco, rodado em homologação e em produção.",
+            "Deploy no fly.io com banco no Supabase, HTTPS com HSTS e Dependabot."
+          ]
+        }
+      ],
+      "tecnologias": [
+        "Python",
+        "Django",
+        "PostgreSQL",
+        "Leaflet",
+        "Docker",
+        "Fly.io",
+        "Supabase",
+        "GitHub Actions",
+        "Trello"
+      ],
+      "telas": [
+        {
+          "arquivo": "ponto-apoio-mapa-desktop.jpg",
+          "legenda": "Mapa dos pontos, com filtros por tipo e recurso."
+        },
+        {
+          "arquivo": "ponto-apoio-detalhe-390.jpg",
+          "legenda": "Detalhe de um ponto no celular."
+        },
+        {
+          "arquivo": "ponto-apoio-dashboard-desktop.jpg",
+          "legenda": "Painel consolidado dos administradores."
+        },
+        {
+          "arquivo": "ponto-apoio-trello-quadro.jpg",
+          "legenda": "Quadro do Trello, com limites de WIP por coluna."
+        }
+      ],
+      "resultado": "Atraso de 5 semanas recuperado",
+      "estado": [
+        "demo"
+      ],
+      "principal": true,
+      "arquitetura": [
+        {
+          "nome": "Navegador",
+          "detalhe": "Leaflet com mapas do OSM"
+        },
+        {
+          "nome": "Django",
+          "detalhe": "páginas renderizadas no servidor"
+        },
+        {
+          "nome": "Django Admin",
+          "detalhe": "painel dos administradores"
+        },
+        {
+          "nome": "PostgreSQL",
+          "detalhe": "regras também como restrições"
+        },
+        {
+          "nome": "Produção",
+          "detalhe": "fly.io e Supabase"
+        }
+      ],
+      "decisoes": [
+        {
+          "escolha": "Replanejar cortando Could e Should",
+          "motivo": "Com 5 semanas de atraso, preservou os marcos de homologação e de produção sem refazer a baseline.",
+          "custo": "Quantidades de recursos e outros itens opcionais ficaram para depois."
+        },
+        {
+          "escolha": "Medir o fluxo pelo histórico do Trello",
+          "motivo": "As métricas não dependem de anotação manual e mostraram onde o tempo era perdido."
+        },
+        {
+          "escolha": "Monólito Django em vez de API e SPA",
+          "motivo": "Uma única implantação e nenhum contrato de API para manter; as páginas públicas são simples."
+        },
+        {
+          "escolha": "Django Admin como painel",
+          "motivo": "Login, permissões, cadastro e histórico já vêm prontos; o esforço vai para o que o cidadão vê.",
+          "custo": "O visual do painel é o padrão do Django."
+        },
+        {
+          "escolha": "Leaflet via CDN",
+          "motivo": "Dispensa uma etapa de build no front-end só por causa de uma biblioteca."
+        },
+        {
+          "escolha": "Regras também no banco",
+          "motivo": "Dados carregados por script não escapam das regras de integridade."
+        },
+        {
+          "escolha": "Critérios de aceite conferidos por comando",
+          "motivo": "O mesmo teste roda em homologação e em produção e falha se algum critério não for atendido."
         }
       ]
     },
@@ -1370,6 +1541,7 @@
     "cargo": "Analytics Engineer",
     "especialidades": "Engenharia de Dados e Business Intelligence",
     "proposta": "Levo o dado da origem ao painel: pipelines em Python e PostgreSQL, modelagem e Power BI.",
+    "ocultar_proposta": true,
     "indicadores": []
   },
   "apresentacao": [

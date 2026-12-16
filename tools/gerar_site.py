@@ -297,7 +297,7 @@ def pagina_inicial():
     <h1>Israel Magalhães do Carmo</h1>
     <p class="role">{esc(a['cargo'])}</p>
     <p class="focus">{esc(a['especialidades'])}</p>
-    <p class="lead">{esc(a['proposta'])}</p>
+    {('<!-- ' if a.get('ocultar_proposta') else '') + '<p class="lead">' + esc(a['proposta']) + '</p>' + (' -->' if a.get('ocultar_proposta') else '')}
     <div class="actions"><a class="btn primary" href="#projetos">Explorar projetos</a><a class="btn" href="{PDF}" download>Baixar currículo</a></div>
     {indicadores(a['indicadores'], 'facts')}
     <p class="legend"><span>Mapa dos projetos:</span> <span class="k k-cat">categoria</span> <span class="k k-proj">projeto</span> <span class="k k-tech">tecnologia</span> <a href="#mapa">Ver como lista</a></p>
